@@ -94,4 +94,6 @@ Hebigo has a better implementation that handles `super()` and metaclasses proper
       __repr__ (lambda (self)
                  (.format "Point2D({!r}, {!r})" : :* self)))))
 ```
-The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all. Definitely one of the weaker candidates.
+The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all.
+
+Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
