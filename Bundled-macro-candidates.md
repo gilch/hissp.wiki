@@ -79,6 +79,38 @@ Lissp doesn't have a great alternative, because it reassigns locals. Clojure use
                          "abc"))
 ```
 ### try
+Also `except`, `finally` and `else`. The `finally` and `else` clauses are not too hard to implement given `except`.
+
+The bundled macro is `prelude`, which defines `engarde` and also does some other things, and it's `engarde` that is the `try` replacement.
+
+The FAQ also has this example:
+```
+from contextlib import ContextDecorator
+
+class Except(ContextDecorator):
+    def __init__(self, catch, handler):
+        self.catch = catch
+        self.handler = handler
+    def __enter__(self):
+        pass
+    def __exit__(self, exc_type, exception, traceback):
+        if isinstance(exception, self.catch):
+            self.handler(exception)
+            return True
+
+@Except((TypeError, ValueError), lambda e: print(e))
+@Except(ZeroDivisionError, lambda e: print('oops'))
+def bad_idea(x):
+    return 1/x
+
+bad_idea(0)  # oops
+bad_idea('spam')  # unsupported operand type(s) for /: 'int' and 'str'
+bad_idea(1)  # 1.0
+```
+That's fairly easy to translate to Lissp.
+
+Doing this all inline is probably too complex for a bundled macro. `engarde` in the prelude was the compromise.
+
 ### def
 Hebigo has a better implementation that does renaming better, but it's probably too complex for a bundled macro. You can simply assign a global a lambda.
 ### class
