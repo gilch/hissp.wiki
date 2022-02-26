@@ -71,6 +71,13 @@ Also `elif` and `else`. The macros are `cond` and `when`, which expand to the te
 ### while
 Lissp doesn't have a great alternative, because it reassigns locals. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
 ### for
+`any-for` and `any*for` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
+```racket
+(any (map (lambda c (print c))
+          "abc"))
+(any (itertools..starmap (lambda ic (print i c))
+                         "abc"))
+```
 ### try
 ### def
 ### class
