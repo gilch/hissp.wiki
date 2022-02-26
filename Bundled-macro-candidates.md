@@ -1,6 +1,6 @@
 This (in-progress) page enumerates candidates for the bundled macros, and justifications for their inclusion (or exclusion).
 
-The discussion of alternatives also makes it useful as a reference for how to do things in Hissp.
+The discussion of alternatives also makes it useful as a reference for how to do things in Hissp. Some discussion about this is already in the FAQ.
 
 See https://github.com/gilch/hissp/issues/154 for criteria.
 ## Tier 1:
