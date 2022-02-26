@@ -36,9 +36,22 @@ Nested unpacking is harder, and not trivial with a macro either. Hebigo has full
 ### pass
 Python can pretty much use a trivial expression statement here, like `None` or `...`. `pass` is redundant. Lissp is bracketed, so empty bodies are allowed, and conventionally evaluate to the empty tuple `()`.
 ### del
+Like assignments, this does multiple things.
+```racket
+;; global
+(operator..delitem (globals) 'foo)
+;; attribute
+(delattr bar 'foo)
+;; item
+(operator..delitem bar 'foo)
+```
+You can't really delete locals (which aren't also globals) in Hissp. This mostly doesn't matter because their scope is limited, and you can shadow them with new, nested locals. If you really need a delete to free up memory, the workaround is to use an attr or item instead.
 ### print
+Python now has a builtin print function. Use that. For debugging, you can still use `breakpoint()` and step through the compiled code, or use `spy#` to print out the results of subexpressions.
 ### return
+Implicit in the lambda form tail position. Early returns make refactoring more difficult, and can always be re-written as tail returns. Clojure gets along fine without it.
 ### raise
+Used rarely enough that you can exec it.
 ### break
 ### continue
 ### import
