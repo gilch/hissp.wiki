@@ -26,11 +26,11 @@ It's mostly not too bad in Hissp, but macros do help.
  "abcdefg")
 ;; reassignment -- sn# and set! macros
 ;; where nested locals wouldn't do
-((((lambda (: o (types..SimpleNamespace)
+((lambda (: o (types..SimpleNamespace))
    (setattr o 'foo 2)
    (print o.foo)
    (setattr o 'foo 3)
-   (print o.foo))
+   (print o.foo)))
 ```
 Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though.
 ### pass
