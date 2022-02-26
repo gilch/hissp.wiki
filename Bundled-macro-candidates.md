@@ -34,6 +34,7 @@ It's mostly not too bad in Hissp, but macros do help.
 ```
 Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though.
 ### pass
+Python can pretty much use a trivial expression statement here, like `None` or `...`. `pass` is redundant. Lissp is bracketed, so empty bodies are allowed, and conventionally evaluate to the empty tuple `()`.
 ### del
 ### print
 ### return
