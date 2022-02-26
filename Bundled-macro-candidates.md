@@ -80,4 +80,18 @@ Lissp doesn't have a great alternative, because it reassigns locals. Clojure use
 ```
 ### try
 ### def
+Hebigo has a better implementation that does renaming better, but it's probably too complex for a bundled macro. You can simply assign a global a lambda.
 ### class
+Hebigo has a better implementation that handles `super()` and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler bundled macro. It's not too bad spelled out though:
+```racket
+(.update (globals)
+  : Point2D
+  (type 'Point2D `(,tuple)
+    (dict :
+      __doc__ "Simple ordered pair."
+      __new__ (lambda (cls x y)
+                (.__new__ tuple cls `(,x ,y)))
+      __repr__ (lambda (self)
+                 (.format "Point2D({!r}, {!r})" : :* self)))))
+```
+The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all. Definitely one of the weaker candidates.
