@@ -53,12 +53,23 @@ Implicit in the lambda form tail position. Early returns make refactoring more d
 ### raise
 Used rarely enough that you can exec it.
 ### break
+`any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda.
 ### continue
+As `return`, can always be re-written into the tail position.
 ### import
+Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module literals:
+```racket
+(.update (globals) np numpy.)
+```
+The `alias` macro can also abbreviate qualifiers.
 ### global
+Hissp doesn't need it since global and local assignments are done differently.
 ### exec
+This is a builtin function now. Use that.
 ### if
+Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it.
 ### while
+Lissp doesn't have a great alternative, because it reassigns locals. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
 ### for
 ### try
 ### def
