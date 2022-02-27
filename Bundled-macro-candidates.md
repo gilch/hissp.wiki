@@ -84,7 +84,7 @@ With a thunk#, flip#, list display macro, operator alias, and a not instead of a
   (@ thunk#(print 'yes)
      thunk#(print 'no)))
 ```
-Better, but it's still too much. And `elif` cases would mean nesting these. Even given the thunk macro, a `cond` is worth it.
+Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function to get to Smalltalk's level. At this point we may as well define an `if-else` macro to eliminate the thunks.
 
 There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
 ### while
