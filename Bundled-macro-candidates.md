@@ -59,7 +59,7 @@ As `return`, can always be re-written into the tail position. Don't need it.
 ### import
 Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module literals:
 ```racket
-(.update (globals) np numpy.)
+(.update (globals) : np numpy.)
 ```
 The `alias` macro can also abbreviate qualifiers.
 ### global
