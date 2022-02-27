@@ -182,3 +182,11 @@ Not terrible for simple cases, but gets awkward when you have to nest them (not 
 (dict `((,1 ,2) ,@(.items spam)))
 ```
 The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
+### Primaries
+Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
+```racket
+(getattr primary 'identifier)
+```
+At best, a macro could maybe eliminate the quote here. Doesn't seem worth it.
+
+On the other hand, Clojure has `..`, which can also do calls. Would probably also need to be able to getitem to make sense on Python, although you can probably work around this using calls alone by calling `__getitem__`. Could use a control word to distinguish these cases. `->` can already do all of this, but only does calls, so it has to spell out getattr. Worth considering.
