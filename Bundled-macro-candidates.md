@@ -193,22 +193,7 @@ On the other hand, Clojure has `..`, which can also do calls. Would probably als
 
 Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude.
 
-Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. Possible compact syntax:
-```racket
-/#(foo(1(2)3)) ; foo[1:2:3]
-/#(foo(())) ; foo[::]
-
-/#(foo((2)3)) ; foo[:2:3]
-/#(foo(1()3)) ; foo[1::3]
-/#(foo(1(2))) ; foo[1:2:]
-
-/#(foo(1())) ; foo[1::]
-/#(foo((2))) ; foo[:2:]
-/#(foo(()3)) ; foo[::3]
-
-/#(foo('()())) ; foo[()::]
-```
-Parsing this may get complex. The empty tuple had to be quoted. It's not clear if it's unambiguous when the slice items may or may not be call expressions, and in that case, is it still readable?
+Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. 
 
 Calls are also primaries, but that's built in to Hissp.
 ### Arithmetic, Bitwise, Comparisons
