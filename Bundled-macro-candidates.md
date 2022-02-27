@@ -53,9 +53,9 @@ Implicit in the lambda form tail position. Early returns make refactoring more d
 ### raise
 Used rarely enough that you can exec it.
 ### break
-`any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda.
+`any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
 ### continue
-As `return`, can always be re-written into the tail position.
+As `return`, can always be re-written into the tail position. Don't need it.
 ### import
 Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module literals:
 ```racket
@@ -68,6 +68,19 @@ Hissp doesn't need it since global and local assignments are done differently.
 This is a builtin function now. Use that.
 ### if
 Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it.
+
+This is what it takes to spell out a ternary:
+```racket
+;; like the Python ternary conditional expression,
+;; print('yes') if literal_eval(input()) else print('no')
+(operator..getitem
+   `(,(lambda : (print 'no))
+     ,(lambda : (print 'yes)))
+   (bool (ast..literal_eval (input))))
+```
+And `elif` cases would mean nesting these. Even given a thunk macro, a `cond` is worth it.
+
+There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. This is in a lower tier.
 ### while
 Lissp doesn't have a great alternative, because it reassigns locals. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
 ### for
@@ -78,6 +91,7 @@ Lissp doesn't have a great alternative, because it reassigns locals. Clojure use
 (any (itertools..starmap (lambda ic (print i c))
                          "abc"))
 ```
+Python's for loops also take an else clause. This is rarely used, but `any` returns `True` if you break, and `False` if you don't, so you can make the loop the condition in the `unless` macro for the same effect.
 ### try
 Also `except`, `finally` and `else`. The `finally` and `else` clauses are not too hard to implement given `except`.
 
