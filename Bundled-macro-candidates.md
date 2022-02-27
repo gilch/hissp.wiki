@@ -82,7 +82,7 @@ And `elif` cases would mean nesting these. Even given a thunk macro, a `cond` is
 
 There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
 ### while
-Lissp doesn't have a great alternative, because it reassigns locals. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
+Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
 ### for
 `any-for` and `any*for` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
 ```racket
