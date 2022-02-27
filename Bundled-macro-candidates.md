@@ -67,7 +67,7 @@ Hissp doesn't need it since global and local assignments are done differently.
 ### exec
 This is a builtin function now. Use that.
 ### if
-Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it.
+Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
 
 This is what it takes to spell out a ternary:
 ```racket
@@ -78,7 +78,13 @@ This is what it takes to spell out a ternary:
      ,(lambda : (print 'yes)))
    (bool (ast..literal_eval (input))))
 ```
-And `elif` cases would mean nesting these. Even given a thunk macro, a `cond` is worth it.
+With a thunk#, flip#, list display macro, operator alias, and a not instead of a bool to reverse the order,
+```racket
+(flip#op#getitem (op#not_ (ast..literal_eval (input)))
+  (@ thunk#(print 'yes)
+     thunk#(print 'no)))
+```
+Better, but it's still too much. And `elif` cases would mean nesting these. Even given the thunk macro, a `cond` is worth it.
 
 There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
 ### while
