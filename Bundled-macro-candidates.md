@@ -189,4 +189,31 @@ Attribute references are built in to symbols and method calls at the Hissp level
 ```
 At best, a macro could maybe eliminate the quote here. Doesn't seem worth it.
 
-On the other hand, Clojure has `..`, which can also do calls. Would probably also need to be able to getitem to make sense on Python, although you can probably work around this using calls alone by calling `__getitem__`. Could use a control word to distinguish these cases. `->` can already do all of this, but only does calls, so it has to spell out getattr. Worth considering.
+On the other hand, Clojure has `..`, which can also do calls. Would probably also need to be able to do subscription to make sense on Python, although you can probably work around this using calls alone by calling `__getitem__`. Could use a control word to distinguish these cases. `->` can already do all of this, but only does calls, so it has to spell out getattr. Worth considering, but might be too complex.
+
+Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude.
+
+Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. Possible compact syntax:
+```racket
+/#(foo(1(2)3)) ; foo[1:2:3]
+/#(foo(())) ; foo[::]
+
+/#(foo((2)3)) ; foo[:2:3]
+/#(foo(1()3)) ; foo[1::3]
+/#(foo(1(2))) ; foo[1:2:]
+
+/#(foo(1())) ; foo[1::]
+/#(foo((2))) ; foo[:2:]
+/#(foo(()3)) ; foo[::3]
+
+/#(foo('()())) ; foo[()::]
+```
+Parsing this may get complex. The empty tuple had to be quoted. It's not clear if it's unambiguous when the slice items may or may not be call expressions, and in that case, is it still readable?
+
+Calls are also primaries, but that's built in to Hissp.
+### Arithmetic, Bitwise, Comparisons
+With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisions in other Lisps are at least multiary.
+### Boolean
+`not` is in `operator.`. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, However, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`. When spelled out, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it.
+
+Also, lambdas are at this precedence level. They're one of the Hissp special forms, so there's no need for a bundled macro to do that.
