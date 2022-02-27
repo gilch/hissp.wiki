@@ -143,3 +143,36 @@ Hebigo has a better implementation that handles `super()` and metaclasses proper
 The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all.
 
 Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
+## Tier 2:
+Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
+### Atoms
+Lissp can pretty much handle simple literals already. Identifiers are injected, with some minimal preprocessing. Simple literals work the same as Python. Lissp can't do bytes, but you can inject them, and there's the bundled `b#`, tag which converts a string.
+
+Lissp doesn't require additional parentheses for order of operations, because everything is explicit anyways.
+
+Displays are more of a problem. Tuples are a special case. Lissp can make them with templates.
+```racket
+;; tuple
+`(,1 ,2 ,foo)
+;; list
+(list `(,1 ,2 ,foo))
+;; set
+(set `(,1 ,2 ,foo))
+```
+You can unpack with a splice:
+```racket
+`(,1 ,@"abc" ,2)
+```
+Dicts are a bit more difficult. If the keys are identifiers (which is common), it's still pretty easy:
+```racket
+(dict : spam "eggs"  foo 2)
+```
+If they're not (also fairly common), then it can get uglier:
+```racket
+(dict `((,"spam eggs" ,42) (,"foo bar" ,foo)))
+```
+Not terrible for simple cases, but gets awkward when you have to nest them (not rare), and very awkward when you want them in code templates. Unpacking is trickier, but still possible:
+```racket
+(dict `((,1 ,2) ,@(.items spam)))
+```
+The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
