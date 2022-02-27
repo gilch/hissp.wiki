@@ -98,7 +98,7 @@ Also `except`, `finally` and `else`. The `finally` and `else` clauses are not to
 The bundled macro is `prelude`, which defines `engarde` and also does some other things, and it's `engarde` that is the `try` replacement.
 
 The FAQ also has this example:
-```
+```python
 from contextlib import ContextDecorator
 
 class Except(ContextDecorator):
