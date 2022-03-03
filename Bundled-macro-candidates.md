@@ -124,7 +124,7 @@ There's also `unless`, which is like a negated `when`. Clojure calls it `when-no
 
 ### while ###
 
-Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools, (especially `takewhile` and `dropwhile`) which has the bundled `itr#` alias.
+Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools (especially `takewhile` and `dropwhile`), which has the bundled `itr#` alias.
 
 Clojure uses loop/recur instead, which kind of sidesteps the mutation issue. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated.
 
