@@ -84,7 +84,13 @@ With a &# (thunk), flip# (not bundled), list display macro, operator alias, and 
   (@ &#(print 'yes)
      &#(print 'no)))
 ```
-Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function to get to Smalltalk's level. At this point we may as well define an `if-else` macro to eliminate the thunks.
+Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function of a boolean and thunks to get to Smalltalk's level:
+```racket
+(if-else (ast..literal_eval (input)))
+  &#(print 'yes)
+  &#(print 'no))
+```
+At this point we may as well define `if-else` as a macro to eliminate the thunks.
 
 There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
 ### while
