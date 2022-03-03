@@ -78,11 +78,11 @@ This is what it takes to spell out a ternary:
      ,(lambda : (print 'yes)))
    (bool (ast..literal_eval (input))))
 ```
-With a thunk#, flip#, list display macro, operator alias, and a not instead of a bool to reverse the order,
+With a &# (thunk), flip# (not bundled), list display macro, operator alias, and a not instead of a bool to reverse the order,
 ```racket
 (flip#op#getitem (op#not_ (ast..literal_eval (input)))
-  (@ thunk#(print 'yes)
-     thunk#(print 'no)))
+  (@ &#(print 'yes)
+     &#(print 'no)))
 ```
 Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function to get to Smalltalk's level. At this point we may as well define an `if-else` macro to eliminate the thunks.
 
