@@ -204,10 +204,21 @@ Doing this all inline is probably too complex for a bundled macro. `engarde` in 
 ### def ###
 
 Hebigo has a better implementation that does renaming better, but it's probably too complex for a bundled macro. You can simply assign a global a lambda.
+One quibble is that docstrings don't work in lambdas. You can `attach` them with the bundled macro though:
+```racket
+(.update (globals)
+  : greet
+  (attach
+    (lambda : (print "Hi!"))
+    : __doc__ "Outputs a friendly greeting"))
+
+(help greet) ; Shows docstring.
+(greet) ; Outputs friendly greeting.
+```
 
 ### class ###
 
-Hebigo has a better implementation that handles `super()` and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler bundled macro. It's not too bad spelled out though:
+Hebigo has a better implementation that handles `super()`, docstrings, and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler macro bundled with Lissp. It's not too bad spelled out though:
 ```racket
 (.update (globals)
   : Point2D
