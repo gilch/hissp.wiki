@@ -3,11 +3,17 @@ This (in-progress) page enumerates candidates for the bundled macros, and justif
 The discussion of alternatives also makes it useful as a reference for how to do things in Hissp. Some discussion about this is already in the FAQ.
 
 See https://github.com/gilch/hissp/issues/154 for criteria.
-## Tier 1:
+
+## Tier 1: ##
+
 Python statement replacements. Statement types that were added later in Python's history are more likely to be bloat, and therefore have less justification for inclusion. The first group is all in https://docs.python.org/release/1.4/ref/, the oldest documentation for Python available at python.org.
-### Expression statements
+
+### Expression statements ###
+
 Python expressions can be used as statements for their side effects. Top-level forms are normally expression statements in Hissp. The bundled macro for nested expression statements is `progn`, although pretty much any macro with a "body" does this implicitly, as does `lambda`.
-### Assignment statements
+
+### Assignment statements ###
+
 Does a lot of different things in Python.
 It's mostly not too bad in Hissp, but macros do help.
 ```racket
@@ -33,9 +39,13 @@ It's mostly not too bad in Hissp, but macros do help.
    (print the.foo)))
 ```
 Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though.
-### pass
+
+### pass ###
+
 Python can pretty much use a trivial expression statement here, like `None` or `...`. `pass` is redundant. Lissp is bracketed, so empty bodies are allowed, and conventionally evaluate to the empty tuple `()`.
-### del
+
+### del ###
+
 Like assignments, this does multiple things.
 ```racket
 ;; global
@@ -46,27 +56,45 @@ Like assignments, this does multiple things.
 (operator..delitem bar 'foo)
 ```
 You can't really delete locals (which aren't also globals) in Hissp. This mostly doesn't matter because their scope is limited, and you can shadow them with new, nested locals. If you really need a delete to free up memory, the workaround is to use an attr or item instead.
-### print
+
+### print ###
+
 Python now has a builtin print function. Use that. For debugging, you can still use `breakpoint()` and step through the compiled code, or use `spy#` to print out the results of subexpressions.
-### return
+
+### return ###
+
 Implicit in the lambda form tail position. Early returns make refactoring more difficult, and can always be re-written as tail returns. Clojure gets along fine without it.
-### raise
+
+### raise ###
+
 Used rarely enough that you can exec it.
-### break
+
+### break ###
+
 `any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
-### continue
+
+### continue ###
+
 As `return`, can always be re-written into the tail position. Don't need it.
-### import
+
+### import ###
+
 Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module literals:
 ```racket
 (.update (globals) : np numpy.)
 ```
 The `alias` macro can also abbreviate qualifiers.
-### global
+
+### global ###
+
 Hissp doesn't need it since global and local assignments are done differently.
-### exec
+
+### exec ###
+
 This is a builtin function now. Use that.
-### if
+
+### if ###
+
 Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
 
 This is what it takes to spell out a ternary:
@@ -93,9 +121,13 @@ Better, but it's still too much. And `elif` cases would mean nesting these. A `c
 At this point we may as well define `if-else` as a macro to eliminate the thunks.
 
 There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
-### while
+
+### while ###
+
 Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
-### for
+
+### for ###
+
 `any-for` and `any*for` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
 ```racket
 (any (map (lambda c (print c))
@@ -104,7 +136,9 @@ Lissp doesn't have a great alternative, because `while` has to reassign locals, 
                          "abc"))
 ```
 Python's for loops also take an else clause. This is rarely used, but `any` returns `True` if you break, and `False` if you don't, so you can make the loop the condition in the `unless` macro for the same effect.
-### try
+
+### try ###
+
 Also `except`, `finally` and `else`. The `finally` and `else` clauses are not too hard to implement given `except`.
 
 The bundled macro is `prelude`, which defines `engarde` and also does some other things, and it's `engarde` that is the `try` replacement.
@@ -137,9 +171,12 @@ That's fairly easy to translate to Lissp.
 
 Doing this all inline is probably too complex for a bundled macro. `engarde` in the prelude was the compromise.
 
-### def
+### def ###
+
 Hebigo has a better implementation that does renaming better, but it's probably too complex for a bundled macro. You can simply assign a global a lambda.
-### class
+
+### class ###
+
 Hebigo has a better implementation that handles `super()` and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler bundled macro. It's not too bad spelled out though:
 ```racket
 (.update (globals)
@@ -155,9 +192,13 @@ Hebigo has a better implementation that handles `super()` and metaclasses proper
 The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all.
 
 Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
-## Tier 2:
+
+## Tier 2: ##
+
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
-### Atoms
+
+### Atoms ###
+
 Lissp can pretty much handle simple literals already. Identifiers are injected, with some minimal preprocessing. Simple literals work the same as Python. Lissp can't do bytes, but you can inject them, and there's the bundled `b#`, tag which converts a string.
 
 Lissp doesn't require additional parentheses for order of operations, because everything is explicit anyways.
@@ -188,7 +229,9 @@ Not terrible for simple cases, but gets awkward when you have to nest them (not 
 (dict `((,1 ,2) ,@(.items spam)))
 ```
 The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
-### Primaries
+
+### Primaries ###
+
 Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
 ```racket
 (getattr primary 'identifier)
@@ -202,9 +245,13 @@ Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `
 Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. 
 
 Calls are also primaries, but that's built in to Hissp.
-### Arithmetic, Bitwise, Comparisons
+
+### Arithmetic, Bitwise, Comparisons ###
+
 With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisions in other Lisps are at least multiary.
-### Boolean
+
+### Boolean ###
+
 `not` is in `operator.`. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`. When spelled out, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it.
 
 Also, lambdas are at this precedence level. They're one of the Hissp special forms, so there's no need for a bundled macro to do that.
