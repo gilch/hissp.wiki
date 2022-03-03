@@ -124,7 +124,37 @@ There's also `unless`, which is like a negated `when`. Clojure calls it `when-no
 
 ### while ###
 
-Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. Clojure uses loop/recur instead, which kind of sidesteps that. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated. You can get a long way with itertools, which has the bundled `itr#` alias. `recur` would require a trampoline, which might be too much to inline. The best option is probably `any-for` on an infinite sequence, with a "break" on the while condition. This might be enough overhead to deserve its own macro.
+Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools, (especially `takewhile` and `dropwhile`) which has the bundled `itr#` alias.
+
+Clojure uses loop/recur instead, which kind of sidesteps the mutation issue. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated.
+
+The bundled `loop-from` macro with a `recur-from` anaphor turned out to not be too difficult to implement. This is a very general looping construct, similar to Clojure's `loop/recur`, but less strict about the tail positioning and without Clojure's destructuring. A while loop is straightforward:
+```racket
+(loop-from () ()
+  (when (input)
+    (print ".")
+    (recur-from "")))
+```
+Which is equivalent to
+```python
+while input():
+    print(".")
+```
+In this very simple case, Python looks much simpler, but typically, a Python while construct will set a variable and update it:
+```python
+x = 3
+while x:
+    print(x)
+    x -= 1
+```
+Lissp doesn't look so bad here:
+```racket
+(loop-from x '(3)
+  (when x
+    (print x)
+    (recur-from (@ (op#sub x 1)))))
+```
+Python's `while` also has an optional `else` clause like `for` does, to do a default action when a computation has exhausted other possibilities. Most other languages with a while get along fine without it. `loop-from` can return anything, so you can handle it the same way as `any-for` and `any*for`.
 
 ### for ###
 
