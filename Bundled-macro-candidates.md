@@ -40,6 +40,10 @@ It's mostly not too bad in Hissp, but macros do help.
 ```
 Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though.
 
+#### Augmented assignments ####
+
+(e.g. `+=`) were added in Python 2.0. The `operator` module has i-operators for these. E.g. `x = operator.iadd(x, y)` is equivalent to `x += y`. Where augmented assignments would do an in-place update, the assignment statement is redundant, and the operator function alone will do. Where it's not redundant, the target (`x` here) has to be repeated, once for the read, and once for the write. The `set!` macro could perhaps be enhanced to eliminate this repeat, but the complexity is probably not worth it.
+
 ### pass ###
 
 Python can pretty much use a trivial expression statement here, like `None` or `...`. `pass` is redundant. Lissp is bracketed, so empty bodies are allowed, and conventionally evaluate to the empty tuple `()`.
