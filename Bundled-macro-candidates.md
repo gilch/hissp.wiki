@@ -234,6 +234,24 @@ The macro does save some overhead, but not much. Classes are mostly redundant gi
 
 Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
 
+### assert ###
+
+Added in Python 1.5. `assert foo, bar` is sugar for
+```python
+if __debug__:
+    if not foo: raise AssertionError(bar)
+```
+Which means
+```racket
+(when __debug__
+  (when (operator..not_ foo) ; unless
+    ((lambda (: ex (AssertionError bar)) ; let
+       (exec "raise ex")))))
+```
+would be equivalent, which seems bad enough to maybe be worth a macro.
+
+CPython can completely omit assertion bytecode when __debug__ is False, but this is a special-case optimization that only works on the simple `if __debug__:` statement. It doesn't work on `(when __debug__`, which expands to something else. However, if the debug check were done at Hissp's compile time, rather than Python's, a macro can completely omit its expansion by returning an empty string. Hissp was never really about performance, but assertions are supposed to be costless if you turn them off. This should be a macro.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
