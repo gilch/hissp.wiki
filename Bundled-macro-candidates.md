@@ -293,6 +293,8 @@ Not terrible for simple cases, but gets awkward when you have to nest them (not 
 ```
 The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
 
+String conversions were added in Python 2.1 and removed in Python 3. It does the same thing as the builtin `repr()`. Use that.
+
 ### Primaries ###
 
 Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
