@@ -315,9 +315,9 @@ String conversions were added in Python 2.1 and removed in Python 3. It does the
 
 List comprehensions were added in Python 2.0 and generator expressions (genexprs) in 2.4. Dictionary and set comprehensions followed, although these could be expressed easily enough by calling `set` on a genexpr, or `dict` on a genexpr yielding key-value pairs. List comprehension semantics were adjusted to be like `list` called on a genexpr in Python 3 as well. Therefore, a generator expression form is sufficient to implement all of the comprehensions.
 
-Now that the builtin `map()` and `filter()` functions return iterators instead of lists, given lambda forms, they can pretty much replace genexprs, but only for simple cases.
+Now that the builtin `map()` and `filter()` functions return iterators instead of lists, given lambda forms, they can replace genexprs in simple cases.
 
-Nested comprehensions are still straightforward. `[[a+x for x in 'xy'] for a in 'ab']` becomes
+Even nested comprehensions are still straightforward. `[[a+x for x in 'xy'] for a in 'ab']` becomes
 ```racket
 (list (map (lambda a (list (map X#(op#add a X)
                                 "xy")))
@@ -349,7 +349,7 @@ Later filters might also skip intermediate loops. Not skipping them by putting t
 ```
 which would allow intermediate filters.
 
-Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a good alternative for that either.
+Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a great alternative for that either.
 
 ### Primaries ###
 
