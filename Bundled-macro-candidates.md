@@ -317,7 +317,12 @@ List comprehensions were added in Python 2.0 and generator expressions (genexprs
 
 Now that the builtin `map()` and `filter()` functions return iterators instead of lists, given lambda forms, they can pretty much replace genexprs, but only for simple cases.
 
-Nested comprehensions are still straightforward.
+Nested comprehensions are still straightforward. `[[a+x for x in 'xy'] for a in 'ab']` becomes
+```racket
+(list (map (lambda a (list (map X#(op#add a X)
+                                "xy")))
+           "ab"))
+```
 
 If there are multiple `for`s, like `[a+x for a in 'ab' for x in 'xy']`, you'd need some more advanced itertools. The equivalent Lissp would be `(list (itr#starmap op#add (itr#product "ab" "xy")))`.
 
