@@ -73,6 +73,14 @@ Implicit in the lambda form tail position. Early returns make refactoring more d
 
 Functional style is to propagate recoverable errors through return values rather than exceptions, and library code already raises exceptions for you, so it's rare that you'd need to raise yourself, and when you do, these cases would get run infrequently enough that you can exec it. If you can add dependencies, you can use funcy's `raiser()` or similar.
 
+The `.throw()` method of a _closed_ generator works similarly. (If it's not closed, a `StopIteration` is converted to a `RuntimeError`.) The easiest way to make a generator is probably `(x for x in'')`, but that would have to be injected, and then closed:
+```racket
+(let (g .#"(x for x in'')")
+  (.close g)
+  g)
+```
+Perhaps this could be made into a macro. Is there a way to get a closed generator without an inject? It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro.
+
 ### break ###
 
 `any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
