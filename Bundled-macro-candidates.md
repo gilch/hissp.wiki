@@ -79,7 +79,9 @@ The `.throw()` method of a _closed_ generator works similarly. (If it's not clos
   (.close g)
   g)
 ```
-Perhaps this could be made into a macro. Is there a way to get a closed generator without an inject? It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro. However, this adds a few extra stack frames to the traceback. Using exec also adds one, but `.throw()` does not.
+Perhaps this could be made into a macro. It's possible to get a closed generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`.
+
+It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro. However, this adds a few extra stack frames to the traceback. Using exec also adds one, but `.throw()` does not if the generator has already been closed.
 
 ### break ###
 
