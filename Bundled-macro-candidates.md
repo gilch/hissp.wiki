@@ -337,11 +337,19 @@ If there's a later filter that needs results from multiple iterables, like `[a+x
 ```racket
 (list chain#(itr#starmap XY#(when (op#ne X Y)
                               (@ (op#add X Y)))
-                         (product "abc" "cba")))
+                         (itr#product "abc" "cba")))
 ```
 This combination is basically the list monad, which is very general.
 
-Later filters might also skip intermediate loops.
+Later filters might also skip intermediate loops. Not skipping them by putting the filter last may have unintended side effects. But the list monad pattern is general enough to implement `product` as well. E.g. `(list (itr#product "ab" "xy"))` could also be expressed as
+```racket
+(list chain#(map (lambda a (map X#`(,a ,X)
+                                "xy"))
+                 "ab"))
+```
+which would allow intermediate filters.
+
+Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a good alternative for that either.
 
 ### Primaries ###
 
