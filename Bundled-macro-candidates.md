@@ -311,6 +311,33 @@ The bundled macros for displays are `@`, `#`, and `%`. These are probably worth 
 
 String conversions were added in Python 2.1 and removed in Python 3. It does the same thing as the builtin `repr()`. Use that.
 
+#### comprehensions ####
+
+List comprehensions were added in Python 2.0 and generator expressions (genexprs) in 2.4. Dictionary and set comprehensions followed, although these could be expressed easily enough by calling `set` on a genexpr, or `dict` on a genexpr yielding key-value pairs. List comprehension semantics were adjusted to be like `list` called on a genexpr in Python 3 as well. Therefore, a generator expression form is sufficient to implement all of the comprehensions.
+
+Now that the builtin `map()` and `filter()` functions return iterators instead of lists, given lambda forms, they can pretty much replace genexprs, but only for simple cases.
+
+Nested comprehensions are still straightforward.
+
+If there are multiple `for`s, like `[a+x for a in 'ab' for x in 'xy']`, you'd need some more advanced itertools. The equivalent Lissp would be `(list (itr#starmap op#add (itr#product "ab" "xy")))`.
+
+If there's an early filter, like `[a+x for a in 'abracadabra' if a not in 'abr' for x in 'xy']`, then it can go on an input to `product`, like
+```racket
+(list (itr#starmap op#add (itr#product (itr#filterfalse X#(op#contains "abr" X)
+                                                        "abracadabra")
+                                       "xy")))
+```
+
+If there's a later filter that needs results from multiple iterables, like `[a+x for a in 'abc' for x in 'cba' if a!=x]`, it can go in the lambda if you use a `chain#` and return a list, like
+```racket
+(list chain#(itr#starmap XY#(when (op#ne X Y)
+                              (@ (op#add X Y)))
+                         (product "abc" "cba")))
+```
+This combination is basically the list monad, which is very general.
+
+Later filters might also skip intermediate loops.
+
 ### Primaries ###
 
 Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
