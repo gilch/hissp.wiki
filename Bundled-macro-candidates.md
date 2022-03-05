@@ -256,6 +256,12 @@ would be equivalent, which seems bad enough to maybe be worth a macro.
 
 CPython can completely omit assertion bytecode when `__debug__` is False, but this is a special-case optimization that only works on the simple `if __debug__:` statement. It doesn't work on `(when __debug__`, which expands to something else. However, if the debug check were done at Hissp's compile time, rather than Python's, a macro can completely omit its expansion by returning an empty string. Hissp was never really about performance, but assertions are supposed to be costless if you turn them off. This should be a macro, if it's included at all.
 
+### yield ###
+
+Added in Python 2.3. Technically an expression now, so you could inject it, but it converts the immediately containing function, making it incompatible with control-structure macros that expand to lambdas. A deep code-rewriting macro could theoretically implement goroutines like Clojure's core.async did, which can park a functions state on a virtual virtual [sic] machine. It is a goal of Hissp to make this kind of thing (as easy as reasonably) possible, but it's probably too complex for a bundled macro.
+
+The alternative is defining an `Iterable` or `Generator` class. With the standard-library abstract base classes, you only need to implement `__iter__` or `send` and `throw`, respectively. (And iterators can usually be made with itertools.) We already have the `deftype` macro, but perhaps another macro or two special-cased for this purpose would be helpful. Needs more investigation.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
