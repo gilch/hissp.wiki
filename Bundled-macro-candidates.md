@@ -71,7 +71,7 @@ Implicit in the lambda form tail position. Early returns make refactoring more d
 
 ### raise ###
 
-Used rarely enough that you can exec it.
+Functional style is to propagate recoverable errors through return values rather than exceptions, and library code already raises exceptions for you, so it's rare that you'd need to raise yourself, and when you do, these cases would get run infrequently enough that you can exec it. If you can add dependencies, you can use funcy's `raiser()` or similar.
 
 ### break ###
 
