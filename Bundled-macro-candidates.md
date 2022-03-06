@@ -388,7 +388,7 @@ Later filters might also skip intermediate loops. Not skipping them by putting t
 ```
 which would allow intermediate filters.
 
-Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a great alternative for that either.
+Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a great alternative for that either. Consider injecting difficult comprehensions while prototyping and refactor them later.
 
 ### Primaries ###
 
@@ -408,7 +408,7 @@ Calls are also primaries, but that's built in to Hissp.
 
 ### Arithmetic, Bitwise, Comparisons ###
 
-With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisions in other Lisps are at least multiary.
+With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisons in other Lisps are at least multiary. You can inject arithmetic to get infix notation. This is normal in Hebigo, but should only be done for complicated expressions in Lissp.
 
 ### Boolean ###
 
