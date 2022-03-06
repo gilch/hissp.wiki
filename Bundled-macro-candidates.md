@@ -390,6 +390,6 @@ With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can
 
 `not` is in `operator.`. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`. When spelled out, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it.
 
-Ternary conditional expressions were added in Python 2.5. The bundled macro for that is `if-else`. It's also used by `cond`.
+Ternary conditional expressions were added in Python 2.5. The bundled macro for that is `if-else`. It's also used by `cond`. See the section on `if`.
 
 Also, lambdas are at this precedence level. They're one of the Hissp special forms already.
