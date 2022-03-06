@@ -105,6 +105,8 @@ Star imports don't work if they're not at top level, even in Python. In that cas
 
 Relative import syntax was added in Python 2.5, in order to make absolute imports the default. The module literal system uses absolute imports. If you need relative imports for some reason, you can still use `importlib..import_module`.
 
+Future statements were added in Python 2.1. Hissp targets such a minimal subset of Python that these aren't likely to do anything, but there's no way to predict that. These are only valid at the top level anyway, so if you really need one, inject it.
+
 ### global ###
 
 Hissp doesn't need it since global and local assignments are done differently.
