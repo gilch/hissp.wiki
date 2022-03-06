@@ -191,9 +191,13 @@ Python's for loops also take an else clause. This is rarely used, but `any` retu
 
 ### try ###
 
-Also `except`, `finally` and `else`. The `finally` and `else` clauses are not too hard to implement given `except`.
+Also its `except`, `finally` and `else` clauses.
 
 The bundled macro is `prelude`, which defines `engarde` and also does some other things, and it's `engarde` that is the `try` replacement.
+
+The `else` clause is not often used, and other languages with exceptions get along OK without it. `engarde` can return a different value in its handlers, so you can use the engarde as the condition in a `when` for the same effect.
+
+The `finally` clause is often better done with a context manager. These can be done as decorators instead. See the section on `with`.
 
 The FAQ also has this example:
 ```python
