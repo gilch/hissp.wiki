@@ -275,6 +275,12 @@ The macro does save some overhead, but not much. Classes are mostly redundant gi
 
 Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
 
+#### decorators ####
+
+Method decorators are just function decorators inside a class. They work the same way. Wrap the lambda used as a method.
+
+Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. However, a separate `deftype-decorated` might be worth considering.
+
 ### assert ###
 
 Added in Python 1.5. `assert foo, bar` is sugar for
