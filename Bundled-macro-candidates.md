@@ -230,6 +230,21 @@ One quibble is that docstrings don't work in lambdas. You can `attach` them with
 (greet) ; Outputs friendly greeting.
 ```
 
+#### decorators ####
+
+Function decorators were added in Python 2.4. These are sugar for higher-order functions and aren't really needed in an expression-oriented language like Hissp, although Hebigo's def is more similar to Python's and includes decorator clauses. In Lissp, you can simply pass the lambda to the decorator before assignment.
+```python
+@foo(bar)
+def baz():
+    return ...
+```
+Would be
+```racket
+(define baz
+  ((foo bar)
+   (lambda : ...)))
+```
+
 ### class ###
 
 Hebigo has a better implementation that handles `super()`, docstrings, and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler macro bundled with Lissp. It's not too bad spelled out though:
