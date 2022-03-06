@@ -313,7 +313,7 @@ You can create your own context managers by defining classes with the requisite 
 
 ## Tier 2: ##
 
-Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
+Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but injections do interfere with code-walking macros and make it difficult to use Hissp subexpressions (although `let` goes a long way). Lissp could use alternatives.
 
 ### Atoms ###
 
