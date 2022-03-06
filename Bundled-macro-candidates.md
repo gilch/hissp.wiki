@@ -99,6 +99,12 @@ Usually at the top level, so injection works fine `.#"import foo"`. Not really n
 ```
 The `alias` macro can also abbreviate qualifiers.
 
+If you need a top-level star import, inject it. These are usually a bad idea in larger projects, because they tend to create brittle accidental coupling, make reorganizing imports difficult, and make static analysis difficult, even for humans, but they do have uses. There's a pretty strong case for `from operator import *` in Lissp, for instance. If you do use star imports, consider using explicit exports with `__all__`.
+
+Star imports don't work if they're not at top level, even in Python. In that case, you can still exec them into a dict.
+
+Relative import syntax was added in Python 2.5, in order to make absolute imports the default. The module literal system uses absolute imports. If you need relative imports for some reason, you can still use `importlib..import_module`.
+
 ### global ###
 
 Hissp doesn't need it since global and local assignments are done differently.
