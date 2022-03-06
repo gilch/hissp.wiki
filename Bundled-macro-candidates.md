@@ -299,6 +299,12 @@ Added in Python 2.3. Technically an expression since Python 2.5, so you could in
 
 The alternative is defining an `Iterable` or `Generator` class. With the standard-library abstract base classes, you only need to implement `__iter__` or `send` and `throw`, respectively, and iterators can usually be made with itertools. We already have the `deftype` macro, but a bundled `defgenerator` macro could be special-cased to make defining a generator class easier. But how should it work?
 
+### with ###
+
+Python 2.5 added with statements. These are kind of redundant given higher-order functions, and you can convert them using `contextlib..ContextDecorator`. See the section on `def` for function decorators and on `try` for an example use.
+
+You can create your own context managers by defining classes with the requisite `.__enter__()` and `.__exit__()` methods.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but Lissp could use alternatives.
