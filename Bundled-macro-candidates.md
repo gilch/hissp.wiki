@@ -109,7 +109,7 @@ This is a builtin function now. Use that.
 
 ### if ###
 
-Also `elif` and `else`. The macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
+Also its `elif` and `else` clauses. The bundled macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement that first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
 
 This is what it takes to spell out a ternary:
 ```racket
@@ -390,4 +390,6 @@ With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can
 
 `not` is in `operator.`. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`. When spelled out, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it.
 
-Also, lambdas are at this precedence level. They're one of the Hissp special forms, so there's no need for a bundled macro to do that.
+Ternary conditional expressions were added in Python 2.5. The bundled macro for that is `if-else`. It's also used by `cond`.
+
+Also, lambdas are at this precedence level. They're one of the Hissp special forms already.
