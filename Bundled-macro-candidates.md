@@ -257,6 +257,10 @@ Would be
    (lambda : ...)))
 ```
 
+#### annotations ####
+
+Function argument and return value annotations were added in Python 3.0. Lambdas don't get these, but they're still function objects. The runtime effect is the `__annotations__` attribute, which can be set like any other attribute and mutated like any other dict. It's hard to call this essential, but it might be the closest thing Python has to Clojure's metadata, and the standard library makes use of it. Reader macro support may be warranted, but it might be too complex to bundle.
+
 ### class ###
 
 Hebigo has a better implementation that handles `super()`, docstrings, and metaclasses properly, but it's too complex for a bundled macro. `deftype` is the simpler macro bundled with Lissp. It's not too bad spelled out though:
