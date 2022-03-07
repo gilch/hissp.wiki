@@ -283,7 +283,7 @@ Definitely one of the weaker candidates. On the other hand, the macro is fairly 
 
 Method decorators are just function decorators inside a class. They work the same way. Wrap the lambda used as a method.
 
-Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. There's a separate bundled `deftype@` that takes a tuple of decorators as its first argument.
+Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. There's a separate bundled `deftype@` that takes a tuple of decorators as its first argument, but it might not be worth keeping.
 
 ### assert ###
 
