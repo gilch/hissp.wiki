@@ -73,7 +73,7 @@ Implicit in the lambda form tail position. Early returns make refactoring more d
 
 Functional style is to propagate recoverable errors through return values rather than exceptions, and library code already raises exceptions for you, so it's rare that you'd need to raise yourself, and when you do, these cases would get run infrequently enough that you can exec it. If you can add dependencies, you can use funcy's `raiser()` or similar.
 
-The `.throw()` method of a _closed_ generator works similarly. (If it's not closed, a `StopIteration` is converted to a `RuntimeError`.) The easiest way to make a generator is probably `(x for x in'')`, but that would have to be injected, and then closed:
+The `.throw()` method of a _closed_ generator functions as a raise statement. (If it's not closed, a `StopIteration` is converted to a `RuntimeError`.) The easiest way to make a generator is probably `(x for x in'')`, but that would have to be injected, and then closed:
 ```racket
 (let (g .#"(x for x in'')")
   (.close g)
@@ -82,6 +82,15 @@ The `.throw()` method of a _closed_ generator works similarly. (If it's not clos
 It's possible to get a generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`. The bundled macro for this is `throw`.
 
 It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro. However, this adds a few extra stack frames to the traceback. Using exec also adds one, but `.throw()` does not if the generator has already been closed.
+
+An empty raise statement raises the last active exception. This is still available via `sys.exc_info`, but `engarde`'s handler always assigns it, so adding this feature to the throw macro would be possible, but there's probably no need for it.
+
+The `raise` `from` statement was added in Python 3.0. `raise foo from bar` is sugar for
+```python
+foo.__cause__ = bar
+raise foo
+```
+You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar))`, so there's probably no need to complicate the throw macro or add a throw-from.
 
 ### break ###
 
