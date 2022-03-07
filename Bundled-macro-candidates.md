@@ -317,6 +317,10 @@ Python 2.5 added with statements. These are kind of redundant given higher-order
 
 You can create your own context managers by defining classes with the requisite `.__enter__()` and `.__exit__()` methods.
 
+### nonlocal ###
+
+Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set!`.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but injections do interfere with code-walking macros and make it difficult to use Hissp subexpressions (although `let` goes a long way). Lissp could use alternatives.
