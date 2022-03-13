@@ -194,7 +194,7 @@ Python's `while` also has an optional `else` clause like `for` does, to do a def
 (any (map (lambda c (print c))
           "abc"))
 (any (itertools..starmap (lambda ic (print i c))
-                         "abc"))
+                         (enumerate "abc")))
 ```
 Python's for loops also take an else clause. This is rarely used, but `any` returns `True` if you break, and `False` if you don't, so you can make the loop the condition in the `unless` macro for the same effect.
 
