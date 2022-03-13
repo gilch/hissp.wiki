@@ -353,10 +353,6 @@ Displays are more of a problem. Tuples are a special case. Lissp can make them w
 ;; set
 (set `(,1 ,2 ,foo))
 ```
-You can unpack with a splice:
-```racket
-`(,1 ,@"abc" ,2)
-```
 Dicts are a bit more difficult. If the keys are identifiers (which is common), it's still pretty easy:
 ```racket
 (dict : spam "eggs"  foo 2)
@@ -365,11 +361,19 @@ If they're not (also fairly common), then it can get uglier:
 ```racket
 (dict `((,"spam eggs" ,42) (,"foo bar" ,foo)))
 ```
-Not terrible for simple cases, but gets awkward when you have to nest them (not rare), and very awkward when you want them in code templates. Unpacking is trickier, but still possible:
+Not terrible for simple cases, but gets awkward when you have to nest them (not rare), and very awkward when you want them in code templates.
+
+The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python. The display macros currently depend on `en#`, but this usage could be preexpanded.
+
+Unpacking generalizations were added in Python 3.5. You can unpack with a splice:
+```racket
+`(,1 ,@"abc" ,2)
+```
+Unpacking in dicts is trickier, but still possible:
 ```racket
 (dict `((,1 ,2) ,@(.items spam)))
 ```
-The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
+The display macros use `:*` (or `:**` in `%`) to unpack the next element.
 
 String conversions were added in Python 2.1 and removed in Python 3. It does the same thing as the builtin `repr()`. Use that.
 
