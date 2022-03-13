@@ -348,6 +348,10 @@ Sadly, the ecosystem has already been polluted with red functions. Avoid them if
 
 Lissp can still do async with classes. See `collections.abc` for how. It's awkward.
 
+### match ###
+
+And its `case` clauses. New in Python 3.10. This does seem like a good fit for the functional style. Haskell, for example, has something similar. Hissp is currently targeting Python 3.8, so it's really hard to call this essential, but `case` would have been nice to have in a number of places. Rich Hickey [mentioned](https://www.youtube.com/watch?v=dGVqrGmwOAw) that he liked the destructuring part but not the matching part, which is why destructuring is built into Clojure, but not pattern matching. Macros are certainly powerful enough to do this kind of thing, so there is a Clojure library to do it. Hebigo already has Clojure-style destructuring, and it's already too complex for a bundled macro. This plus a `cond` or multiple dispatch methods come close to pattern matching. This one is probably not happening.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but injections do interfere with code-walking macros and make it difficult to use Hissp subexpressions (although `let` goes a long way). Lissp could use alternatives.
