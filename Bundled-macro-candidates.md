@@ -4,6 +4,12 @@ The discussion of alternatives also makes it useful as a reference for how to do
 
 See https://github.com/gilch/hissp/issues/154 for criteria.
 
+The bundled macros are meant to be the Busybox of Lisp macros: all of the bare essentials needed to really get things done right there, even in a very restricted environment, but they're not always as capable as the real thing. They're not meant to be the "batteries included" standard library of Lissp. Most of that's on Python, but it can't do macros at all, and the restricted subset Hissp compiles to is much easier to use in the functional style, which is only partially supported by the standard library.
+
+The bundled macros bridge that gap for restricted environments that can't have dependencies, but industrial-strength Lissp should add some libraries to do this stuff. The current best options for that are Hebigo's macro suite, Pyrsistent's data structures, and probably a functional library like Toolz and/or Funcy.
+
+Restricted environments are anywhere adding dependencies might be difficult, such as browser pages running Brython or Pyodide, where any dependency increase project complexity and each increases the download time, Python embedded into other applications, precompiled system scripts run with a `python -I` shebang or similar, corporate environments that require a lengthy security audit for each new dependency, small personal projects to learn Lissp in the first place, and maybe Python libraries that depend on Hissp for internal metaprogramming, but don't want to have dependencies themselves for whatever reason. Usability in such environments is a major project goal of Hissp, but if something like this doesn't apply to you, go ahead and install some extra libraries. You'll get a lot more out of it.
+
 ## Tier 1: ##
 
 Python statement replacements. Statement types that were added later in Python's history are more likely to be bloat, and therefore have less justification for inclusion. The first group is all in https://docs.python.org/release/1.4/ref/, the oldest documentation for Python available at python.org.
