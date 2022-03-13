@@ -338,7 +338,9 @@ Moot since locals are single-assignment. The usual Python 2 workaround of mutati
 
 Coroutines via `async` statements were added in Python 3.5. They complicate Python's syntax a great deal and kind of make generators redundant. There were better and more general ways of handling this. Bifurcating the language into [red and blue functions](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/) was a mistake. Go did this better. Clojure copied it.
 
-Sadly, the ecosystem has already been polluted with red functions. Avoid them if at all possible. Write this part in Python if not. Also see `collections.abc` on how to do this stuff with classes. It's awkward.
+Sadly, the ecosystem has already been polluted with red functions. Avoid them if at all possible. Don't add to the problem. Just say no.
+
+Maybe write bridge code in Python using threads and import that. Lissp can do this with classes. See `collections.abc` for how. It's awkward.
 
 ## Tier 2: ##
 
