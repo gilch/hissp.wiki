@@ -276,7 +276,7 @@ Would be
 
 Function argument and return value annotations were added in Python 3.0. The runtime effect is the `__annotations__` attribute, which can be set like any other attribute and mutated like any other dict. Lambdas don't get these, but they're still function objects with the `__annotations__` attribute. It's hard to call this essential, but it might be the closest thing Python has to Clojure's metadata, and the standard library makes some use of it. Reader macro support may be warranted, but it might be too complex to bundle.
 
-The common use for these is static type analysis, which can't detect runtime mutations of annotations anyway. Re-implementing static type checking is far out of scope for Hissp, although it might still be possible to use Python's static type checkers with .pyi stub files, like typeshed has. It should be possible for a macro to append to a .pyi file at expansion time, but this means writing a subset of Python, essentially a new compiler. This is too complex to bundle.
+The common use for these is static type analysis, which can't detect runtime mutations of annotations anyway. Re-implementing static type checking is far out of scope for Hissp, although it might still be possible to use Python's static type checkers with .pyi stub files, like typeshed has. It should be possible for a macro to append to a .pyi file at expansion time, but this means either writing types in injected Python syntax or translating to a subset of Python, essentially a new compiler. This is too complex to bundle.
 
 ### class ###
 
