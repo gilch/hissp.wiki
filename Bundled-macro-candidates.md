@@ -90,7 +90,7 @@ The `raise` `from` statement was added in Python 3.0. `raise foo from bar` is su
 foo.__cause__ = bar
 raise foo
 ```
-You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar))`, but you'd have to know this is possible, and both elements have to be instances, not classes. It's obscure enough and easy enough to mess up to make the `throw-from` macro worth having. Note that `__cause__` can also be set to `None`, per [PEP 415](https://peps.python.org/pep-0415/). The `raise`...`from None` statement was added in Python 3.3.
+You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar))`, but you'd have to know this is possible, and both elements have to be instances, not classes, unlike the statement. It's obscure enough and easy enough to mess up to make the `throw-from` macro worth having. Note that `__cause__` can also be set to `None`, per [PEP 415](https://peps.python.org/pep-0415/). The `raise`...`from None` statement was added in Python 3.3.
 
 ### break ###
 
