@@ -155,7 +155,7 @@ There's also `unless`, which is like a negated `when`. Clojure calls it `when-no
 
 ### while ###
 
-Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools (especially `takewhile` and `dropwhile`), which has the bundled `itr#` alias.
+Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools (especially `takewhile` and `dropwhile`), which has the bundled `i#` alias.
 
 Clojure uses loop/recur instead, which kind of sidesteps the mutation issue. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated.
 
@@ -390,24 +390,24 @@ Even nested comprehensions are still straightforward. `[[a+x for x in 'xy'] for 
            "ab"))
 ```
 
-If there are multiple `for`s, like `[a+x for a in 'ab' for x in 'xy']`, you'd need some more advanced itertools. The equivalent Lissp would be `(list (itr#starmap op#add (itr#product "ab" "xy")))`.
+If there are multiple `for`s, like `[a+x for a in 'ab' for x in 'xy']`, you'd need some more advanced itertools. The equivalent Lissp would be `(list (i#starmap op#add (i#product "ab" "xy")))`.
 
 If there's an early filter, like `[a+x for a in 'abracadabra' if a not in 'abr' for x in 'xy']`, then it can go on an input to `product`, like
 ```racket
-(list (itr#starmap op#add (itr#product (itr#filterfalse X#(op#contains "abr" X)
+(list (i#starmap op#add (i#product (i#filterfalse X#(op#contains "abr" X)
                                                         "abracadabra")
                                        "xy")))
 ```
 
 If there's a later filter that needs results from multiple iterables, like `[a+x for a in 'abc' for x in 'cba' if a!=x]`, it can go in the lambda if you use a `chain#` and return a list, like
 ```racket
-(list chain#(itr#starmap XY#(when (op#ne X Y)
+(list chain#(i#starmap XY#(when (op#ne X Y)
                               (@ (op#add X Y)))
-                         (itr#product "abc" "cba")))
+                         (i#product "abc" "cba")))
 ```
 This combination is basically the list monad, which is very general.
 
-Later filters might also skip intermediate loops. Not skipping them by putting the filter last may have unintended side effects. But the list monad pattern is general enough to implement `product` as well. E.g. `(list (itr#product "ab" "xy"))` could also be expressed as
+Later filters might also skip intermediate loops. Not skipping them by putting the filter last may have unintended side effects. But the list monad pattern is general enough to implement `product` as well. E.g. `(list (i#product "ab" "xy"))` could also be expressed as
 ```racket
 (list chain#(map (lambda a (map X#`(,a ,X)
                                 "xy"))
