@@ -334,6 +334,12 @@ You can create your own context managers by defining classes with the requisite 
 
 Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set!`.
 
+### async/await ###
+
+Coroutines via `async` statements were added in Python 3.5. They complicate Python's syntax a great deal and kind of make generators redundant. There were better and more general ways of handling this. Bifurcating the language into [red and blue functions](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/) was a mistake. Go did this better. Clojure copied it.
+
+Sadly, the ecosystem has already been polluted with red functions. Avoid them if at all possible. Write this part in Python if not. Also see `collections.abc` on how to do this stuff with classes. It's awkward.
+
 ## Tier 2: ##
 
 Python expression replacements. Hissp compiles to a subset of Python expressions. You can pretty much inject these anywhere, so not having them is not as big of a problem. Hebigo mostly does just that, but injections do interfere with code-walking macros and make it difficult to use Hissp subexpressions (although `let` goes a long way). Lissp could use alternatives.
