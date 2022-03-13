@@ -489,4 +489,4 @@ Also, lambdas are at this precedence level. They're one of the Hissp special for
 
 ### Assignment := ###
 
-Added in Python 3.8. Avoid injecting `:=` except as an optimization. It like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let`, is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set!`.
+Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let`, is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set!`.
