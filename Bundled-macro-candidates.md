@@ -435,6 +435,24 @@ A macro expanding to a simple skeleton class doesn't help much. You'd typically 
 
 Yield-from expressions were added in Python 3.3. These have basically the same problems and solutions. The added ability to decompose generator functions would make it possible to use control-structure macros in some cases, but not in others.
 
+#### f-strings ####
+
+Added in Python 3.6. Even if you inject them, the interpolated expressions must be written in Python, so injections are maybe not good enough. Given easy alternatives like `str.format()`, this isn't very important.
+
+It's possible to make f-strings via an `f#` macro similar to the `b#` macro we already have. It would have to do parsing (probably a simple regex) to extract Lissp expressions, and then it would have to compile the text. It's doable, but feels inelegant. The right solution for Lissp is probably something like Clojure's `str` function. Version 0.3 had an `enstr` in the prelude:
+```python
+def enstr(*xs):return''.join(''.__class__(x)for x in xs)`
+```
+In Lissp, that could be as simple as
+```racket
+(define enstr X#(.join "" (map str X)))
+```
+which is not that much harder than importing it.
+
+All sorts of extra Lissp "builtins" could be added to the prelude this way, but where does it end? It's better for these to be a separate library if they aren't essential.
+
+The implementation is trivial enough that enstr could be easily be made a macro, but it really feels like it wants to be a function, which makes it weird that you can't pass it to a higher-order function without wrapping it in a lambda first. Again all sorts of Lissp "builtins" could be added this way, and older versions of Lissp had more of these which have since been dropped. An `f#` seems less bad here, but the implementation would significantly be more difficult than the function it replaces. This is probably not worth bundling.
+
 ### Primaries ###
 
 Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
