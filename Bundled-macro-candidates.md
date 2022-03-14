@@ -499,7 +499,7 @@ Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most i
 
 Special forms and macros core to other Lisps, particularly Arc, Clojure, and maybe Scheme.
 
-Arc special forms
+Arc special forms.
 * `fn` - `lambda`
 * `if` - `cond`
 * `quasiquote` - `` ` ``
@@ -519,3 +519,22 @@ Arc assignment macros. Encourages mutations, which maybe should be avoided.
 * `pop` - Use Python's `list.pop()` etc.
 * `pull` - Makes more sense for linked lists. You probably want `filter()` in Python.
 
+Arc Boolean macros.
+* `and` - `&&` Finds first Falsey, else `True`
+* `or` - `||` Finds first Truthy, else `()`.
+* `nor` - Maybe not.
+
+Arc iteration macros
+* `while` - Probably `loop-from`. See while statement.
+* `until` - Just negate the while condition.
+* `whilet` - Like using `:=` in while condition. Use `the#`/`set!`.
+* `whiler` - Use 2-arg `iter()` in an `any-for`.
+* `loop` - `loop-from` again.
+* `drain` - unpack 2-arg `iter()` into a list.
+* `for` - Use `range()` in an `any-for`.
+* `repeat` - Use `range()` in an `any-for` and ignore the loop variable.
+* `forlen` - Use `len()` in a `range()` with `any-for`.
+* `each` - `any-for`.
+* `noisy-each` - Progress bars? Maybe not worth it.
+* `on` - `any*for` with `enumerate()`.
+* `ontable` - `any*for` on `.items()`.
