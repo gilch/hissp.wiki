@@ -574,4 +574,7 @@ Arc string macros.
 * `litmatch`
 * `endmatch`
 
+Arc table macros.
+* `obj` - `%`.
+* `w/table` - `the#`.
 
