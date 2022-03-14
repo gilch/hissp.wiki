@@ -332,9 +332,11 @@ Added in Python 2.3. Also an expression since Python 2.5. See the yield expressi
 
 ### with ###
 
-Python 2.5 added with statements. These are kind of redundant given higher-order functions, and you can convert them using `contextlib..ContextDecorator`. See the section on `def` for function decorators and on `try` for an example use.
+Python 2.5 added with statements. These are kind of redundant given higher-order functions. Most Python context managers also work as decorators, and you can convert any others. See `contextlib.ContextDecorator` as a mixin. See the section on `def` for function decorators and on `try` for an example use.
 
-You can create your own context managers by defining classes with the requisite `.__enter__()` and `.__exit__()` methods.
+You can create your own context managers by defining classes with the requisite `.__enter__()` and `.__exit__()` methods, preferably based on `ContextDecorator`.
+
+Using them as decorators doesn't work if you need the return value of `.__enter__()`, but you can call this yourself, patch on the instance with a no-op (like `lambda self, *a, **kw: self`) and then use as a decorator. This is error-prone enough to maybe be worth a macro or prelude function.
 
 ### nonlocal ###
 
