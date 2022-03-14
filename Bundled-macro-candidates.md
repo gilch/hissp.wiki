@@ -565,3 +565,6 @@ Arc list macros.
 * `accum`
 * `summing`
 
+Arc macro macros.
+* `mac` - `defmacro`
+* `w/uniq` - `$#`. Originally didn't work in nested templates. Needs work.
