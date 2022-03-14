@@ -338,6 +338,8 @@ You can create your own context managers by defining classes with the requisite 
 
 Using them as decorators doesn't work if you need the return value of `.__enter__()`, but you can call this yourself, patch on the instance with a no-op (like `lambda self, *a, **kw: self`) and then use as a decorator. This is error-prone enough to maybe be worth a macro or prelude function.
 
+The prelude function is `encontext`.
+
 ### nonlocal ###
 
 Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set!`.
