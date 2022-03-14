@@ -530,7 +530,7 @@ Arc iteration macros
 * `whilet` - Like using `:=` in while condition. Use `the#`/`set!`.
 * `whiler` - Use 2-arg `iter()` in an `any-for`.
 * `loop` - `loop-from` again.
-* `drain` - unpack 2-arg `iter()` into a list.
+* `drain` - call `list` on 2-arg `iter()`.
 * `for` - Use `range()` in an `any-for`.
 * `repeat` - Use `range()` in an `any-for` and ignore the loop variable.
 * `forlen` - Use `len()` in a `range()` with `any-for`.
