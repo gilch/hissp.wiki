@@ -578,3 +578,15 @@ Arc table macros.
 * `obj` - `%`.
 * `w/table` - `the#`.
 
+Arc variable macros.
+* `do`
+* `do1`
+* `def`
+* `defs`
+* `defmemo`
+* `safeset`
+* `with`
+* `let`
+* `withs`
+* `in`
+* `defhook`
