@@ -579,14 +579,14 @@ Arc table macros.
 * `w/table` - `the#`.
 
 Arc variable macros.
-* `do`
-* `do1`
-* `def`
-* `defs`
-* `defmemo`
-* `safeset`
-* `with`
-* `let`
-* `withs`
-* `in`
-* `defhook`
+* `do` - `progn`. Implied in `lambda` forms, and thereby in most macros with a body argument.
+* `do1` - `prog1`.
+* `def` - `define` on a `lambda`. Hebigo has one though.
+* `defs` - Do a `.update()` on `globals()`.
+* `defmemo` - Use `@functools.lru_cache`.
+* `safeset` - Use case isn't clear.
+* `with` - `let`.
+* `let` - `let`.
+* `withs` - `the#`/`set!`.
+* `in` - `op#contains` on a `@`.
+* `defhook` - Use case isn't clear. Needs more research.
