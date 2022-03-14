@@ -568,3 +568,10 @@ Arc list macros.
 Arc macro macros.
 * `mac` - `defmacro`
 * `w/uniq` - `$#`. Originally didn't work in nested templates. Needs work.
+
+Arc string macros.
+* `w/bars` - `print` with `sep`.
+* `litmatch`
+* `endmatch`
+
+
