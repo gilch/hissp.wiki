@@ -543,7 +543,8 @@ Arc conditional macros
 * `iflet` - `the#`/`set!` on a `cond`.
 * `when` - `when`
 * `whenlet` - `the#`/`set!` on a `when`.
-* `unless` - `unless`. Maybe not worth keeping? Just negate the condition in a `when`.
-* case
-* caselet
-* check
+* `unless` - `unless`.
+* `case` - `case`.
+* `caselet` - `the#`/`set!` on a `case`.
+* `check` - Maybe?
+
