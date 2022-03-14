@@ -548,3 +548,20 @@ Arc conditional macros
 * `caselet` - `the#`/`set!` on a `case`.
 * `check` - Maybe?
 
+Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
+* `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
+* `foo!bar` - `.` compiles all the way down to the Python level for attr access, but it's not as general.
+* `foo.bar` - `getattr`/`op#getitem`. Maybe worth adding.
+* `~foo` - `X#(op#not_ foo)`. Maybe worth adding.
+
+Arc has one-argument function literals with `[]` and `_`. The equivalent macro is `X#`.
+
+Arc list macros.
+* `conswhen`
+* `n-of`
+* `insort`
+* `insortnew`
+* `rand-choice`
+* `accum`
+* `summing`
+
