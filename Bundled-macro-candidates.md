@@ -494,3 +494,28 @@ Also, lambdas are at this precedence level. They're one of the Hissp special for
 ### Assignment := ###
 
 Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let` is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set!`.
+
+## Tier 3: ##
+
+Special forms and macros core to other Lisps, particularly Arc, Clojure, and maybe Scheme.
+
+Arc special forms
+* `fn` - `lambda`
+* `if` - `cond`
+* `quasiquote` - `` ` ``
+* `quote` - `quote`/`'`
+* `assign` - See assignment statement section
+
+Arc assignment macros. Encourages mutations, which maybe should be avoided.
+* `=` - `set!`
+* `wipe` - See del statement section.
+* `set` - Maybe not worth it. Use `(set! ... True)` instead.
+* `swap` - Maybe not worth it? Clojure doesn't seem to need it.
+* `rotate` - Maybe not worth it?
+* `++`/`--` - Equivalents in many other Lisps. Python gets by with `+= 1`/`-= 1` though.
+* `zap` - Maybe worth adding. Generalizes augmented assignments pretty well.
+* `push` - Use Python's `list.append()` etc.
+* `pushnew` - Unclear use case. Needs more research.
+* `pop` - Use Python's `list.pop()` etc.
+* `pull` - Makes more sense for linked lists. You probably want `filter()` in Python.
+
