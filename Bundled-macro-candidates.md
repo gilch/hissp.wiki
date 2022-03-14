@@ -538,3 +538,12 @@ Arc iteration macros
 * `noisy-each` - Progress bars? Maybe not worth it.
 * `on` - `any*for` with `enumerate()`.
 * `ontable` - `any*for` on `.items()`.
+
+Arc conditional macros
+* `iflet` - `the#`/`set!` on a `cond`.
+* `when` - `when`
+* `whenlet` - `the#`/`set!` on a `when`.
+* `unless` - `unless`. Maybe not worth keeping? Just negate the condition in a `when`.
+* case
+* caselet
+* check
