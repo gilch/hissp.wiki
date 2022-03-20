@@ -33,7 +33,7 @@ It's mostly not too bad in Hissp, but macros do help.
 ```racket
 ;; global -- define macro
 (.update (globals) : foo 2)
-;; attribute -- set! macro
+;; attribute -- set@ macro
 (setattr bar 'foo 2)
 ;; item -- set! macro
 (operator..setitem bar 'foo 2)
@@ -44,7 +44,7 @@ It's mostly not too bad in Hissp, but macros do help.
 ((lambda (a b : :* c)
    (print c b a))
  "abcdefg")
-;; reassignment -- the# and set! macros
+;; reassignment -- the# and set@ macros
 ;; where nested locals wouldn't do
 ((lambda (: the (types..SimpleNamespace))
    (setattr the 'foo 2)
@@ -56,7 +56,7 @@ Nested unpacking is harder, and not trivial with a macro either. Hebigo has full
 
 #### Augmented assignments ####
 
-(e.g. `+=`) were added in Python 2.0. The `operator` module has i-operators for these. E.g. `x = operator.iadd(x, y)` is equivalent to `x += y`. Where augmented assignments would do an in-place update, the assignment statement is redundant, and the operator function alone will do. Where it's not redundant, the target (`x` here) has to be repeated, once for the read, and once for the write. The `set!` macro could perhaps be enhanced to eliminate this repeat, but the complexity is probably not worth it.
+(e.g. `+=`) were added in Python 2.0. The `operator` module has i-operators for these. E.g. `x = operator.iadd(x, y)` is equivalent to `x += y`. Where augmented assignments would do an in-place update, the assignment statement is redundant, and the operator function alone will do. Where it's not redundant, the target (`x` here) has to be repeated, once for the read, and once for the write. The bundled macros for this are `zap!` and `zap@`.
 
 ### pass ###
 
@@ -350,7 +350,7 @@ The prelude function is `encontext`.
 
 ### nonlocal ###
 
-Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set!`.
+Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set@`.
 
 ### async/await ###
 
@@ -505,7 +505,7 @@ Also, lambdas are at this precedence level. They're one of the Hissp special for
 
 ### Assignment := ###
 
-Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let` is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set!`.
+Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let` is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set@`.
 
 ## Tier 3: ##
 
@@ -519,13 +519,13 @@ Arc special forms.
 * `assign` - See assignment statement section
 
 Arc assignment macros. Encourages mutations, which maybe should be avoided.
-* `=` - `set!`
+* `=` - `set!`/`set@`
 * `wipe` - Use `(set! ... False)` instead. Also see `del` statement section.
 * `set` - Maybe not worth it either. Use `(set! ... True)` instead.
 * `swap` - Maybe not worth it? Clojure doesn't seem to need it.
 * `rotate` - Maybe not worth it?
 * `++`/`--` - Equivalents in many other Lisps. Python gets by with `+= 1`/`-= 1` though.
-* `zap` - Maybe worth adding. Generalizes augmented assignments pretty well.
+* `zap` - `zap!`/`zap@`.
 * `push` - Use Python's `list.append()` etc.
 * `pushnew` - Unclear use case. Needs more research.
 * `pop` - Use Python's `list.pop()` etc.
@@ -539,7 +539,7 @@ Arc Boolean macros.
 Arc iteration macros
 * `while` - Probably `loop-from`. See while statement.
 * `until` - Just negate the while condition.
-* `whilet` - Like using `:=` in while condition. Use `the#`/`set!`.
+* `whilet` - Like using `:=` in while condition. Use `the#`/`set@`.
 * `whiler` - Use 2-arg `iter()` in an `any-for`.
 * `loop` - `loop-from` again.
 * `drain` - call `list` on 2-arg `iter()`.
@@ -552,12 +552,12 @@ Arc iteration macros
 * `ontable` - `any*for` on `.items()`.
 
 Arc conditional macros
-* `iflet` - `the#`/`set!` on a `cond`.
+* `iflet` - `the#`/`set@` on a `cond`.
 * `when` - `when`
-* `whenlet` - `the#`/`set!` on a `when`.
+* `whenlet` - `the#`/`set@` on a `when`.
 * `unless` - `unless`.
 * `case` - `case`.
-* `caselet` - `the#`/`set!` on a `case`.
+* `caselet` - `the#`/`set@` on a `case`.
 * `check` - Maybe?
 
 Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
@@ -599,6 +599,6 @@ Arc variable macros.
 * `safeset` - Use case isn't clear.
 * `with` - `let`.
 * `let` - `let`.
-* `withs` - `the#`/`set!`.
+* `withs` - `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Use case isn't clear. Needs more research.
