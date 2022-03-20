@@ -625,4 +625,24 @@ r7rs derived binding constructs
 * `let-values` - `let-from`. Python doesn't really have multiple value returns. The idiom is to return a tuple.
 * `let*-values` - Maybe worth adding a `let*-from` to make nested unpacking easier.
 
-r7rs derived sequencing constructs
+r7rs `begin` - `progn`. It doesn't splice nested `progn`s though. Maybe not worth doing in the bundled version.
+
+r7rs derived iterating constructs
+* `do` - `any-for` with `range`.
+* named `let` - `loop-from`.
+
+r7rs derived delayed-evaluation constructs
+Used with `promise?` and `make-promise` procedures.
+Python's standard library mostly uses stateful iterators for this kind of thing.
+* `delay` - Maybe `&#`, though that isn't memoized.
+* `force`/`delay-force` - Call it? Maybe worth adding. Compare to Clojure's `lazy-seq`.
+
+r7rs `parameterize` - Python doesn't exactly have dynamic vars, but `contextvars` may come close. These are mainly for the use of context managers used by Python's `with` statement. Ordinary attrs/items (including globals) can also be swapped out with `unittest.mock.patch`, which works as a decorator or context manager.
+
+r7rs `guard` - `prelude`/`engarde`.
+
+r7rs quasiquotation - `` ` ``, `,` `,@`. Pretty similar, although Lissp also qualifies symbols like Clojure.
+
+r7rs `case-lambda` - Compare with Clojure's multiple-arity function definitions. Python handles this with default arguments, which work fine in Hissp. `case` on `lambda`s work. Seems easier than defaults for macros sometimes, so may be worth adding?
+
+r7rs hygienic macro constructs. Too complex. Probably not happening. Use `defmacro` and template quotes instead.
