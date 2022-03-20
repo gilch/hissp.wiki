@@ -613,13 +613,13 @@ Clojure special forms
 * `let` - `let`. Destructuring may be too complex. `let*` is worth considering.
 * `letfn` - `the#`/`set@` or `type` with `self`?
 * `quote` - `quote`/`'`.
-* `var`
+* `var` - Not really applicable to Python's object model, but see `contextvars`.
 * `fn` - `lambda`
 * `loop`/`recur` - `loop-from`/`recur-from`.
 * `set!` - `set!`/`set@`
 * `throw` - `throw`. See also, `throw-from`.
 * `try` - `prelude`/`engarde`.
-* `monitor-enter` / `monitor-exit` - Maybe `prelude`/`encontext`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required.
+* `monitor-enter` / `monitor-exit` - Maybe `prelude`/`encontext`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
 
 ### r7rs ###
 
