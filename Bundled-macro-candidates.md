@@ -520,8 +520,8 @@ Arc special forms.
 
 Arc assignment macros. Encourages mutations, which maybe should be avoided.
 * `=` - `set!`
-* `wipe` - See del statement section.
-* `set` - Maybe not worth it. Use `(set! ... True)` instead.
+* `wipe` - Use `(set! ... False)` instead. Also see `del` statement section.
+* `set` - Maybe not worth it either. Use `(set! ... True)` instead.
 * `swap` - Maybe not worth it? Clojure doesn't seem to need it.
 * `rotate` - Maybe not worth it?
 * `++`/`--` - Equivalents in many other Lisps. Python gets by with `+= 1`/`-= 1` though.
