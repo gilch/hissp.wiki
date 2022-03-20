@@ -601,3 +601,28 @@ Arc variable macros.
 * `withs` - `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Use case isn't clear. Needs more research.
+
+r7rs primitive expressions
+Besides variables, literals, and calls, a number of special forms are called primitive.
+* `lambda` - `lambda`
+* `if` - `if-else`/`when`
+* `set!` - `set!`/`set@`/`define`
+* `include`/`include-ci` - probably `.#"from ... import *"`. See import section.
+
+r7rs derived conditional expressions
+* `cond` - `cond`
+* `case` - `case`
+* `and` - `&&`
+* `or` - `||`
+* `when` - `when`
+* `unless` - `unless`
+* `cond-expand` - Maybe `.#(cond ...`. Maybe not that applicable.
+
+r7rs derived binding constructs
+* `let` - `let`
+* `let*` - Maybe `the#`/`set@`. Just a recursive `let` expansion, so not hard to implement, but given the heavier cost of Python function calls, maybe this style should be discouraged? Mutating `SimpleNamespace`s isn't functional style though.
+* `letrec`/`letrec*` - `the#`/`set@` or possibly `type` with `self` arguments.
+* `let-values` - `let-from`. Python doesn't really have multiple value returns. The idiom is to return a tuple.
+* `let*-values` - Maybe worth adding a `let*-from` to make nested unpacking easier.
+
+r7rs derived sequencing constructs
