@@ -602,7 +602,7 @@ Arc variable macros.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Use case isn't clear. Needs more research.
 
-r7rs primitive expressions
+r7rs primitive expressions  
 Besides variables, literals, and calls, a number of special forms are called primitive.
 * `lambda` - `lambda`
 * `if` - `if-else`/`when`
