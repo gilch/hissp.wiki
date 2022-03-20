@@ -16,7 +16,7 @@ Python statement replacements. Statement types that were added later in Python's
 
 ### Expression statements ###
 
-Python expressions can be used as statements for their side effects. Top-level forms are normally expression statements in Hissp. The bundled macro for nested expression statements is `progn`, although pretty much any macro with a "body" does this implicitly, as does `lambda`.
+Python expressions can be used as statements for their side effects. Top-level forms are normally expression statements in Hissp. The bundled macro for nested expression statements is `progn`, although pretty much any macro with a "body" does this implicitly, as does the `lambda` special form.
 
 ### Assignment statements ###
 
