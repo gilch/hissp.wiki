@@ -511,7 +511,9 @@ Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most i
 
 Special forms and macros core to other Lisps, particularly Arc, Clojure, and maybe Scheme.
 
-Arc special forms.
+### Arc ###
+
+Arc special forms
 * `fn` - `lambda`
 * `if` - `cond`
 * `quasiquote` - `` ` ``
@@ -601,6 +603,8 @@ Arc variable macros.
 * `withs` - `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Use case isn't clear. Needs more research.
+
+### r7rs ###
 
 r7rs primitive expressions  
 Besides variables, literals, and calls, a number of special forms are called primitive.
