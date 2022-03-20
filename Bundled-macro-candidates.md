@@ -568,7 +568,7 @@ Arc has "special syntax" with symbols containing certain characters. Anarki migh
 
 Arc has one-argument function literals with `[]` and `_`. The equivalent macro is `X#`.
 
-Arc list macros.
+Arc's list macros are maybe not applicable to Hissp, which is based on tuples instead of linked lists.
 * `conswhen`
 * `n-of`
 * `insort`
@@ -583,8 +583,7 @@ Arc macro macros.
 
 Arc string macros.
 * `w/bars` - `print` with `sep`.
-* `litmatch`
-* `endmatch`
+* `litmatch`/`endmatch` - `str..startswith`, `re..match`, etc.
 
 Arc table macros.
 * `obj` - `%`.
