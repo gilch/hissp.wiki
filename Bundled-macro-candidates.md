@@ -604,6 +604,23 @@ Arc variable macros.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Use case isn't clear. Needs more research.
 
+### Clojure ###
+
+Clojure special forms
+* `def` - `define`
+* `if` - `if-else`/`when`
+* `do` - `progn`
+* `let` - `let`. Destructuring may be too complex. `let*` is worth considering.
+* `letfn` - `the#`/`set@` or `type` with `self`?
+* `quote` - `quote`/`'`.
+* `var`
+* `fn` - `lambda`
+* `loop`/`recur` - `loop-from`/`recur-from`.
+* `set!` - `set!`/`set@`
+* `throw` - `throw`. See also, `throw-from`.
+* `try` - `prelude`/`engarde`.
+* `monitor-enter` / `monitor-exit` - Maybe `prelude`/`encontext`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required.
+
 ### r7rs ###
 
 r7rs primitive expressions  
