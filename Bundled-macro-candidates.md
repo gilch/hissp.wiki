@@ -634,8 +634,31 @@ Clojure core macros
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
 * `case` - `case`
-* `comment` - Trivial implementation, but why not simply `_#(...)`? May be more useful for alternative readers like Hebigo.
+* `comment` - Trivial implementation, but why not simply `()_#(...)`? May be more useful for alternative readers like Hebigo.
 * `cond` - `cond`
+* `cond->`/`cond->>`
+* `condp`
+* `declare` - `(define None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
+* `definline` - Still "experimental" in Clojure. Probably not worth adding now.
+* `definterface` - Not really applicable. Python is duck typed and Hissp mostly doesn't support static type checking. But see the `abc` module.
+* `defmacro` - `defmacro`
+* `defmethod`/`defmulti` - `deftype`, probably. See also `@functools.singledispatch`. Clojure's approach is arguably superior to these (although not without problems), but given the ready alternatives, it's probably not worth bundling.
+* `defn` - `define` on a `lambda`. Hebigo handles this better, but it's more complex. Maybe not worth bundling. Anonymous functions are harder to deal with in stack traces, but any project limiting itself to only the bundled macros ought to be pretty small.
+* `defn-` - No such privacy in Python. Just name it using a leading underscore.
+* `defonce` - Given the way `importlib.reload()` works, something like this could make sense in Python. Maybe worth adding.
+* `defprotocol` - Maybe `abc`. Python is duck-typed, so interfaces don't apply.
+* `defrecord` - `namedtuple`
+* `defstruct` - Kind of obsoleted by `defrecord`.
+* `deftype` - `deftype`.
+* `delay` - Worth considering.
+* `deref` - `.get()` on a context var. Mostly not really applicable to Python's object model.
+* `doseq` - `any-for`.
+* `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
+* `dotimes` - `any-for` on a `range()`.
+* `doto` - `doto`.
+* `extend-protocol` - N/A. Duck typed.
+* `extend-type` - Maybe `register` from `singledispatch`. Python classes are also mutable.
+* `for` - `map`/`filter`/`i#`/`the#`/`set@`. Can also inject Python comprehensions, if necessary.
 
 ### r7rs ###
 
