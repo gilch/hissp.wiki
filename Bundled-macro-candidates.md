@@ -653,12 +653,49 @@ Clojure core macros
 * `delay` - Worth considering.
 * `deref` - `.get()` on a context var. Mostly not really applicable to Python's object model.
 * `doseq` - `any-for`.
-* `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
+* `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module for transactions. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
 * `dotimes` - `any-for` on a `range()`.
 * `doto` - `doto`.
 * `extend-protocol` - N/A. Duck typed.
 * `extend-type` - Maybe `register` from `singledispatch`. Python classes are also mutable.
 * `for` - `map`/`filter`/`i#`/`the#`/`set@`. Can also inject Python comprehensions, if necessary.
+* `future` - `concurrent.futures`
+* `gen-class` - `deftype`/`type`/`types.new_class()`/`exec`.
+* `gen-interface` - N/A. Duck typed.
+* `if-let` - `the#`/`set@` on `if-else`.
+* `if-not` - `unless`, `op#not_` on `if-else`. Probably no need.
+* `if-some` - `the#`/`set@` and whatever stricter truthiness test you want.
+* `import` - various. Python is not Java. See import section.
+* `io!` - `progn`. N/A; no STM.
+* `lazy-cat` - `i#chain`/`chain#`.
+* `lazy-seq` - probably worth adding.
+* `locking` - `prelude`/`encontext` with locks from `threading` module.
+* `memfn` - N/A, Python methods are already first-class.
+* `ns` - `prelude` maybe, and `_macro_`. Hissp uses Python's modules to store globals, just like Python.
+* `or` - `||`.
+* `proxy`, `proxy-super` - Probably N/A. Not in ClojureScript.
+* `pvalues` - See `concurrent.futures`.
+* `refer` - `define`/`.#"from ... import ...". See import section.
+* `refer-clojure` - Probably `prelude`.
+* `reify` - `type`, called immediately. Maybe no need?
+* `require` - see import section.
+* `some->`/`some->>` - Could maybe be done with `loop-from`/`recur-from`. Worth considering.
+* `sync` - N/A; no STM.
+* `time` - `time#`.
+* `vswap!` - volatile semantics are not really applicable to Python's object model, since everything is on the heap.
+* `when` - `when`
+* `when-first`
+* `when-let` - `the#`/`set@` on `when`.
+* `when-not` - `unless`.
+* `when-some`
+* `while`
+* `with-bindings`
+* `with-in-str`
+* `with-local-vars`
+* `with-open`
+* `with-out-str`
+* `with-precision`
+* `with-redefs` - unittest.mock.patch
 
 ### r7rs ###
 
