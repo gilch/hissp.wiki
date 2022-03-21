@@ -621,6 +621,22 @@ Clojure special forms
 * `try` - `prelude`/`engarde`.
 * `monitor-enter` / `monitor-exit` - Maybe `prelude`/`encontext`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
 
+Clojure core macros
+* `->`/`->>` - `->`/`->>`
+* `.` - `getattr`/`foo.bar`/`(.bar self ...)`
+* `..` - `->` with `getattr`. Maybe worth adding.
+* `alias` - `alias`
+* `amap` - `map`. See `array` module.
+* `and` - `&&`, which uses Python truthiness.
+* `areduce` - `functools.reduce`.
+* `as->` - Maybe `the#`/`set@`. Worth adding?
+* `assert` - `assert-that`
+* `binding` - Maybe `contextvars` or `unittest.mock.patch`.
+* `bound-fn`/`bound-fn*`
+* `case` - `case`
+* `comment` - Trivial implementation, but why not simply `_#(...)`? May be more useful for alternative readers like Hebigo.
+* `cond` - `cond`
+
 ### r7rs ###
 
 r7rs primitive expressions  
