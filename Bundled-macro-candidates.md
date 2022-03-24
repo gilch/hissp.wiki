@@ -362,7 +362,7 @@ Lissp can still do async with classes. See `collections.abc` for how. It's awkwa
 
 ### match ###
 
-And its `case` clauses. New in Python 3.10. This does seem like a good fit for the functional style. Haskell, for example, has something similar. Hissp is currently targeting Python 3.8, so it's really hard to call this essential, but `case` would have been nice to have in a number of places. Rich Hickey [mentioned](https://gist.github.com/reborg/dc8b0c96c397a56668905e2767fd697f#why-no-pattern-matching) that he liked the destructuring part but not the matching part, which is why destructuring is built into Clojure, but not pattern matching. Macros are certainly powerful enough to do this kind of thing, so there is a Clojure library to do it. Hebigo already has Clojure-style destructuring, and it's already too complex for a bundled macro. This plus a `cond` or multiple dispatch methods come close to pattern matching. This one is probably not happening.
+And its `case` clauses. New in Python 3.10. This does seem like a good fit for the functional style. Haskell, for example, has something similar. Hissp is currently targeting Python 3.8, so it's really hard to call this essential, but `match`/`case` would have been nice to have in a number of places. Rich Hickey [mentioned](https://gist.github.com/reborg/dc8b0c96c397a56668905e2767fd697f#why-no-pattern-matching) that he liked the destructuring part but not the matching part, which is why destructuring is built into Clojure, but not pattern matching. Macros are certainly powerful enough to do this kind of thing, so there is a Clojure library to do it. Hebigo already has Clojure-style destructuring, and it's already too complex for a bundled macro. This plus a `cond` or multiple dispatch methods come close to pattern matching. This one is probably not happening.
 
 ## Tier 2: ##
 
@@ -610,7 +610,7 @@ Clojure special forms
 * `def` - `define`
 * `if` - `if-else`/`when`
 * `do` - `progn`
-* `let` - `let*from`. Full destructuring may be too complex, but this can do one layer at a time.
+* `let` - `let*from`. Full destructuring may be too complex to bundle, but this can do it layer-by-layer. You can also destructure dicts by converting them to iterables of values with a known order, like `(map foo.get keys)`.
 * `letfn` - `the#`/`set@` or `type` with `self`?
 * `quote` - `quote`/`'`.
 * `var` - Not really applicable to Python's object model, but see `contextvars`.
