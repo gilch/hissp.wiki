@@ -610,7 +610,7 @@ Clojure special forms
 * `def` - `define`
 * `if` - `if-else`/`when`
 * `do` - `progn`
-* `let` - `let`. Destructuring may be too complex. `let*` is worth considering.
+* `let` - `let*from`. Full destructuring may be too complex, but this can do one layer at a time.
 * `letfn` - `the#`/`set@` or `type` with `self`?
 * `quote` - `quote`/`'`.
 * `var` - Not really applicable to Python's object model, but see `contextvars`.
@@ -717,10 +717,10 @@ r7rs derived conditional expressions
 
 r7rs derived binding constructs
 * `let` - `let`
-* `let*` - Maybe `the#`/`set@`. Just a recursive `let` expansion, so not hard to implement, but given the heavier cost of Python function calls, maybe this style should be discouraged? Mutating `SimpleNamespace`s isn't functional style though.
+* `let*` - `let*`
 * `letrec`/`letrec*` - `the#`/`set@` or possibly `type` with `self` arguments.
 * `let-values` - `let-from`. Python doesn't really have multiple value returns. The idiom is to return a tuple.
-* `let*-values` - Maybe worth adding a `let*-from` to make nested unpacking easier.
+* `let*-values` - `let*from`. Again, this just unpacks.
 
 r7rs `begin` - `progn`. It doesn't splice nested `progn`s though. Maybe not worth doing in the bundled version.
 
