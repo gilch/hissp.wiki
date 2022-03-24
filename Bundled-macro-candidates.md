@@ -346,7 +346,7 @@ You can create your own context managers by defining classes with the requisite 
 
 Using them as decorators doesn't work if you need the return value of `.__enter__()`, but you can call this yourself, patch on the instance with a no-op (like `lambda self, *a, **kw: self`) and then use as a decorator. This is error-prone enough to maybe be worth a macro or prelude function.
 
-The prelude function is `encontext`.
+The prelude function is `enter`.
 
 ### nonlocal ###
 
@@ -619,7 +619,7 @@ Clojure special forms
 * `set!` - `set!`/`set@`
 * `throw` - `throw`. See also, `throw-from`.
 * `try` - `prelude`/`engarde`.
-* `monitor-enter` / `monitor-exit` - Maybe `prelude`/`encontext`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
+* `monitor-enter` / `monitor-exit` - Maybe `prelude`/`enter`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
 
 Clojure core macros
 * `->`/`->>` - `->`/`->>`
@@ -669,7 +669,7 @@ Clojure core macros
 * `io!` - `progn`. N/A; no STM.
 * `lazy-cat` - `i#chain`/`chain#`.
 * `lazy-seq` - probably worth adding.
-* `locking` - `prelude`/`encontext` with locks from `threading` module.
+* `locking` - `prelude`/`enter` with locks from `threading` module.
 * `memfn` - N/A, Python methods are already first-class.
 * `ns` - `prelude` maybe, and `_macro_`. Hissp uses Python's modules to store globals, just like Python.
 * `or` - `||`.
