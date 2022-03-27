@@ -733,6 +733,7 @@ Used with `promise?` and `make-promise` procedures.
 * `delay`
 * `force`
 * `delay-force`
+
 These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. We still need a `yield` though. Can `lazy-seq` do it any better?
 
 r7rs `parameterize` - Python doesn't exactly have dynamic vars, but `contextvars` may come close. These are mainly for the use of context managers used by Python's `with` statement. Ordinary attrs/items (including globals) can also be swapped out with `unittest.mock.patch`, which works as a decorator or context manager.
