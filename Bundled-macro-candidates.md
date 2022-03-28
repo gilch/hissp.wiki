@@ -453,7 +453,7 @@ Even if you inject it, it converts the immediately containing function, making i
 
 Drython did this with threads. That's doable, but threads are much heavier than generators, and (due to nondeterministic behavior from race conditions) threaded code is very error-prone and difficult to test, although the GIL reduces the scope of the problem, but only on CPython (and also makes threading pointless most of the time). The alternative is defining an `Iterable` or `Generator` class. With the standard-library abstract base classes, you only need to implement `__iter__` or `send` and `throw`, respectively, and iterators can usually be made with itertools. We already have the `deftype` macro, but a bundled `defgenerator` macro could be special-cased to make defining a generator class easier. But how should it work?
 
-A macro expanding to a simple skeleton class doesn't help much. You'd typically still have to set up some kind of state machine. A macro expanding to the skeleton class plus some state-machine code might be more useful, but this is getting too complex for a bundled macro. Something like Clojure's `lazy-seq` might be more workable.
+A macro expanding to a simple skeleton class doesn't help much. You'd typically still have to set up some kind of state machine. A macro expanding to the skeleton class plus some state-machine code might be more useful, but this is getting too complex for a bundled macro. Something like Clojure's `lazy-seq` might is more workable. The bundled macro for that is `lazy#`.
 
 Yield-from expressions were added in Python 3.3. These have basically the same problems and solutions. The added ability to decompose generator functions would make it possible to use control-structure macros in some cases, but not in others.
 
@@ -668,7 +668,7 @@ Clojure core macros
 * `import` - various. Python is not Java. See import section.
 * `io!` - `progn`. N/A; no STM.
 * `lazy-cat` - `i#chain`/`chain#`.
-* `lazy-seq` - probably worth adding.
+* `lazy-seq` - `lazy#` and maybe `i#tee`—Python's iterators are stateful, unlike Clojure's seqs.
 * `locking` - `prelude`/`enter` with locks from `threading` module.
 * `memfn` - N/A, Python methods are already first-class.
 * `ns` - `prelude` maybe, and `_macro_`. Hissp uses Python's modules to store globals, just like Python.
@@ -734,7 +734,7 @@ Used with `promise?` and `make-promise` procedures.
 * `force`
 * `delay-force`
 
-These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. We still need a `yield` though. Can `lazy-seq` do it any better?
+These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. For occasional re-use of iterators, there's `itertools.tee`. We still need a `yield` though. See `lazy-seq` in the Clojure section.
 
 r7rs `parameterize` - Python doesn't exactly have dynamic vars, but `contextvars` may come close. These are mainly for the use of context managers used by Python's `with` statement. Ordinary attrs/items (including globals) can also be swapped out with `unittest.mock.patch`, which works as a decorator or context manager.
 
