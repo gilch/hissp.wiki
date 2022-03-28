@@ -171,7 +171,7 @@ There's also `unless`, which is like a negated `when`. Clojure calls it `when-no
 
 Lissp doesn't have a great alternative, because `while` has to reassign locals, something Hissp doesn't like to do. You can get a long way with itertools (especially `takewhile` and `dropwhile`), which has the bundled `i#` alias.
 
-Clojure uses loop/recur instead, which kind of sidesteps the mutation issue. Scheme has full TCO. Arc has a while though. Looping in CL is ...too complicated.
+Clojure uses loop/recur instead, which kind of sidesteps the mutation issue. It does have a while though it's not often used. Scheme has full TCO. Arc has a while too. Looping in CL is ...too complicated.
 
 The bundled `loop-from` macro with a `recur-from` anaphor turned out to not be too difficult to implement. This is a very general looping construct, similar to Clojure's `loop/recur`, but less strict about the tail positioning and without Clojure's destructuring. A while loop is straightforward:
 ```racket
