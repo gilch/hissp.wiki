@@ -653,7 +653,7 @@ Clojure core macros
 * `delay` - Worth considering.
 * `deref` - `.get()` on a context var. Mostly not really applicable to Python's object model.
 * `doseq` - `any-for`.
-* `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module for transactions. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
+* `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module for how to do transactions in memory. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
 * `dotimes` - `any-for` on a `range()`.
 * `doto` - `doto`.
 * `extend-protocol` - N/A. Duck typed.
