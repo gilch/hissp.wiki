@@ -52,7 +52,7 @@ It's mostly not too bad in Hissp, but macros do help.
    (setattr the 'foo 3)
    (print the.foo)))
 ```
-Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though.
+Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though. The bundled macro for this is `let*from`, which expands to nested `let-from`s, so nested unpacking can be accomplished via intermediate variables. Not quite as nice as Python, but close enough to be usable.
 
 #### Augmented assignments ####
 
