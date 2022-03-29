@@ -529,7 +529,7 @@ Arc assignment macros. Encourages mutations, which maybe should be avoided.
 * `++`/`--` - Equivalents in many other Lisps. Python gets by with `+= 1`/`-= 1` though.
 * `zap` - `zap!`/`zap@`.
 * `push` - Use Python's `list.append()` etc.
-* `pushnew` - Unclear use case. Needs more research.
+* ⭐ `pushnew` - Unclear use case. Needs more research.
 * `pop` - Use Python's `list.pop()` etc.
 * `pull` - Makes more sense for linked lists. You probably want `filter()` in Python.
 
@@ -560,9 +560,9 @@ Arc conditional macros
 * `unless` - `unless`.
 * `case` - `case`.
 * `caselet` - `the#`/`set@` on a `case`.
-* `check` - Maybe?
+* ⭐ `check` - Maybe?
 
-Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
+⭐ Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
 * `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
 * `foo!bar` - `.` compiles all the way down to the Python level for attr access, but it's not as general.
 * `foo.bar` - `getattr`/`op#getitem`. Maybe worth adding.
@@ -581,7 +581,7 @@ Arc's list macros are maybe not applicable to Hissp, which is based on tuples in
 
 Arc macro macros.
 * `mac` - `defmacro`
-* `w/uniq` - `$#`. Originally didn't work in nested templates. Needs work.
+* ⭐ `w/uniq` - `$#`. Originally didn't work in nested templates. Needs work.
 
 Arc string macros.
 * `w/bars` - `print` with `sep`.
@@ -602,7 +602,7 @@ Arc variable macros.
 * `let` - `let`.
 * `withs` - `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
-* `defhook` - Use case isn't clear. Needs more research.
+* ⭐ `defhook` - Use case isn't clear. Needs more research.
 
 ### Clojure ###
 
@@ -624,12 +624,12 @@ Clojure special forms
 Clojure core macros
 * `->`/`->>` - `->`/`->>`
 * `.` - `getattr`/`foo.bar`/`(.bar self ...)`
-* `..` - `->` with `getattr`. Maybe worth adding.
+* ⭐ `..` - `->` with `getattr`. Maybe worth adding.
 * `alias` - `alias`
 * `amap` - `map`. See `array` module.
 * `and` - `&&`, which uses Python truthiness.
 * `areduce` - `functools.reduce`.
-* `as->` - Maybe `the#`/`set@`. Worth adding?
+* ⭐ `as->` - Maybe `the#`/`set@`. Worth adding?
 * `assert` - `ensure`
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
@@ -637,7 +637,7 @@ Clojure core macros
 * `comment` - Trivial implementation, but why not simply `()_#(...)`? May be more useful for alternative readers like Hebigo.
 * `cond` - `cond`
 * `cond->`/`cond->>`
-* `condp`
+* `condp` - ⭐
 * `declare` - `(define None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
 * `definline` - Still "experimental" in Clojure. Probably not worth adding now.
 * `definterface` - Not really applicable. Python is duck typed and Hissp mostly doesn't support static type checking. But see the `abc` module.
@@ -645,12 +645,12 @@ Clojure core macros
 * `defmethod`/`defmulti` - `deftype`, probably. See also `@functools.singledispatch`. Clojure's approach is arguably superior to these (although not without problems), but given the ready alternatives, it's probably not worth bundling.
 * `defn` - `define` on a `lambda`. Hebigo handles this better, but it's more complex. Maybe not worth bundling. Anonymous functions are harder to deal with in stack traces, but any project limiting itself to only the bundled macros ought to be pretty small.
 * `defn-` - No such privacy in Python. Just name it using a leading underscore.
-* `defonce` - Given the way `importlib.reload()` works, something like this could make sense in Python. Maybe worth adding.
+* ⭐ `defonce` - Given the way `importlib.reload()` works, something like this could make sense in Python. Maybe worth adding.
 * `defprotocol` - Maybe `abc`. Python is duck-typed, so interfaces don't apply.
 * `defrecord` - `namedtuple`
 * `defstruct` - Kind of obsoleted by `defrecord`.
 * `deftype` - `deftype`.
-* `delay` - Worth considering.
+* `delay` - Probably `lazy#`.
 * `deref` - `.get()` on a context var. Mostly not really applicable to Python's object model.
 * `doseq` - `any-for`.
 * `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module for how to do transactions in memory. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
@@ -679,22 +679,22 @@ Clojure core macros
 * `refer-clojure` - Probably `prelude`.
 * `reify` - `type`, called immediately. Maybe no need?
 * `require` - see import section.
-* `some->`/`some->>` - Could maybe be done with `loop-from`/`recur-from`. Worth considering.
+* ⭐ `some->`/`some->>` - Could maybe be done with `loop-from`/`recur-from`. Worth considering.
 * `sync` - N/A; no STM.
 * `time` - `time#`.
 * `vswap!` - volatile semantics are not really applicable to Python's object model, since everything is on the heap.
 * `when` - `when`
-* `when-first`
+* `when-first` - ⭐
 * `when-let` - `the#`/`set@` on `when`.
 * `when-not` - `unless`.
-* `when-some`
-* `while`
-* `with-bindings`
-* `with-in-str`
-* `with-local-vars`
-* `with-open`
-* `with-out-str`
-* `with-precision`
+* `when-some` - ⭐
+* `while` - ⭐
+* `with-bindings` - ⭐
+* `with-in-str` - ⭐
+* `with-local-vars` - ⭐
+* `with-open` - ⭐
+* `with-out-str` - ⭐
+* `with-precision` - ⭐
 * `with-redefs` - unittest.mock.patch
 
 ### r7rs ###
@@ -742,6 +742,6 @@ r7rs `guard` - `prelude`/`engarde`.
 
 r7rs quasiquotation - `` ` ``, `,` `,@`. Pretty similar, although Lissp also qualifies symbols like Clojure.
 
-r7rs `case-lambda` - Compare with Clojure's multiple-arity function definitions. Python handles this with default arguments, which work fine in Hissp. `case` on `lambda`s work. Seems easier than defaults for macros sometimes, so may be worth adding?
+r7rs ⭐ `case-lambda` - Compare with Clojure's multiple-arity function definitions. Python handles this with default arguments, which work fine in Hissp. `case` on `lambda`s work. Seems easier than defaults for macros sometimes, so maybe worth adding?
 
 r7rs hygienic macro constructs. Too complex. Probably not happening. Use `defmacro` and template quotes instead.
