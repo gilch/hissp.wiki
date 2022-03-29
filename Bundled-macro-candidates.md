@@ -597,7 +597,7 @@ Arc variable macros.
 * `def` - `define` on a `lambda`. Hebigo has one though.
 * `defs` - Do a `.update()` on `globals()`.
 * `defmemo` - Use `@functools.lru_cache`.
-* `safeset` - Use case isn't clear.
+* ⭐ `safeset` - Use case isn't clear.
 * `with` - `let`.
 * `let` - `let`.
 * `withs` - `the#`/`set@`.
