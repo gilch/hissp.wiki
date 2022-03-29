@@ -688,14 +688,16 @@ Clojure core macros
 * `when-let` - `the#`/`set@` on `when`.
 * `when-not` - `unless`.
 * `when-some` - ⭐
-* `while` - ⭐
-* `with-bindings` - ⭐
-* `with-in-str` - ⭐
-* `with-local-vars` - ⭐
-* `with-open` - ⭐
-* `with-out-str` - ⭐
-* `with-precision` - ⭐
-* `with-redefs` - unittest.mock.patch
+* `while` - see while section.
+
+Clojure `with-` macros. Uses `enter`. See the with statement section.
+* `with-bindings` - `contextvars.copy_context.run` on a contex var. Or maybe with `unittest.mock.patch`.
+* `with-in-str` - with `unittest.mock.patch` on `sys.stdin`, replacing with an `io.StringIO` object.
+* `with-local-vars` - `the#`/`set@`. Probably the closest Clojure equivalent to these.
+* `with-open` - with `contextlib.closing`. Closable things are often context managers in their own right in Python though.
+* `with-out-str` - with `contextlib.redirect_stdout`.
+* `with-precision` - with `decimal.localcontext`.
+* `with-redefs` - with `unittest.mock.patch`.
 
 ### r7rs ###
 
