@@ -623,10 +623,10 @@ Clojure special forms
 * `monitor-enter` / `monitor-exit` - Maybe `prelude`/`enter`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
 
 Clojure core macros
-* `->`/`->>` - `->`/`->>`
+* `->`/`->>` - `->`/`->>`.
 * `.` - `getattr`/`foo.bar`/`(.bar self ...)`
 * ⭐ `..` - `->` with `getattr`. Maybe worth adding.
-* `alias` - `alias`
+* `alias` - `alias`.
 * `amap` - `map`. See `array` module.
 * `and` - `&&`, which uses Python truthiness.
 * `areduce` - `functools.reduce`.
@@ -634,21 +634,21 @@ Clojure core macros
 * `assert` - `ensure`
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
-* `case` - `case`
+* `case` - `case`.
 * `comment` - Trivial implementation, but why not simply `()_#(...)`? May be more useful for alternative readers like Hebigo.
-* `cond` - `cond`
+* `cond` - `cond`.
 * `cond->`/`cond->>`
 * `condp` - ⭐
 * `declare` - `(define None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
 * `definline` - Still "experimental" in Clojure. Probably not worth adding now.
 * `definterface` - Not really applicable. Python is duck typed and Hissp mostly doesn't support static type checking. But see the `abc` module.
-* `defmacro` - `defmacro`
+* `defmacro` - `defmacro`.
 * `defmethod`/`defmulti` - `deftype`, probably. See also `@functools.singledispatch`. Clojure's approach is arguably superior to these (although not without problems), but given the ready alternatives, it's probably not worth bundling.
 * `defn` - `define` on a `lambda`. Hebigo handles this better, but it's more complex. Maybe not worth bundling. Anonymous functions are harder to deal with in stack traces, but any project limiting itself to only the bundled macros ought to be pretty small.
 * `defn-` - No such privacy in Python. Just name it using a leading underscore.
-* ⭐ `defonce` - Given the way `importlib.reload()` works, something like this could make sense in Python. Maybe worth adding.
+* `defonce` - `defonce`.
 * `defprotocol` - Maybe `abc`. Python is duck-typed, so interfaces don't apply.
-* `defrecord` - `namedtuple`
+* `defrecord` - `namedtuple`.
 * `defstruct` - Kind of obsoleted by `defrecord`.
 * `deftype` - `deftype`.
 * `delay` - Probably `prelude`/`Ensue`.
