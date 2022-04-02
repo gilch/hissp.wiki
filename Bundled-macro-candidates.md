@@ -603,7 +603,7 @@ Arc variable macros.
 * `let` - `let`.
 * `withs` - `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
-* ⭐ `defhook` - Use case isn't clear. Needs more research.
+* `defhook` - Not clear what these are for. Just use a module.
 
 ### Clojure ###
 
