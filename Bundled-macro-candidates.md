@@ -336,7 +336,7 @@ CPython can completely omit assertion bytecode when `__debug__` is False, but th
 
 ### yield ###
 
-Added in Python 2.3. Also an expression since Python 2.5. See the yield expression section.
+Added in Python 2.3. Also an expression since Python 2.5. See the yield expression section. The `prelude` macro defines an `Ensue` class for this.
 
 ### with ###
 
@@ -449,16 +449,14 @@ Cases more complex than these are rare in Python code. Comprehensions that get t
 
 #### yield expressions ####
 
-Even if you inject it, it converts the immediately containing function, making it incompatible with control-structure macros that expand to lambdas. A deep code-rewriting macro could theoretically implement goroutines like Clojure's core.async did, which can park a function's state on a virtual virtual [sic] machine. It is a goal of Hissp to make this kind of thing (as easy as reasonably) possible, but it's probably too complex for a bundled macro.
+Even if you inject it, `yield` converts only the immediately containing function to a generator function, making it incompatible with control-structure macros that expand to lambdas. A deep code-rewriting macro could theoretically implement goroutines like Clojure's core.async did, which can park a function's state on a virtual virtual [sic] machine. It is a goal of Hissp to make this kind of thing (as easy as reasonably) possible, but it's probably too complex for a bundled macro.
 
-Drython did this with threads. That's doable, but threads are much heavier than generators, and (due to nondeterministic behavior from race conditions) threaded code is very error-prone and difficult to test, although the GIL reduces the scope of the problem, but only on CPython (and also makes threading pointless most of the time). The alternative is defining an `Iterable` or `Generator` class. With the standard-library abstract base classes, you only need to implement `__iter__` or `send` and `throw`, respectively, and iterators can usually be made with itertools. We already have the `deftype` macro, but a bundled `defgenerator` macro could be special-cased to make defining a generator class easier. But how should it work?
+Drython did this with threads. That's doable, but threads are much heavier than generators, and (due to nondeterministic behavior from race conditions) threaded code is very error-prone and difficult to test, although the GIL reduces the scope of the problem, but only on CPython (and also makes threading pointless most of the time). The alternative is defining an `Iterable` or `Generator` class. With the standard-library abstract base classes, you only need to implement `__iter__` or `send` and `throw`, respectively, and iterators can usually be made with itertools. We already have the `deftype` macro, but defining a generator class is not nearly as easy as using `yield`.
 
-A macro expanding to a simple skeleton class doesn't help much. You'd typically still have to set up some kind of state machine. A macro expanding to the skeleton class plus some state-machine code might be more useful, but this is getting too complex for a bundled macro. Something like Clojure's `lazy-seq` is more workable. The bundled `prelude` macro defines an `Ensue` for that. It allows loop/recur-style Hissp code to produce fully-capable lazy generators almost as easily as a `yield` expression.
+A macro expanding to a simple skeleton class doesn't help much. You'd typically still have to set up some kind of state machine. A macro expanding to the skeleton class plus some state-machine code might be more useful, but this is getting too complex for a bundled macro. Something like Clojure's `lazy-seq` is more workable. The bundled `prelude` macro defines an `Ensue` class for that. It allows loop/recur-style Hissp code to produce fully-capable lazy generators almost as easily as a Python generator function.
 
 ##### yield from #####
-Yield-from expressions were added in Python 3.3. These have basically the same problems and solutions. The added ability to extract sub-generator functions would make it possible to use control-structure macros in some cases, but not in others.
-
-⭐`Ensue` is implemented in terms of the less general `yield`. It could perhaps be enhanced to use yield-from as well, but even hand-minified down to eight lines, it is already by far the most complex definition in the prelude. `yield from` alone almost works. You'd have to yield iterables instead of their elements. This works for output. If you want to yield one, just put it in a list. The problem is in accepting sends. Lists can't do that. Now we have a chicken-egg problem: we can't accepts sends without a generator, which we need to define said generator. You need both, or an adapter. Worth considering, but maybe not worth it? 
+Yield-from expressions were added in Python 3.3. These have basically the same problems and solutions. The added ability to extract sub-generator functions would make it possible to use control-structure macros in some cases, but not in others. `Ensue` can also yield from.
 
 #### f-strings ####
 
