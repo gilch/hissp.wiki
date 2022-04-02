@@ -530,7 +530,7 @@ Arc assignment macros. Encourages mutations, which maybe should be avoided.
 * `++`/`--` - Equivalents in many other Lisps. Python gets by with `+= 1`/`-= 1` though.
 * `zap` - `zap!`/`zap@`.
 * `push` - Use Python's `list.append()` etc.
-* `pushnew` - Also in Common Lisp. You probably want a set.
+* `pushnew` - Also in Common Lisp. You probably want a set: `#`.
 * `pop` - Use Python's `list.pop()` etc.
 * `pull` - Makes more sense for linked lists. You probably want `filter()` in Python.
 
