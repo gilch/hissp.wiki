@@ -596,9 +596,9 @@ Arc variable macros.
 * `do` - `progn`. Implied in `lambda` forms, and thereby in most macros with a body argument.
 * `do1` - `prog1`.
 * `def` - `define` on a `lambda`. Hebigo has one though.
-* `defs` - Do a `.update()` on `globals()`.
+* `defs` - Do an `.update()` on `globals()`.
 * `defmemo` - Use `@functools.lru_cache`.
-* ⭐ `safeset` - Use case isn't clear.
+* `safeset` - Doesn't seem that useful. Probably not worth bundling.
 * `with` - `let`.
 * `let` - `let`.
 * `withs` - `the#`/`set@`.
