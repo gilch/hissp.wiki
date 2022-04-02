@@ -561,7 +561,7 @@ Arc conditional macros
 * `unless` - `unless`.
 * `case` - `case`.
 * `caselet` - `the#`/`set@` on a `case`.
-* ⭐ `check` - Maybe?
+* `check` - `the#`/`set@` on `if-else`.
 
 ⭐ Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
 * `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
