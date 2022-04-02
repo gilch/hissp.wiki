@@ -685,10 +685,10 @@ Clojure core macros
 * `time` - `time#`.
 * `vswap!` - volatile semantics are not really applicable to Python's object model, since everything is on the heap.
 * `when` - `when`
-* `when-first` - ⭐
+* `when-first` - probably not worth bundling. Python doesn't really have seqs. Iterators wouldn't work. Empty collections are already falsey.
 * `when-let` - `the#`/`set@` on `when`.
 * `when-not` - `unless`.
-* `when-some` - ⭐
+* `when-some` - `the#`/`set@` on `when` with an appropriate operator.
 * `while` - see while section.
 
 Clojure `with-` macros. Uses `enter`. See the with statement section.
