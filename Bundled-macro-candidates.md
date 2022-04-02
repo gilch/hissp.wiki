@@ -637,7 +637,7 @@ Clojure core macros
 * `case` - `case`.
 * `comment` - Trivial implementation, but why not simply `()_#(...)`? May be more useful for alternative readers like Hebigo.
 * `cond` - `cond`.
-* `cond->`/`cond->>`
+* ⭐ `cond->`/`cond->>`
 * `condp` - Probably `cond`. The :>> makes it complicated. Scheme, Python, and Common Lisp don't appear to have it. Maybe not worth it.
 * `declare` - `(define None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
 * `definline` - Still "experimental" in Clojure. Probably not worth adding now.
