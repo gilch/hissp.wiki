@@ -21,7 +21,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 ## Bundled Macros Summary ##
 
 ### tier 1: Python statements ###
-* `any*for`/`any-for` - `for`.
+* `any*map`/`any-map` - `for`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
 * `deftype`/`deftype@` - `class`. Decorator version not clearly worth it, as decorators are just sugar.
@@ -157,7 +157,7 @@ You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar
 
 ### break ###
 
-`any-for` and `any*for` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
+`any-map` and `any*map` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
 
 ### continue ###
 
@@ -248,11 +248,11 @@ Lissp doesn't look so bad here:
     (print x)
     (recur-from (@ (op#sub x 1)))))
 ```
-Python's `while` also has an optional `else` clause like `for` does, to do a default action when a computation has exhausted other possibilities. Most other languages with a while get along fine without it. `loop-from` can return anything, so you can handle it the same way as `any-for` and `any*for`.
+Python's `while` also has an optional `else` clause like `for` does, to do a default action when a computation has exhausted other possibilities. Most other languages with a while get along fine without it. `loop-from` can return anything, so you can handle it the same way as `any-map` and `any*map`.
 
 ### for ###
 
-`any-for` and `any*for` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
+`any-map` and `any*map` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
 ```racket
 (any (map (lambda c (print c))
           "abc"))
@@ -592,16 +592,16 @@ Arc iteration macros
 * `while` - Probably `loop-from`. See while statement.
 * `until` - Just negate the while condition.
 * `whilet` - Like using `:=` in while condition. Use `the#`/`set@`.
-* `whiler` - Use 2-arg `iter()` in an `any-for`.
+* `whiler` - Use 2-arg `iter()` in an `any-map`.
 * `loop` - `loop-from` again.
 * `drain` - call `list` on 2-arg `iter()`.
-* `for` - Use `range()` in an `any-for`.
-* `repeat` - Use `range()` in an `any-for` and ignore the loop variable.
-* `forlen` - Use `len()` in a `range()` with `any-for`.
-* `each` - `any-for`.
+* `for` - Use `range()` in an `any-map`.
+* `repeat` - Use `range()` in an `any-map` and ignore the loop variable.
+* `forlen` - Use `len()` in a `range()` with `any-map`.
+* `each` - `any-map`.
 * `noisy-each` - Progress bars? Maybe not worth it.
-* `on` - `any*for` with `enumerate()`.
-* `ontable` - `any*for` on `.items()`.
+* `on` - `any*map` with `enumerate()`.
+* `ontable` - `any*map` on `.items()`.
 
 Arc conditional macros
 * `iflet` - `the#`/`set@` on a `cond`.
@@ -702,9 +702,9 @@ Clojure core macros
 * `deftype` - `deftype`.
 * `delay` - Probably `prelude`/`Ensue`.
 * `deref` - `.get()` on a context var. Mostly not really applicable to Python's object model.
-* `doseq` - `any-for`.
+* `doseq` - `any-map`.
 * `dosync` - Python doesn't have Clojure's STM, and implementing one would be too complex. STM turned out to be not that important in Clojure. But see the `sqlite3` module for how to do transactions in memory. ClojureScript doesn't have STM either, and is arguably a better analogue for Lissp anyway.
-* `dotimes` - `any-for` on a `range()`.
+* `dotimes` - `any-map` on a `range()`.
 * `doto` - `doto`.
 * `extend-protocol` - N/A. Duck typed.
 * `extend-type` - Maybe `register` from `singledispatch`. Python classes are also mutable.
@@ -777,7 +777,7 @@ r7rs derived binding constructs
 r7rs `begin` - `progn`. It doesn't splice nested `progn`s though. Maybe not worth doing in the bundled version.
 
 r7rs derived iterating constructs
-* `do` - `any-for` with `range`.
+* `do` - `any-map` with `range`.
 * named `let` - `loop-from`.
 
 r7rs derived delayed-evaluation constructs
