@@ -52,7 +52,6 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ### tier 3: Lisp precedents not in Python ###
 * `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
-* `~#` - from Arc "ssyntax". Could maybe be improved.
 * `->`/`->>` - in Clojure (and toolz).
 * `alias` - in Clojure.
 * `case` - variations in Arc, Clojure, and Scheme.
