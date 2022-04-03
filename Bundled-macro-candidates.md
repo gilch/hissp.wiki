@@ -1,6 +1,6 @@
 This (in-progress) page enumerates candidates for the bundled macros, and justifications for their inclusion (or exclusion).
 
-The discussion of alternatives also makes it useful as a reference for how to do things in Hissp. Some discussion about this is already in the FAQ.
+The discussion of alternatives also makes it useful as a reference for how to do things in Hissp. (Some discussion about this is already in the FAQ.) The comparison to Python and macros from other Lisps also makes it useful as a cheat sheet to those familiar with any of those languages.
 
 See https://github.com/gilch/hissp/issues/154 for criteria.
 
