@@ -20,8 +20,8 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ## Bundled Macros Summary ##
 
-### tier 1 ###
-* `any*for` - `for` (with unpacking). Maybe `any-for-from` is more consistent?
+### tier 1: Python statements ###
+* `any*for` - `for` (with unpacking).
 * `any-for` - `for`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
@@ -40,7 +40,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `when` - `if`.
 * `zap@`/`zap!` - augmented assignments.
 
-### tier 2 ###
+### tier 2: Python expressions ###
 * `@` - list `[]`.
 * `||` - `or`.
 * `&&` - `and`.
@@ -53,23 +53,23 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `if-else` - `if`/`else` expressions.
 * `op#` - many expressions.
 
-### tier 3 ###
-* `~#` - from Arc ssyntax. Could be improved.
+### tier 3: Lisp precedents ###
+* `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
+* `~#` - from Arc "ssyntax". Could maybe be improved.
 * `->`/`->>` - in Clojure (and toolz).
 * `alias` - in Clojure.
 * `case` - variations in Arc, Clojure, and Scheme.
 * `defmacro` - variations in Arc and Clojure.
 * `defonce` - in Clojure.
 * `doto` - in Clojure.
-* `let*` - in Scheme, variation in Arc. Probably a bad idea though.
+* `let*` - in Scheme, variation in Arc. Probably a bad idea in Python though.
 * `prog1` - variants in Arc and Scheme.
 * `time#` - in Clojure.
 * `unless` - in Arc and Scheme. Also `when-not` in Clojure.
 
-### tier 4 ###
-* `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Common `lambda` cases. The first three are very useful. Not sure about the rest.
-* `attach` - `=`. Pretty useful, but repeated `set@` also works.
-* `en#` - list/set, maybe.
+### tier 4: too useful to omit ###
+* `attach` - `=`. Pretty useful in `__init__` but repeated `set@` also works.
+* `en#` - list/set, maybe. Less important now, given `@`.
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
 
 ## Tier 1: ##
