@@ -582,7 +582,7 @@ Arc's list macros are maybe not applicable to Hissp, which is based on tuples in
 
 Arc macro macros.
 * `mac` - `defmacro`
-* ⭐ `w/uniq` - `$#`. Originally didn't work in nested templates. Needs work.
+* `w/uniq` - `$#`.
 
 Arc string macros.
 * `w/bars` - `print` with `sep`.
