@@ -33,7 +33,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `progn` - expression statements.
 * `set@`/`set!` - place assignments.
 * `the#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
-* `throw`/`throw-from` - `throw` (`from`).
+* `throw`/`throw-from` - `raise` (`from`).
 * `when` - `if`.
 * `zap@`/`zap!` - augmented assignments.
 
