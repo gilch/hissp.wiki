@@ -21,8 +21,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 ## Bundled Macros Summary ##
 
 ### tier 1: Python statements ###
-* `any*for` - `for` (with unpacking).
-* `any-for` - `for`.
+* `any*for`/`any-for` - `for`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
 * `deftype` - `class`.
