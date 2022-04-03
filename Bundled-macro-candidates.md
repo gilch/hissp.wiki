@@ -21,7 +21,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 ## Bundled Macros Summary ##
 
 ### tier 1: Python statements ###
-* `any*map`/`any-map` - `for`.
+* `any*map`/`any-map` - `for`/`break`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
 * `deftype`/`deftype@` - `class`. Decorator version not clearly worth it, as decorators are just sugar.
