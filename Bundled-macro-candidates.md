@@ -181,7 +181,7 @@ Future statements were added in Python 2.1. Hissp targets such a minimal subset 
 
 ### global ###
 
-Hissp doesn't need it since global and local assignments are done differently.
+Hissp doesn't need to declare them since global and local assignments are done differently. The macro for assigning globals is `define`. It still does globals when nested in a function.
 
 ### exec ###
 
