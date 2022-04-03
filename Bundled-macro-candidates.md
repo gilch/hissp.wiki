@@ -18,6 +18,60 @@ Restricted environments are anywhere adding dependencies might be difficult, suc
 
 Usability in such environments is a major project goal of Hissp, but if something like this doesn't apply to you, go ahead and install some extra libraries. You'll get a lot more out of it.
 
+## Bundled Macros Summary ##
+
+### tier 1 ###
+* `any*for` - `for` (with unpacking). Maybe `any-for-from` is more consistent?
+* `any-for` - `for`.
+* `cond` - `if`/`elif`/`else`.
+* `define` - `=`/`global`, maybe `def`.
+* `deftype` - `class`.
+* `deftype@` - `@foo` on `class`.
+* `ensure` - `assert`.
+* `let` - `=`.
+* `let*from` - unpacking assignments.
+* `let-from` - simple unpacking assignments.
+* `loop-from` - `while`.
+* `prelude` - `try`/`with`/`yield` (`from`). Execs definition code, rather than inlining it.
+* `progn` - expression statements.
+* `set@`/`set!` - place assignments.
+* `the#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
+* `throw`/`throw-from` - `throw` (`from`).
+* `when` - `if`.
+* `zap@`/`zap!` - augmented assignments.
+
+### tier 2 ###
+* `@` - list `[]`.
+* `||` - `or`.
+* `&&` - `and`.
+* `#` - set `{...}`.
+* `<<#` - `"""`/`'''`
+* `%` - dict `{}`.
+* `b#` - bytes `b''`.
+* `chain#` - for comprehensions.
+* `i#` - comprehensions.
+* `if-else` - `if`/`else` expressions.
+* `op#` - many expressions.
+
+### tier 3 ###
+* `~#` - from Arc ssyntax. Could be improved.
+* `->`/`->>` - in Clojure (and toolz).
+* `alias` - in Clojure.
+* `case` - variations in Arc, Clojure, and Scheme.
+* `defmacro` - variations in Arc and Clojure.
+* `defonce` - in Clojure.
+* `doto` - in Clojure.
+* `let*` - in Scheme, variation in Arc. Probably a bad idea though.
+* `prog1` - variants in Arc and Scheme.
+* `time#` - in Clojure.
+* `unless` - in Arc and Scheme. Also `when-not` in Clojure.
+
+### tier 4 ###
+* `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Common `lambda` cases. The first three are very useful. Not sure about the rest.
+* `attach` - `=`. Pretty useful, but repeated `set@` also works.
+* `en#` - list/set, maybe.
+* `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
+
 ## Tier 1: ##
 
 Python statement replacements. Statement types that were added later in Python's history are more likely to be bloat, and therefore have less justification for inclusion. The first group is all in https://docs.python.org/release/1.4/ref/, the oldest documentation for Python available at python.org.
