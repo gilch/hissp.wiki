@@ -64,7 +64,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ### tier 4: too useful to omit ###
 * `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
-* `en#` - list/set, maybe. Less important now, given `@` lists.
+* `en#` - list/set, maybe. Less important now, given `@` lists, but those are currently implemented in terms of `en#`, so why not keep it?
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
 
 ## Tier 1: ##
