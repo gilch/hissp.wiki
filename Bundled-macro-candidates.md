@@ -29,8 +29,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `deftype@` - `@foo` on `class`. Not clearly worth it, as decorators are just sugar.
 * `ensure` - `assert`.
 * `let` - `=`.
-* `let*from` - unpacking assignments.
-* `let-from` - simple unpacking assignments.
+* `let*from`/`let-from` - unpacking assignments.
 * `loop-from` - `while`.
 * `prelude` - `try`/`with`/`yield` (`from`). Execs definition code, rather than inlining it.
 * `progn` - expression statements.
