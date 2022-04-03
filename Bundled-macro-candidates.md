@@ -24,8 +24,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `any*for`/`any-for` - `for`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
-* `deftype` - `class`.
-* `deftype@` - `@foo` on `class`. Not clearly worth it, as decorators are just sugar.
+* `deftype`/`deftype@` - `class`. Decorator version not clearly worth it, as decorators are just sugar.
 * `ensure` - `assert`.
 * `let` - `=`.
 * `let*from`/`let-from` - unpacking assignments.
