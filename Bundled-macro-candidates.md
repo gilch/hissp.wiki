@@ -42,7 +42,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `||` - `or`.
 * `&&` - `and`.
 * `#` - set `{...}`.
-* `<<#` - `"""`/`'''`
+* `<<#` - `"""`/`'''`.
 * `%` - dict `{}`.
 * `b#` - bytes `b''`.
 * `chain#` - for comprehensions.
