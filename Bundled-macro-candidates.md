@@ -50,7 +50,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `if-else` - `if`/`else` expressions.
 * `op#` - many expressions.
 
-### tier 3: Lisp precedents ###
+### tier 3: Lisp precedents not in Python ###
 * `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
 * `~#` - from Arc "ssyntax". Could maybe be improved.
 * `->`/`->>` - in Clojure (and toolz).
@@ -59,7 +59,6 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `defmacro` - variations in Arc and Clojure.
 * `defonce` - in Clojure.
 * `doto` - in Clojure.
-* `let*` - in Scheme, variation in Arc. Probably a bad idea in Python though.
 * `prog1` - variants in Arc and Scheme.
 * `time#` - in Clojure.
 * `unless` - in Arc and Scheme. Also `when-not` in Clojure.
@@ -652,7 +651,7 @@ Arc variable macros.
 * `safeset` - Doesn't seem that useful. Probably not worth bundling.
 * `with` - `let`.
 * `let` - `let` with one binding.
-* `withs` - `let*`, though that one might not be worth keeping. `let*from` and `the#`/`set@` would be workarounds.
+* `withs` - `let*from` or `the#`/`set@`.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Not clear what these are for. Just use a module.
 
@@ -771,7 +770,7 @@ r7rs derived conditional expressions
 
 r7rs derived binding constructs
 * `let` - `let`
-* `let*` - `let*`. This was easy enough to implement, but it's probably a bad idea in Python which has fairly limited stack space compared to most functional languages. `let*from` with as much as possible in parallel or `the#`/`set@`, which doesn't add stack frames, are better alternatives. Probably not keeping it.
+* `let*` - `let*`. This was easy enough to implement, but it's probably a bad idea in Python which has fairly limited stack space compared to most functional languages. `let*from` with as much as possible in parallel or `the#`/`set@`, which doesn't add stack frames, are better alternatives. Removed it.
 * `letrec`/`letrec*` - `the#`/`set@` or possibly `type` with `self` arguments.
 * `let-values` - `let-from`. Python doesn't really have multiple value returns. The idiom is to return a tuple.
 * `let*-values` - `let*from`. Again, this just unpacks. Probably worth keeping despite doubts about `let*`. `let*from` seems less bad because it can do more in parallel, so it wouldn't have to stack as deep.
