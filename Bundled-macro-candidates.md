@@ -65,7 +65,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `unless` - in Arc and Scheme. Also `when-not` in Clojure.
 
 ### tier 4: too useful to omit ###
-* `attach` - `=`. Pretty useful in `__init__` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
+* `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
 * `en#` - list/set, maybe. Less important now, given `@` lists.
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
 
