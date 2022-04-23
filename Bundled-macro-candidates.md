@@ -688,8 +688,8 @@ Clojure special forms
 
 Clojure core macros
 * `->`/`->>` - `->`/`->>`.
-* `.` - `getattr`/`foo.bar`/`(.bar self ...)`
-* ⭐ `..` - `->` with `getattr`. Maybe worth adding.
+* `.` - `(.bar self ...)`/`foo.bar`/`@#`/`getattr`, considered in approximately that order.
+* `..` - `->` with `@#`. Clojure docs on `..` also mention `->` as an alternative.
 * `alias` - `alias`.
 * `amap` - `map`. See `array` module.
 * `and` - `&&`, which uses Python truthiness.
