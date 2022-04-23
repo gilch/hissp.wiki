@@ -10,7 +10,7 @@ The bundled macros bridge that gap for restricted environments that can't have d
 
 Restricted environments are anywhere adding dependencies might be difficult, such as
 * browser pages running Brython or Pyodide, where any dependency increase project complexity and each increases the download time, 
-* Python embedded into other applications,
+* Python interpreters embedded into other applications,
 * precompiled system scripts run with a `python -I` shebang or similar,
 * corporate environments that require a lengthy security audit for each new dependency,
 * small personal projects to learn Lissp in the first place,
@@ -29,7 +29,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `let` - `=`.
 * `let*from`/`let-from` - unpacking assignments.
 * `loop-from` - `while`.
-* `prelude` - `try`/`with`/`yield` (`from`). Execs definition code, rather than inlining it.
+* `prelude` - `try`/`with`/`yield` (`from`). Maybe `async`/`await` too. Execs definition code, rather than inlining it.
 * `progn` - expression statements.
 * `set@`/`set!` - place assignments.
 * `the#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
@@ -66,6 +66,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
 * `en#` - list/set, maybe. Less important now, given `@` lists, but those are currently implemented in terms of `en#`, so why not keep it?
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
+* `@#` - Attr getters. Could be done via `op#attrgettr` with `'` or often the builtin `getattr` with `'`, or a `let` and and an attribute identifier. But all these alternatives to `@#` are much too difficult compared to Python.
 
 ## Tier 1: ##
 
