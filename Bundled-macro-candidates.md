@@ -528,13 +528,27 @@ The implementation is trivial enough that enstr could be easily be made a macro,
 
 ### Primaries ###
 
-Attribute references are built in to symbols and method calls at the Hissp level. If you don't want to call the attribute and it's not just a symbol, you can still use the getattr builtin.
+Attribute references are built in to symbols and method calls at the Hissp level.
 ```racket
-(getattr primary 'identifier)
+primary.identifier
 ```
-At best, a macro could maybe eliminate the quote here. Doesn't seem worth it.
 
-On the other hand, Clojure has `..`, which can also do calls. Would probably also need to be able to do subscription to make sense on Python, although you can probably work around this using calls alone by calling `__getitem__`. Could use a control word to distinguish these cases. `->` can already do all of this, but only does calls, so it has to spell out getattr. Worth considering, but might be too complex.
+If you don't want to call the attribute and the primary is not just a symbol, you can still use `let`
+```racket
+((lambda (: primary primary-expression) ; let expansion
+   primary.identifier))
+```
+which seems long-winded, or the getattr builtin.
+```racket
+(getattr primary-expression 'identifier)
+```
+At best, a macro could maybe eliminate the quote here. Doesn't seem worth it, but Clojure has `..`, which can also do calls. Would probably also need to be able to do subscription to make sense on Python, although you can probably work around this using calls alone by calling `__getitem__`. Could use a control word to distinguish these cases. `->` can already do all of this, but only does calls, so it has to spell out getattr.
+
+There is another way, via `operator..attrgettr`
+```racket
+((operator..attrgettr 'identifier) primary)
+```
+This seems worse than `getattr`, but a reader macro here is more worthwhile because now it works in `->` about as well as a control word marking a case in the hypothetical `..`. The bundled macro for this is `@#`.
 
 Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude.
 
