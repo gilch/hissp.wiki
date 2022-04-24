@@ -536,7 +536,7 @@ which is not that much harder than importing it.
 
 All sorts of extra Lissp "builtins" could be added to the prelude this way, but where does it end? It's better for these to be a separate library if they aren't essential.
 
-The implementation is trivial enough that enstr could be easily be made a macro, but it really feels like it wants to be a function, which makes it weird that you can't pass it to a higher-order function without wrapping it in a lambda first. Again all sorts of Lissp "builtins" could be added this way, and older versions of Lissp had more of these which have since been dropped. An `f#` seems less bad here, but the implementation would be significantly more difficult than the function it replaces. This is probably not worth bundling.
+The implementation is trivial enough that enstr could easily be made a macro, but it really feels like it wants to be a function, which makes it weird that you can't pass it to a higher-order function without wrapping it in a lambda first. Again all sorts of Lissp "builtins" could be added this way, and older versions of Lissp had more of these which have since been dropped. An `f#` seems less bad here, but the implementation would be significantly more difficult than the function it replaces. This is probably not worth bundling.
 
 ### Primaries ###
 
