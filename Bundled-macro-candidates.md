@@ -143,6 +143,11 @@ The `.throw()` method of a _closed_ generator functions as a raise statement. (I
   (.close g)
   g)
 ```
+Since we're injecting anyway, it would be a little more concise to do it all in the inject:
+```python
+(g:=(x for x in'')).close()or g  # Leaks g.
+(lambda g=(x for x in''):g.close()or g)()  # Doesn't, but longer.
+```
 It's possible to get a generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`. The bundled macro for this is `throw`.
 
 It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro. However, this adds a few extra stack frames to the traceback. Using exec also adds one, but `.throw()` does not if the generator has already been closed.
