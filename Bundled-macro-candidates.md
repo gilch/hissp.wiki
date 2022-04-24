@@ -507,7 +507,7 @@ Later filters might also skip intermediate loops. Not skipping them by putting t
 ```
 which would allow intermediate filters.
 
-Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. Unfortunately, Lissp doesn't have a great alternative for that either. Consider injecting difficult comprehensions while prototyping and refactor them later.
+Cases more complex than these are rare in Python code. Comprehensions that get too hairy are usually converted to generator functions. `Ensue` is an option there; trampolined continuations are also very general.
 
 #### yield expressions ####
 
