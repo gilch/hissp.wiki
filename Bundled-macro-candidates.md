@@ -414,11 +414,13 @@ Moot since locals are single-assignment. The usual Python 2 workaround of mutati
 
 ### async/await ###
 
-Coroutines via `async` statements were added in Python 3.5. They complicate Python's syntax a great deal and kind of make generators redundant. There were better and more general ways of handling this. Bifurcating the language into [red and blue functions](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/) was a mistake. Go did this better. Clojure copied it.
+Coroutines via `async` statements were added in Python 3.5. They complicate Python's syntax a great deal and duplicate generator syntax. There were better and more general ways of handling this. Python already had preemptive threading (which has a different set of problems). Bifurcating the language into [red and blue functions](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/) was a mistake. Go did this better. Clojure copied it.
 
 Sadly, the ecosystem has already been polluted with red functions. Avoid them if at all possible. Don't add to the problem. Just say no. Maybe write bridge code in Python using threads and import that if you have to touch it.
 
 Lissp can still do async with classes. See `collections.abc` for how. It's awkward.
+
+`await` is basically a `yield from` with the additional check that you give it an awaitable. `Ensue` can do `yield from`, thus it can process awatiables. Generator functions can be made awaitable via `types.coroutine`, and in this way functions returning an Ensue instance can be awaited.
 
 ### match ###
 
