@@ -494,8 +494,8 @@ If there's an early filter, like `[a+x for a in 'abracadabra' if a not in 'abr' 
 If there's a later filter that needs results from multiple iterables, like `[a+x for a in 'abc' for x in 'cba' if a!=x]`, it can go in the lambda if you use a `chain#` and return a list, like
 ```racket
 (list chain#(i#starmap XY#(when (op#ne X Y)
-                              (@ (op#add X Y)))
-                         (i#product "abc" "cba")))
+                            (@ (op#add X Y)))
+                       (i#product "abc" "cba")))
 ```
 This combination is basically the list monad, which is very general.
 
