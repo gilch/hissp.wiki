@@ -392,7 +392,7 @@ Which means
 ```
 would be equivalent, which seems bad enough to maybe be worth a macro.
 
-CPython can completely omit assertion bytecode when `__debug__` is False, but this is a special-case optimization that only works on the simple `if __debug__:` statement. It doesn't work on `(when __debug__`, which expands to something else. However, if the debug check were done at Hissp's compile time, rather than Python's, a macro can completely omit its expansion by returning an empty string. Hissp was never really about performance, but assertions are supposed to be costless if you turn them off. This should be a macro, if it's included at all. The bundled macro is `ensure`.
+CPython can completely omit assertion bytecode when `__debug__` is False, but this is a special-case optimization that only works on the simple `if __debug__:` statement. It doesn't work on `(when __debug__`, which expands to something else. However, if the debug check were done at Hissp's compile time, rather than Python's, a macro can conditionally expand to its argument. Hissp was never really about performance, but assertions are supposed to be costless if you turn them off. This should be a macro, if it's included at all. The bundled macro is `ensure`.
 
 ### yield ###
 
