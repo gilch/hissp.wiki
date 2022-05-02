@@ -530,7 +530,7 @@ def enstr(*xs):return''.join(''.__class__(x)for x in xs)`
 ```
 In Lissp, that could be as simple as
 ```racket
-(define enstr X#(.join "" (map str X)))
+(define enstr en#X#(.join "" (map str X)))
 ```
 which is not that much harder than importing it.
 
