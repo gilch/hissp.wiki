@@ -64,9 +64,10 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ### tier 4: too useful to omit ###
 * `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
-* `en#` - list/set, maybe. Less important now, given `@` lists, but those are currently implemented in terms of `en#`, so why not keep it?
+* `en#` - list/set, maybe. Less important now, given `@` lists, but those are currently implemented in terms of `en#`, so why not keep it? Combine with `X#` to get variadic lambdas.
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
-* `@#` - Attr getters. Could be done via `op#attrgettr` with `'` or often the builtin `getattr` with `'`, or a `let` and and an attribute identifier. But all these alternatives to `@#` are much too difficult compared to Python.
+* `@#` - Attr getters. Could be done via `op#attrgettr` with `'` or often the builtin `getattr` with `'`, or a `let` and and an attribute identifier. But all these alternatives to `@#` are much too difficult compared to Python. Especially useful in `->`.
+* `get#` - Item getters. Also useful in `->`.
 
 ## Tier 1: ##
 
@@ -562,7 +563,7 @@ There is another way, via `operator..attrgettr`
 ```
 This seems worse than `getattr`, but a reader macro here is more worthwhile because now it works in `->` about as well as a control word marking a case in the hypothetical `..`. The bundled macro for this is `@#`.
 
-Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude.
+Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude. Item getters use `get#`.
 
 Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. 
 
