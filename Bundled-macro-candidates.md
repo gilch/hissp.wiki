@@ -336,7 +336,7 @@ One quibble is that docstrings don't work in lambdas. You can `attach` them with
 
 Before Python 3.0, functions could unpack in their parameters. This is unfortunate, because the ability to destructure iterables would have made functions much more useful in a Lisp. Clojure's can do that much, and destructure mappings as well. The documented workaround is to unpack the parameter in an assignment statement at the top of the function body. Unfortunately, this doesn't work in lambdas, so we resort to index lookups for each use.
 
-Hebigo's let can do full Clojure-style destructuring, but this is to complex for a bundled macro. The common case is to unpack one layer. The bundled macro for this is `let-from`. Iterable-only destructuring, like Python used to have, would be less complex, but maybe still too much.
+Hebigo's let can do full Clojure-style destructuring, but this is too complex for a bundled macro. The common case is to unpack one layer. The bundled macro for this is `let-from`. Iterable-only destructuring, like Python used to have, would be less complex, but maybe still too much.
 
 One of the reasons for using a `:` separator in parameters tuples instead of simply wrapping pairs in `()` is to reserve the `()` for destructuring in macros built on Hissp's lambda form.
 
