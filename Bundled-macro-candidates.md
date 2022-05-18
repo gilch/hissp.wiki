@@ -177,7 +177,7 @@ As `return`, can always be re-written into the tail position. Don't need it.
 
 ### import ###
 
-Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module literals:
+Usually at the top level, so injection works fine `.#"import foo"`. Not really needed given module handles:
 ```racket
 (.update (globals) : np numpy.)
 ```
@@ -187,7 +187,7 @@ If you need a top-level star import, inject it. These are usually a bad idea in 
 
 Star imports don't work if they're not at top level, even in Python. (This was removed in Python 3.0.) In that case, you can still exec them into a dict.
 
-Relative import syntax was added in Python 2.5, in order to make absolute imports the default. The module literal system uses absolute imports. If you need relative imports for some reason, you can still use `importlib..import_module`.
+Relative import syntax was added in Python 2.5, in order to make absolute imports the default. The module handle system uses absolute imports. If you need relative imports for some reason, you can still use `importlib..import_module`.
 
 Future statements were added in Python 2.1. Hissp targets such a minimal subset of Python that these aren't likely to do anything, but there's no way to predict that. These are only valid at the top level anyway, so if you really need one, inject it.
 
