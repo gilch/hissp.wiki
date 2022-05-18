@@ -419,7 +419,7 @@ The prelude function is `enter`.
 
 ### nonlocal ###
 
-Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still work, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set@`.
+Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still works, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set@`.
 
 ### async/await ###
 
