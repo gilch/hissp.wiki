@@ -212,7 +212,7 @@ This is what it takes to spell out a ternary:
      ,(lambda : (print 'yes)))
    (bool (ast..literal_eval (input))))
 ```
-With a &# (thunk), flip# (not bundled), list display macro, operator alias, and a not instead of a bool to reverse the order,
+With a `&#` (thunk), `flip#` (not bundled), list display macro (`@`), operator alias (`op#`), and a not instead of a bool to reverse the order,
 ```racket
 (flip#op#getitem (op#not_ (ast..literal_eval (input)))
   (@ &#(print 'yes)
@@ -262,9 +262,17 @@ Lissp doesn't look so bad here:
 ```
 Python's `while` also has an optional `else` clause like `for` does, to do a default action when a computation has exhausted other possibilities. Most other languages with a while get along fine without it. `loop-from` can return anything, so you can handle it the same way as `any-map` and `any*map`.
 
+Because `recur-from` is a function of one iterable, `en#` is applicable. This is an alternative to using `@`.
+```racket
+(loop-from x '(3)
+  (when x
+    (print x)
+    (en#recur-from (op#sub x 1))))
+```
+
 ### for ###
 
-`any-map` and `any*map` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there two simple macros for the common cases.
+`any-map` and `any*map` are the macros. Ideally, we'd only need one of these that could handle nested unpacking (as Python does), but that's probably too complex for a bundled macro, so there are two simple macros for the common cases.
 ```racket
 (any (map (lambda c (print c))
           "abc"))
