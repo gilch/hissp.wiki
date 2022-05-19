@@ -761,7 +761,7 @@ Clojure core macros
 * `or` - `||`.
 * `proxy`, `proxy-super` - Probably N/A. Not in ClojureScript.
 * `pvalues` - See `concurrent.futures`.
-* `refer` - `define`/`.#"from ... import ...". See import section.
+* `refer` - `define`/`.#"from ... import ..."`. See import section.
 * `refer-clojure` - Probably `prelude`.
 * `reify` - `type`, called immediately. Maybe no need?
 * `require` - see import section.
