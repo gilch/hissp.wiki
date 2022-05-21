@@ -9,7 +9,7 @@ The bundled macros are meant to be the Busybox of Lisp macros: all of the bare e
 The bundled macros bridge that gap for restricted environments that can't have dependencies, but industrial-strength Lissp should add some libraries to do this stuff. The current best options for that are Hebigo's macro suite, Pyrsistent's data structures, and probably a functional library like Toolz and/or Funcy.
 
 Restricted environments are anywhere adding dependencies might be difficult, such as
-* browser pages running Brython or Pyodide, where any dependency increase project complexity and each increases the download time, 
+* browser pages running Brython or Pyodide, where any dependency increases project complexity and each increases the download time, 
 * Python interpreters embedded into other applications,
 * precompiled system scripts run with a `python -I` shebang or similar,
 * corporate environments that require a lengthy security audit for each new dependency,
