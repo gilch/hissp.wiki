@@ -574,7 +574,7 @@ This seems worse than `getattr`, but a reader macro here is more worthwhile beca
 
 Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude. Item getters use `get#`.
 
-Slicings can be done with the `slice()` builtin and a subscription. Probably no need for a macro here, but Python's slice notation is quite good, actually, making it tempting to inject, which is an argument for bundling a macro for it. Maybe it can be rolled in to `..` with more control words. 
+Slicings can be done with the `slice()` builtin and a subscription. Probably no _need_ for a macro here, but Python's slice notation is quite good, actually. That makes it tempting to inject, which is an argument for bundling a macro for it. `[#` does that, but via an inject, the one bundled macro that uses one. This one is just too useful to omit. In theory, for typical use cases, it shouldn't be much worse than the chained attrs symbols can have. You just treat it as atomic most of the time, and if it's causing problems for a code-reading macro, switch it to `get#`/`slice`.
 
 Calls are also primaries, but that's built in to Hissp.
 
