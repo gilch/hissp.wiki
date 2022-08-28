@@ -580,7 +580,14 @@ Calls are also primaries, but that's built in to Hissp.
 
 ### Arithmetic, Bitwise, Comparisons ###
 
-With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisons in other Lisps are at least multiary. You can inject arithmetic to get infix notation. This is normal in Hebigo, but should only be done for complicated expressions in Lissp.
+With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisons in other Lisps are at least multiary. You can inject arithmetic to get infix notation. This is normal in Hebigo, but should only be done for complicated expressions in Lissp. The `XYZW#` series or `en#X#` with subscripts on an injection are easy ways to give injectable short local names to Lissp subexpressions that would be difficult to express in Python, with less overhead than a `let`. Think of it like a `where` expression in Haskell.
+
+```
+;; .#"math..tau - 2*math..pi" isn't valid Python, but this works:
+(XY#.#"X - 2*Y"
+ : X math..tau
+ Y math..pi)
+```
 
 ### Boolean ###
 
