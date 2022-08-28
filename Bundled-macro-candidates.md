@@ -68,6 +68,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
 * `@#` - Attr getters. Could be done via `op#attrgettr` with `'` or often the builtin `getattr` with `'`, or a `let` and and an attribute identifier. But all these alternatives to `@#` are much too difficult compared to Python. Especially useful in `->`.
 * `get#` - Item getters. Also useful in `->`.
+* `[#` - mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
 
 ## Tier 1: ##
 
