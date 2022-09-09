@@ -24,7 +24,7 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `any*map`/`any-map` - `for`/`break`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
-* `deftype`/`deftype@` - `class`. Decorator version not clearly worth it, as decorators are just sugar.
+* `deftype` - `class`.
 * `ensure` - `assert`.
 * `let` - `=`.
 * `let*from`/`let-from` - unpacking assignments.
@@ -355,6 +355,13 @@ Would be
   ((foo bar)
    (lambda : ...)))
 ```
+There's also a reader macro for the decorator sugar, which has about the same effect.
+```racket
+@@#!(foo bar)
+(define baz
+  (lambda : ...))
+```
+Note that `@@#` only works on global definitions. Hissp's locals are single-assignment anyway, but it does mean you have to use the former style for methods.
 
 #### annotations ####
 
@@ -384,7 +391,7 @@ Definitely one of the weaker candidates. On the other hand, the macro is fairly 
 
 Method decorators are just function decorators inside a class. They work the same way. Wrap the lambda used as a method.
 
-Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. There's a separate bundled `deftype@` that takes a tuple of decorators as its first argument, but it might not be worth keeping.
+Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. The bundled reader macro for decorator sugar is `@##`. This currently only works on globals, since locals are single-assignment in Hissp anyway.
 
 ### assert ###
 
