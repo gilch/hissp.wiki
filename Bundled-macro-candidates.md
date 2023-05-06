@@ -2,7 +2,7 @@ This (in-progress) page enumerates candidates for the bundled macros, and justif
 
 The discussion of alternatives also makes it useful as a reference for how to do things in Hissp. (Some discussion about this is already in the FAQ.) The comparison to Python and macros from other Lisps also makes it useful as a cheat sheet to those familiar with any of those languages.
 
-See https://github.com/gilch/hissp/issues/154 for criteria.
+See https://github.com/gilch/hissp/issues/154 for criteria. This page is mostly notes for that issue and may be out of date.
 
 The bundled macros are meant to be the Busybox of Lisp macros: all of the bare essentials needed to really get things done right there, even in a very restricted environment, but they're not always as capable as the real thing. They're not meant to be the "batteries included" standard library of Lissp. Most of that's on Python, but it can't do macros at all, and the restricted subset Hissp compiles to is much easier to use in the functional style, which is only partially supported by the standard library.
 
