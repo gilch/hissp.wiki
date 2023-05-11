@@ -21,7 +21,10 @@ Reloading runs the module code again, but it doesn't clear the module dict first
 If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo_module)` first.  
 (Or `(.update (globals) : __name__ 'foo_module)`.)
 
-## bundled macro idioms
+## lambda idioms
 
-`en#X#` makes a variadic function.
+The bundled `O#` `X#` `XY#` `XYZ#` and `XYZW#` are shorthand for making lambdas with 0-4 positional arguments, which are very common.
+These are often combined with a `.#""` string injection to make a function from a Python expression.
+`en#X#` makes a variadic lambda.
 
+The lambda special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`, although `O#` is commonly used instead when available.
