@@ -27,7 +27,7 @@ The bundled `O#` `X#` `XY#` `XYZ#` and `XYZW#` are shorthand for making lambdas 
 These are often combined with a `.#""` string injection to make a function from a Python expression.
 `en#X#` makes a variadic lambda.
 
-The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`, although `O#` is commonly used instead when available.
+The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. Beware of munging; a single character can expand to a much longer munged name. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`, although `O#` is commonly used instead when available.
 
 ## unary operators
 
