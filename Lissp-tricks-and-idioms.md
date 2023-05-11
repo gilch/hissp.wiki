@@ -14,9 +14,9 @@ lissp -ic "(hissp..interact (vars sys.))"
 
 The prompt in Clojure's REPL shows the current ns. Having a long prompt is kind of annoying for multiline entries though. Check the `__name__` global if you forget which module you're in, similar to a `pwd` command in shell.
 
-You can reload a module using `(importlib..reload foo_module.)`. If it's a Lissp module, you probably want to recompile it first. If you're playing with individual forms, you can usually just paste them into the subrepl.
+You can reload a module using `(importlib..reload foo_module.)`. If it's a Lissp module, you probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste them into the subrepl without recompiling the whole file.
 
-Reloading runs the module code again, but it doesn't clear the module dict first.
+Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them.
 
 ## bundled macro idioms
 
