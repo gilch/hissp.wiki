@@ -1,6 +1,6 @@
 Collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
 
-## Changing modules in the REPL
+## Changing the current module in the REPL
 
 It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that.
 
