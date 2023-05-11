@@ -4,7 +4,9 @@
 
 Clojure users are used to using `(in-ns)` to change namespaces in the REPL.
 
-In the Lissp REPL, you can use `(hissp..interact (vars foo_module.))` to start a subrepl inside another module without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals.
+In the Lissp REPL, you can use `(hissp..interact (vars foo_module.))` to start a subrepl inside another module without losing the current state of your application. You can also start a REPL in a non-main module via `lissp -ic "(hissp..interact (vars sys.))"`. (The `-i` will let you drop back into main after quitting the subrepl.)
+
+Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals.
 
 Use `C-d` (or enter `C-z` on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before).
 
