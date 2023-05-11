@@ -32,3 +32,7 @@ The `lambda` special form is often written with a symbol in place of a parameter
 ## unary operators
 
 `not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like functions calls as well.
+
+## python command options
+
+The `python` command has many more options than `lissp`. You can still use these by running `python -m hissp` instead of `lissp`. For example, `python -O -m hissp -c "(ensure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(ensure 0 bool)"` would.
