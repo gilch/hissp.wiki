@@ -2,7 +2,7 @@
 
 ## Changing modules in the REPL
 
-It's kind of hard to use a shell without `cd`. Clojure users are used to using `(in-ns)` to change namespaces in the REPL.
+It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that.
 
 In the Lissp REPL, you can use `(hissp..interact (vars foo_module.))` to start a subrepl inside another module without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that if the module doesn't have an appropriate `_macro_`, thin in the subrepl, you'll have to use the fully-qualified names of macros that would normally available in the REPL.
 
