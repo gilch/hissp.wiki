@@ -18,7 +18,8 @@ You can reload a module using `(importlib..reload foo_module.)`. If it's a Lissp
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them.
 
-If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo_module)` first. (Or `(.update (globals) : __name__ 'foo_module)`.)
+If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo_module)` first.  
+(Or `(.update (globals) : __name__ 'foo_module)`.)
 
 ## bundled macro idioms
 
