@@ -29,6 +29,6 @@ These are often combined with a `.#""` string injection to make a function from 
 
 The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`, although `O#` is commonly used instead when available.
 
-## other idioms
+## unary operators
 
 `not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like functions calls as well.
