@@ -35,4 +35,6 @@ The `lambda` special form is often written with a symbol in place of a parameter
 
 ## python command options
 
-The `python` command has many more options than `lissp`. You can still use these by running `python -m hissp` instead of `lissp`. For example, `python -O -m hissp -c "(ensure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(ensure 0 bool)"` would.
+The `python` command has many more options than `lissp`. You can still use these by running `python -m hissp` instead of `lissp`.
+
+For example, `python -O -m hissp -c "(ensure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(ensure 0 bool)"` would.
