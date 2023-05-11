@@ -1,4 +1,4 @@
-[Under construction]
+Collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
 
 ## Changing modules in the REPL
 
