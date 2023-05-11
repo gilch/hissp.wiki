@@ -4,7 +4,7 @@
 
 It's kind of hard to use a shell without `cd`. Clojure users are used to using `(in-ns)` to change namespaces in the REPL.
 
-In the Lissp REPL, you can use `(hissp..interact (vars foo_module.))` to start a subrepl inside another module without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals.
+In the Lissp REPL, you can use `(hissp..interact (vars foo_module.))` to start a subrepl inside another module without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that if the module doesn't have an appropriate `_macro_`, thin in the subrepl, you'll have to use the fully-qualified names of macros that would normally available in the REPL.
 
 Use `C-d` (or enter `C-z` on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before). You can also start a REPL in a non-main module via
 ```sh
@@ -17,6 +17,8 @@ The prompt in Clojure's REPL shows the current ns. Having a long prompt is kind 
 You can reload a module using `(importlib..reload foo_module.)`. If it's a Lissp module, you probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste them into the subrepl without recompiling the whole file.
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them.
+
+If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo_module)` first. (Or `(.update (globals) : __name__ 'foo_module)`.)
 
 ## bundled macro idioms
 
