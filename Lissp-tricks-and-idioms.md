@@ -1,12 +1,12 @@
-Collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
+This page collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
 
 ## Changing the current module in the REPL
 
 It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that.
 
-In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that if the module doesn't have an appropriate `_macro_`, thin in the subrepl, you'll have to use the fully-qualified names of macros that would normally be available in the REPL.
+In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that if the module doesn't have an appropriate `_macro_`, then in the subrepl, you'll have to use the fully-qualified names of macros that would normally be available in the REPL.
 
-Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd><kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before). You can also start a REPL in a non-main module via
+Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before). You can also start a REPL in a non-main module via
 ```sh
 lissp -ic "(hissp..interact (vars foo.))"
 ```
