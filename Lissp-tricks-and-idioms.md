@@ -14,9 +14,13 @@ lissp -ic "(hissp..interact (vars foo.))"
 
 The prompt in Clojure's REPL shows the current ns. Having a long prompt is kind of annoying for multiline entries though. Check the `__name__` global if you forget which module you're in, similar to a `pwd` command in shell.
 
-You can reload a module using `(importlib..reload foo.)`. If it's a Lissp module, you probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
+### reloading modules
 
-Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them.
+Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
+
+Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with `(operator..delitem (globals) 'foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a tuple and everything in it.
+
+The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (eq __name__ '__main__) ...)`.
 
 If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo)` first.  
 (Or `(.update (globals) : __name__ 'foo)`.)
