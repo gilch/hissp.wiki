@@ -2,7 +2,7 @@ This page collects tricks and idioms learned from experience that may not be obv
 
 ## Changing the current module in the REPL
 
-It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that.
+It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that (although you can).
 
 In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that starting a subrepl does not clobber the module's `_macro_`. If the module doesn't have an appropriate `_macro_`, then unqualified macro names will not be available. You'll have to use the fully-qualified names instead.
 
