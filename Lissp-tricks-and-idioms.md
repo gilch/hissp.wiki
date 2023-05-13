@@ -1,5 +1,13 @@
 This page collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
 
+## unary operators
+
+`not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like functions calls as well.
+
+## statements work at the top level
+
+Similar to the unary `not` operator, `(del foo)` happens to work correctly when compiled like a function call, but only at the top level. Unlike a `not` expression, `del` is a statement.
+
 ## changing the current module in the REPL
 
 It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that (although you can).
@@ -18,7 +26,7 @@ The prompt in Clojure's REPL shows the current ns. LisspREPL doesn't, but a long
 
 Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
 
-Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with e.g., `(delitem (globals) 'foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a tuple and everything in it.
+Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with e.g., `(del foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a tuple and everything in it.
 
 The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (eq __name__ '__main__) ...)`. Hissp normally executes each top-level form in turn when compiling a program. This is necessary when a macro is used in the same module it is defined in, because macros run at compile time. Usually top-level forms are only definitions, and this is harmless, however, the main module must also have top-level instructions in order for the application to do anything. The guard can prevent these effects during compilation, when starting a subrepl in the module, or when importing its definitions in other modules, while still allowing the effects to happen when run as main.
 
@@ -39,10 +47,6 @@ These are often combined with a `.#""` string injection to make a function from 
 `en#X#` makes a variadic lambda.
 
 The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. Beware of munging; a single character can expand to a much longer munged name. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`, although `O#` is commonly used instead when available.
-
-## unary operators
-
-`not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like functions calls as well.
 
 ## python command options
 
