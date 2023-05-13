@@ -6,13 +6,13 @@ It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in
 
 In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that starting a subrepl does not clobber the module's `_macro_`. If the module doesn't have an appropriate `_macro_`, then unqualified macro names will not be available. You'll have to use the fully-qualified names instead.
 
-Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before). You can also start a REPL in a non-main module via
+Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before), again without losing the state of your application. You can also start a REPL from the command line in a non-main module via
 ```sh
 lissp -ic "(hissp..interact (vars foo.))"
 ```
 (The `-i` will let you drop back into `__main__` after quitting the subrepl.)
 
-The prompt in Clojure's REPL shows the current ns. Having a long prompt is kind of annoying for multiline entries though. Check the `__name__` global if you forget which module you're in, similar to a `pwd` command in shell.
+The prompt in Clojure's REPL shows the current ns. LisspREPL doesn't, but a long prompt is kind of a pain, especially for multiline entries. Check the `__name__` global if you forget which module you're in, similar to a `pwd` command in shell.
 
 ### reloading modules
 
