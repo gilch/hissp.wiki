@@ -4,7 +4,7 @@ This page collects tricks and idioms learned from experience that may not be obv
 
 It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that.
 
-In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that if the module doesn't have an appropriate `_macro_`, then in the subrepl, you'll have to use the fully-qualified names of macros that would normally be available in the REPL.
+In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that starting a subrepl does not clobber the module's `_macro_`. If the module doesn't have an appropriate `_macro_`, then unqualified macro names will not be available. You'll have to use the fully-qualified names instead.
 
 Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before). You can also start a REPL in a non-main module via
 ```sh
@@ -20,16 +20,9 @@ Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've 
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with `(operator..delitem (globals) 'foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a tuple and everything in it.
 
-The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (eq __name__ '__main__) ...)`. Or, without macros,
-```racket
-((.get (dict : __main__ (lambda : ...))
-       __name__
-       str))
-```
-Hissp normally executes each top-level form in turn when compiling a program. This is necessary when a macro is used in the same module it is defined in, because macros run at compile time. Usually top-level forms are only definitions, and this is harmless, however, the main module must also have top-level instructions in order for the application to do anything. The guard can prevent these effects during compilation, when starting a subrepl in the module, or when importing its definitions in other modules, while still allowing the effects to happen when run as main.
+The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (operator..eq __name__ '__main__) ...)`. Hissp normally executes each top-level form in turn when compiling a program. This is necessary when a macro is used in the same module it is defined in, because macros run at compile time. Usually top-level forms are only definitions, and this is harmless, however, the main module must also have top-level instructions in order for the application to do anything. The guard can prevent these effects during compilation, when starting a subrepl in the module, or when importing its definitions in other modules, while still allowing the effects to happen when run as main.
 
-If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo)` first.  
-(Or, without macros, `(.update (globals) : __name__ 'foo)`.)
+If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo)` first.
 
 ## lambda idioms
 
