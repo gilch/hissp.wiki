@@ -25,7 +25,7 @@ The `[#` reader macro is optimized for numeric indexing and slicing. It works we
 
 E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. The correct spelling is `[#\'foo']`, which tokenizes properly. While acceptable style, a `get#"foo"` may be more natural in this case.
 
-Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#Qz81_zPLUS_]`. `Qz81_` demunges to `Q`, and demunging is not recursive, so this works.
+Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#QzPLUSQzLOWxLINE_]`. The `QzPLUS` isn't recognized as a munged name, the `QzLOWxLINE_` demunges to `_`, and demunging is not recursive, so this results in the desired `QzPLUS_` identifier.
 
 Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->` if you need chained lookups.
 
