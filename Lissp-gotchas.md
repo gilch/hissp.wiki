@@ -5,7 +5,7 @@ This includes lambdas used as methods in a `deftype` or in top-level function de
 Module-level docstrings work the same as Python though.
 
 ## munging
-Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a str target, you can use a symbol if it's an identifier. If it's not, you can inject a Lissp string literal instead.
+Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can inject a Lissp string literal instead.
 
 ## tuple and str are special
 Most types in Hissp represent themselves, but the `tuple` and `str` types have special evaluation rules. You can't just use them literally. Tuples are forms and `str`s are raw Python code (with some preprocessing).
