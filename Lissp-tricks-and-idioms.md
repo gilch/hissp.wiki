@@ -75,3 +75,7 @@ The `lambda` special form is often written with a symbol in place of a parameter
 The `python` command has many more options than `lissp`. You can still use these by running `python -m hissp` instead of `lissp`.
 
 For example, `python -O -m hissp -c "(ensure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(ensure 0 bool)"` would.
+
+## libraries
+
+Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, installing a few functional libraries like `toolz` and `pyrsistent` can be really helpful. Hebigo also has a more powerful macro suite, which is compatible with Lissp.
