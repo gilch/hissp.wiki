@@ -3,7 +3,7 @@ Lambda forms don't have docstrings (because Python lambdas don't either). Howeve
 This includes lambdas used as methods in a `deftype` or in top-level function definitions.
 
 ## munging
-Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a symbol target
+Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a str target, you can use a symbol if it's an identifier. If it's not you can inject a Lissp string literal.
 
 ## tuple and str are special
 Most types in Hissp represent themselves, but the `tuple` and `str` types have special evaluation rules. You can't just use them literally. Tuples are forms and `str`s are raw Python code (with some preprocessing).
