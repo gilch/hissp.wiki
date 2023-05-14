@@ -42,4 +42,6 @@ Comments are not simply ignored by the reader. They're parsed objects of a type 
 The prelude will replace your `_macro_` object if you had one.
 
 ## auto-qualification
-`foo expand
+``` `foo``` expands to something like `__main__..foo`. This usually does what you want when using template quotes to make code. An undesired qualification is a sign that it's a local identifier and you should use a gensym or that it's an intentional anaphor and you should explicitly suppress the qualification.
+
+When using template quotes to make data not intended as code, you don't want qualification at all, and you should just unquote everything. `en#tuple` or `@` are often viable alternatives.
