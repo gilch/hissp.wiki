@@ -42,13 +42,22 @@ Writing
 ```
 at the top of your Lissp modules will bring the environment up to a basic standard of usability very quickly, and this doesn't require a Hissp installation to run the compiled output. It's great for single-file scripts and implied for `lissp -c` commands. However, it does pollute the module's global namespace with star imports, which is not ideal. A module's interface is not as discoverable (via `dir()`, for instance) if there is more noise to sort through. This can be mitigated somewhat by including a `__all__`, which can be inspected to discover the intended public interface. Some tooling (like IDLE) also respects this (for suggested completions), but it mostly only affects other star imports, which are not best practice in larger projects anyway.
 
-Even without the prelude, it's still possible to use the other bundled macros with fully-qualified names. Likewise, the prelude imports from the standard library can be replaced with names qualified with `functools.`, `itertools.`, or `operator.`. This doesn't include the inlined en-group definitions `engarde`, `enter`, and `Ensure`.
+Even without the prelude, it's still possible to use the other bundled macros via fully-qualified names. Likewise, the prelude imports from the standard library can be replaced with names qualified with `functools.`, `itertools.`, or `operator.`. This doesn't include the inlined "en-" group definitions `engarde`, `enter`, and `Ensure`, however.
 
 The qualifiers can be abbreviated using `alias`, e.g., with
 ```
 (hissp.._macro_.alias - hissp.._macro_)
 ```
-at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-#!b"bytes"`, or `(-#define foo 2)`.
+at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-#!b"bytes"`, or `(-#define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
+
+`prelude` operates via an `exec` call and takes an optional `ns` argument, which defaults to the globals, and is passed to `exec`, but could be some other dict. This makes it possible to pick out something without otherwise affecting the current namespace, e.g.,
+```
+-#!the
+(-#progn
+ (-#prelude (vars the))
+ (.update (globals) : engarde the.engarde  enter the.enter  Ensue the.Ensue))  
+```
+Alternatively, a project with multiple modules need only expand it in one and the others can import things from there.
 
 ## lambda idioms
 
