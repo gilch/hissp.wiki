@@ -1,6 +1,6 @@
 ## docstrings
 Lambda forms don't have docstrings (because Python lambdas don't either). However, you can `attach` one afterwards as the `__doc__` attribute.
-This includes lambdas used as methods in a `deftype` or in top-level function definitions.
+This includes lambdas used as methods in a `deftype` or in top-level function definitions. `deftype` has no special casing for docstrings either. Set the `__doc__` attribute if you want one, preferably first.
 
 Module-level docstrings work the same as Python though.
 
@@ -24,3 +24,12 @@ The `[#` reader macro is optimized for numeric indexing and slicing. It works we
 E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `"foo'`. The correct spelling is `[#\'foo']`, which tokenizes properly. While acceptable style, a `get#"foo"` may be more natural in this case.
 
 Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#Qz81_zPLUS_]`. `Qz81_` demunges to `Q`, and demunging is not recursive, so this works. Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->`.
+
+## pickles
+Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macroexpansion.
+
+## comments
+Comments are not simply ignored by the reader. They're parsed objects of a type that gets dropped by the reader by default. But they can still be arguments for reader macros before that happens. If you put a reader tag on its own line, take care not to accidentally add a line comment after it.
+
+## prelude
+The prelude will replace your `_macro_` object if you had one.
