@@ -40,7 +40,7 @@ Writing
 ```
 (hissp.._macro_.prelude)
 ```
-at the top of your Lissp modules will bring the environment up to a basic standard of usability very quickly, and this doesn't require a Hissp installation to run the compiled output. It's great for single-file scripts and implied for `lissp -c` commands.
+at the top of your Lissp modules will bring the environment up to a basic standard of usability very quickly, and this doesn't require a Hissp installation to run the compiled output. It's great for single-file scripts and implied for `lissp -c` commands. However, it does pollute the module's global namespace with star imports, which is not ideal. A module's interface is not as discoverable (via `dir()`, for instance) if there is more noise to sort through. This can be mitigated somewhat by including a `__all__`, which can be inspected to discover the intended public interface. Some tooling (like IDLE) also respects this (for suggested completions), but it mostly only affects other star imports, which are not best practice in larger projects anyway.
 
 ## lambda idioms
 
