@@ -19,4 +19,8 @@ This is surprising if you expect Lissp string literals to represent themselves l
 Lissp's string literals are raw by default; they don't process escape sequences. The most common is probably `\n`, but Lissp's string literals can contain literal newlines. If you need them processed the way Python does, you can use a hash string: `#"..."`.
 
 ## subscription tag
-The `[#` reader macro is optimized for numeric indexing and slicing. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` to do it. This makes it a poor choice for expressions containing string literals or munged symbols. E.g., `[#'foo']` seems natural, but tokenizes as
+The `[#` reader macro is optimized for numeric indexing and slicing and works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` to do it. This makes it a poor choice for expressions containing string literals or munged symbols.
+
+E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `"foo'`. The correct spelling is `[#\'foo']`, which tokenizes properly. A `get#"foo"` may be more natural.
+
+Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#Qz81_zPLUS_]`. `Qz81_` demunges to `Q`, and demunging is not recursive, so this works. Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead.
