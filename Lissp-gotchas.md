@@ -7,6 +7,8 @@ Module-level docstrings work the same as Python though.
 ## munging
 Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can inject a Lissp string literal instead.
 
+It's idiomatic to use a symbol in place of a lambda's parameter tuple when only single-character positional parameters are desired. This works because symbols happen to compile to `str`s which are also iterables of (character) `str`s. But if anything munges, you'll get more parameters than you asked for.
+
 ## tuple and str are special
 Most types in Hissp represent themselves, but the `tuple` and `str` types have special evaluation rules. You can't just use them literally. Tuples are forms and `str`s are raw Python code (with some preprocessing).
 
@@ -23,7 +25,9 @@ The `[#` reader macro is optimized for numeric indexing and slicing. It works we
 
 E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `"foo'`. The correct spelling is `[#\'foo']`, which tokenizes properly. While acceptable style, a `get#"foo"` may be more natural in this case.
 
-Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#Qz81_zPLUS_]`. `Qz81_` demunges to `Q`, and demunging is not recursive, so this works. Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->`.
+Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#Qz81_zPLUS_]`. `Qz81_` demunges to `Q`, and demunging is not recursive, so this works.
+
+Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->` if you need chained lookups.
 
 ## pickles
 Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macroexpansion.
@@ -33,3 +37,5 @@ Comments are not simply ignored by the reader. They're parsed objects of a type 
 
 ## prelude
 The prelude will replace your `_macro_` object if you had one.
+
+## 
