@@ -52,9 +52,10 @@ at the top of your Lissp module, you can use any of the bundled macros with a `-
 
 `prelude` operates via an `exec` call and takes an optional `ns` argument, which defaults to the globals, and is passed to `exec`, but could be some other dict. This makes it possible to pick out something without otherwise affecting the current namespace, e.g.,
 ```
-(-#let (ns -#!the the)
- (-#prelude (vars ns))
- (.update (globals) : engarde ns.engarde  enter ns.enter  Ensue ns.Ensue))  
+(-#let (ns (dict)
+        ks '(engarde enter Ensue))
+  (-#prelude ns)
+  (.update (globals) (zip ks (map ns.get ks))))
 ```
 Alternatively, a project with multiple modules need only expand it in one and the others can import things from there.
 
