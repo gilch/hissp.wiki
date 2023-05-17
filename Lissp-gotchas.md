@@ -52,4 +52,9 @@ It may seem natural to try something like `(.update (globals) : _macro_ hissp.._
 
 You'll lose the standalone property, meaning Hissp must be installed to run the compiled output, and worse, if you do this in multiple modules, their `defmacro`s will leak through the shared mutable `_macro_` object, so you'll also lose modularity. It's like assigning attributes to `builtins`; while there are legitimate uses, you probably don't need to do it, and it can get you into trouble, especially if everyone is doing it.
 
-Use `prelude` or `alias` instead. They don't have these problems. If you take care to copy the contents of `_macro_`, rather than the object itself, you keep modularity. The prelude does this.
+Use `prelude` or `alias` instead. They don't have these problems. If you take care to copy the contents of `_macro_`, rather than the object itself, you keep modularity. The prelude does this. If you avoid crashing when `hissp` isn't installed, then you keep the standalone property. The prelude also does this. So a proper full `_macro_` import might look something like,
+
+```racket
+(hissp.._macro_.when (importlib.util..find_spec 'hissp)
+  (.update (globals) : _macro_ (types..SimpleNamespace : :** (vars hissp.._macro_))))
+```
