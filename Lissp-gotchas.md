@@ -45,3 +45,11 @@ The prelude will replace your `_macro_` object if you had one.
 ``` `foo``` expands to something like `__main__..foo`. This usually does what you want when using template quotes to make code. An undesired qualification is a sign that it's a local identifier and you should use a gensym or that it's an intentional anaphor and you should explicitly suppress the qualification.
 
 When using template quotes to make data not intended as code, you don't want qualification at all, and you should just unquote everything. `en#tuple` or `@` are often viable alternatives.
+
+## don't import `_macro_` from `hissp`
+
+It may seem natural to try something like `(.update (globals) : _macro_ hissp.._macro_)`. You probably don't want to do this.
+
+You'll lose the standalone property, meaning Hissp must be installed to run the compiled output, and worse, if you do this in multiple modules, their `defmacro`s will leak through the shared mutable `_macro_` object, so you'll also lose modularity. It's like assigning attributes to `builtins`; while there are legitimate uses, you probably don't need to do it, and it can get you into trouble, especially if everyone is doing it.
+
+Use `prelude` or `alias` instead. They don't have these problems. If you take care to copy the contents of `_macro_`, rather than the object itself, you keep modularity. The prelude does this.
