@@ -76,6 +76,10 @@ The `python` command has many more options than `lissp`. You can still use these
 
 For example, `python -O -m hissp -c "(ensure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(ensure 0 bool)"` would.
 
+### starting the REPL with the prelude
+
+The prelude is implied for `lissp -c`, so `lissp -ic ""` will run the prelude, run an empty command, and then drop into a REPL. You can alias this in your shell if you like. The default REPL does start with a `_macro_` namespace that includes all the bundled macros, so if you forget, you can always invoke `(prelude)` later, without typing out the fully-qualified name. Note that this replaces your `_macro_` and everything inside, however.
+
 ## libraries
 
 Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, installing a few functional libraries like `toolz` and `pyrsistent` can be really helpful. Hebigo also has a more powerful macro suite, which is compatible with Lissp.
