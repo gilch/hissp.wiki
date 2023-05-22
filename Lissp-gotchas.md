@@ -60,3 +60,9 @@ Use `prelude` or `alias` instead. They don't have these problems. If you take ca
 ```
 
 For sharing macros among your own modules in a larger project, you probably just want `alias`, but it is possible to use the fully-qualified names to pick out individual macro functions and `attach` them to your module's `_macro_` object (once you have one).
+
+## reader macro tags _end_ in #
+
+E.g. `_#` discards in Lissp, but `#_` discards in EDN and Clojure.
+
+Typically, in other Lisps, reader macros use a leading dispatch character, (e.g. `'`) with `#` used to expand the repertoire without wasting another character by dispatching on the next one, making it used in the majority of the cases. Lissp is tokenized by a backtracking regex and instead has the reader tag tokens _end_ in a `#`. This is a bit more compatible with generic Lisp editors which often don't know what to do with reader macros or do the wrong thing. They assume the Lissp reader tags are normal symbols, which is pretty much the correct behavior. Lissp reader tags process the next parsed object (like EDN tags), not the raw character stream like Common Lisp reader macros. They can also often be applied to their argument without separating whitespace.
