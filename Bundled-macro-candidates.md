@@ -749,9 +749,9 @@ Clojure core macros
 * `case` - `case`.
 * `comment` - Trivial implementation, but why not simply `()_#(...)`? May be more useful for alternative readers like Hebigo.
 * `cond` - `cond`.
-* ⭐ `cond->`/`cond->>`
+* ⭐ `cond->`/`cond->>`. Needs more research.
 * `condp` - Probably `cond`. The :>> makes it complicated. Scheme, Python, and Common Lisp don't appear to have it. Maybe not worth it.
-* `declare` - `(define None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
+* `declare` - `(define foo None)`, probably. Python mostly doesn't need it, but it does affect template quotes, which try to do the right thing regardless.
 * `definline` - Still "experimental" in Clojure. Probably not worth adding now.
 * `definterface` - Not really applicable. Python is duck typed and Hissp mostly doesn't support static type checking. But see the `abc` module.
 * `defmacro` - `defmacro`.
@@ -771,12 +771,12 @@ Clojure core macros
 * `doto` - `doto`.
 * `extend-protocol` - N/A. Duck typed.
 * `extend-type` - Maybe `register` from `singledispatch`. Python classes are also mutable.
-* `for` - `map`/`filter`/`i#`/`the#`/`set@`. Can also inject Python comprehensions, if necessary.
+* `for` - `map`/`filter`/`i#`/`the#`/`set@`. Maybe `Ensue`. Can also inject Python comprehensions, if necessary.
 * `future` - `concurrent.futures`
 * `gen-class` - `deftype`/`type`/`types.new_class()`/`exec`.
 * `gen-interface` - N/A. Duck typed.
 * `if-let` - `the#`/`set@` on `if-else`.
-* `if-not` - `unless`, `op#not_` on `if-else`. Probably no need.
+* `if-not` - `unless`, `not` on `if-else`. Probably no need.
 * `if-some` - `the#`/`set@` and whatever stricter truthiness test you want.
 * `import` - various. Python is not Java. See import section.
 * `io!` - `progn`. N/A; no STM.
@@ -784,7 +784,7 @@ Clojure core macros
 * `lazy-seq` - `prelude`/`Ensue` and maybe `i#tee`—Python's generators are stateful, unlike Clojure's seqs
 * `locking` - `prelude`/`enter` with locks from `threading` module.
 * `memfn` - N/A, Python methods are already first-class.
-* `ns` - `prelude` maybe, and `_macro_`. Hissp uses Python's modules to store globals, just like Python.
+* `ns` - `prelude` maybe, and `_macro_`. `alias`. Hissp uses Python's modules to store globals, just like Python.
 * `or` - `||`.
 * `proxy`, `proxy-super` - Probably N/A. Not in ClojureScript.
 * `pvalues` - See `concurrent.futures`.
@@ -849,7 +849,7 @@ Used with `promise?` and `make-promise` procedures.
 * `force`
 * `delay-force`
 
-These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. For occasional re-use of iterators, there's `itertools.tee`. We still need a `yield` though. See `lazy-seq` in the Clojure section.
+These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. For occasional re-use of iterators, there's `itertools.tee`. See also `Ensue` and `lazy-seq` in the Clojure section.
 
 r7rs `parameterize` - Python doesn't exactly have dynamic vars, but `contextvars` may come close. Ordinary attrs/items (including globals) can also be swapped out with `unittest.mock.patch`, which works as a decorator or context manager.
 
