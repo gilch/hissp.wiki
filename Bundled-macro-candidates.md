@@ -484,7 +484,7 @@ If they're not (also fairly common), then it can get uglier:
 ```
 Not terrible for simple cases, but gets awkward when you have to nest them (not rare), and very awkward when you want them in code templates.
 
-The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python. The display macros currently depend on `en#`, but this usage could be preexpanded.
+The bundled macros for displays are `@`, `#`, and `%`. These are probably worth it, but (as demonstrated) a tuple form alone is sufficient given the builtins. There's also the `en#` reader macro, which might be redundant. It's more generally useful to other callables of one iterable, but using `@` is an alternative, and is what you'd do in Python.
 
 Unpacking generalizations were added in Python 3.5. You can unpack with a splice:
 ```racket
@@ -589,7 +589,7 @@ There is another way, via `operator..attrgettr`
 ```racket
 ((operator..attrgettr 'identifier) primary)
 ```
-This seems worse than `getattr`, but a reader macro here is more worthwhile because now it works in `->` about as well as a control word marking a case in the hypothetical `..`. The bundled macro for this is `@#`.
+This seems worse than `getattr`, but a reader macro here is more worthwhile because now it works in `->` about as well as a control word marking a case in the hypothetical `..`. The current recommendation is closer to the `let` solution: `X#X.identifier`.
 
 Subscriptions can be done with `operator..getitem`. There's an `op#` alias for `operator.`, it's also star imported by the prelude. Item getters use `get#`.
 
@@ -610,7 +610,7 @@ With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can
 
 ### Boolean ###
 
-`not` is in `operator.`. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`. When spelled out, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it.
+`not` happens to work when compiled like a function call. Try it. It's also got an equivalent in `operator.` if you need it for higher-order functions. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`, which just use a lambda containing an injected expression with the appropriate number of `and`s or `or`s. When spelled out without injections, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it, although writing the injections yourself isn't hard once you know how.
 
 Ternary conditional expressions were added in Python 2.5. The bundled macro for that is `if-else`. It's also used by `cond`. See the section on `if`.
 
@@ -622,7 +622,7 @@ Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most i
 
 ## Tier 3: ##
 
-Special forms and macros core to other Lisps, particularly Arc, Clojure, and maybe Scheme.
+Special forms and macros core to other Lisps, particularly Arc and Scheme (because they're minimalistic), and Clojure (familiarity). PicoLisp is also pretty thoughtfully designed and minimalistic but might be too different as it doesn't even have macros. Needs more research.
 
 ### Arc ###
 
@@ -675,7 +675,7 @@ Arc conditional macros
 * `caselet` - `the#`/`set@` on a `case`.
 * `check` - `the#`/`set@` on `if-else`.
 
-⭐ Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. Or the components could be passed in as extras, but this seems less compact.
+⭐ Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. (Or the components could be passed in as extras, but this seems less compact.) I'm still looking into something like this, taking inspiration from concatenative languages. (Drython also had something like this.)
 * `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
 * `foo!bar` - `.` compiles all the way down to the Python level for attr access, but it's not as general.
 * `foo.bar` - `getattr`/`op#getitem`. Maybe worth adding.
@@ -735,14 +735,14 @@ Clojure special forms
 * `monitor-enter` / `monitor-exit` - Maybe `prelude`/`enter`. These are synchronization primitive to be avoided in user Clojure code. Use Python's locks if that's required. See the `threading` module.
 
 Clojure core macros
-* `->`/`->>` - `->`/`->>`.
-* `.` - `(.bar self ...)`/`foo.bar`/`@#`/`getattr`, considered in approximately that order.
-* `..` - `->` with `@#`. Clojure docs on `..` also mention `->` as an alternative.
+* `->`/`->>` - `->`/`-<>>`.
+* `.` - `(.bar self ...)`/`foo.bar`/`X#X.bar`/`getattr`, considered in approximately that order.
+* `..` - `->` with `(X#X.foo.bar.etc)`. Clojure docs on `..` also mention `->` as an alternative.
 * `alias` - `alias`.
 * `amap` - `map`. See `array` module.
 * `and` - `&&`, which uses Python truthiness.
 * `areduce` - `functools.reduce`.
-* ⭐ `as->` - Maybe `the#`/`set@`. Worth adding?
+* `as->` - `-<>>`. Maybe `the#`/`set@`.
 * `assert` - `ensure`
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
