@@ -51,8 +51,9 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `op#` - many expressions.
 
 ### tier 3: Lisp precedents not in Python ###
-* `&#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
-* `->`/`->>` - in Clojure (and toolz).
+* `O#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
+* `->` - in Clojure (and `thread_first` in toolz).
+* `-<>>` - like `~>>` from Racket but uses `:<>` to mark holes. Similar to `->>` or `as->` from Clojure (and `thread_last` from toolz).
 * `alias` - in Clojure.
 * `case` - variations in Arc, Clojure, and Scheme.
 * `defmacro` - variations in Arc and Clojure.
@@ -64,9 +65,8 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ### tier 4: too useful to omit ###
 * `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
-* `en#` - list/set, maybe. Less important now, given `@` lists, but those are currently implemented in terms of `en#`, so why not keep it? Combine with `X#` to get variadic lambdas.
+* `en#` - list/set, maybe. Less important now, given `@` lists. Combine with `X#` to get variadic lambdas.
 * `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
-* `@#` - Attr getters. Could be done via `op#attrgettr` with `'` or often the builtin `getattr` with `'`, or a `let` and and an attribute identifier. But all these alternatives to `@#` are much too difficult compared to Python. Especially useful in `->`.
 * `get#` - Item getters. Also useful in `->`.
 * `[#` - mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
 
@@ -104,7 +104,7 @@ It's mostly not too bad in Hissp, but macros do help.
    (setattr the 'foo 3)
    (print the.foo)))
 ```
-Nested unpacking is harder, and not trivial with a macro either. Hebigo has full Clojure-style destructuring, but this might be too complex for a bundled macro. It's not often used though. The bundled macro for this is `let*from`, which expands to nested `let-from`s, so nested unpacking can be accomplished via intermediate variables. Not quite as nice as Python, but close enough to be usable.
+Nested unpacking is harder, and not trivial with a macro either. Hebigo has Clojure-style destructuring, but this might be too complex for a bundled macro. The bundled macro for this is `let*from`, which expands to nested `let-from`s, so nested unpacking can be accomplished via intermediate variables. Not quite as nice as Python, but close enough to be usable.
 
 #### Augmented assignments ####
 
@@ -118,6 +118,8 @@ Python can pretty much use a trivial expression statement here, like `None` or `
 
 Like assignments, this does multiple things.
 ```racket
+;; global, if at top level
+(del foo)
 ;; global
 (operator..delitem (globals) 'foo)
 ;; attribute
@@ -145,7 +147,7 @@ The `.throw()` method of a _closed_ generator functions as a raise statement. (I
   (.close g)
   g)
 ```
-Since we're injecting anyway, it would be a little more concise to do it all in the inject:
+Since we're injecting anyway, it would be a little more concise to do it all in the inject (The bundled macro for this is `throw`.):
 ```python
 (g:=(x for x in'')).close()or g  # Leaks g.
 (lambda g=(x for x in''):g.close()or g)()  # Doesn't, but longer.
@@ -155,7 +157,7 @@ so the invocation becomes
 (.throw .#"(g:=(x for x in'')).close()or g" FooException)
 ```
 
-It is possible to get a generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`. The bundled macro for this is `throw`.
+It is possible to get a generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`.
 
 It's also possible to raise with a mock: `((unittest.mock..Mock : side_effect (ValueError "Oops!")))`, which could also be made into a macro. However, this adds a few extra stack frames to the traceback. Using exec also adds one, but `.throw()` does not if the generator has already been closed.
 
@@ -170,11 +172,11 @@ You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar
 
 ### break ###
 
-`any-map` and `any*map` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on for.
+`any-map` and `any*map` break when the tail position evaluates to true. As `return`, breaks can always be re-written into the tail position. These basically expand to `any()` called on `map()` with a lambda. See the section on `for`.
 
 ### continue ###
 
-As `return`, can always be re-written into the tail position. Don't need it.
+As `return`, can always be re-written into the tail position, which would continue anyway. Don't need it.
 
 ### import ###
 
@@ -204,16 +206,26 @@ This is a builtin function now. Use that.
 
 Also its `elif` and `else` clauses. The bundled macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement `if-else` first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
 
-This is what it takes to spell out a ternary:
+The Bundled branching macros are implemented in terms of helper functions using injected branching expressions, `if-else` expands to something like:
 ```racket
 ;; like the Python ternary conditional expression,
 ;; print('yes') if literal_eval(input()) else print('no')
+
+((lambda bca .#"c()if b else a()")
+ (ast..literal_eval (input))
+ (lambda : (print 'no))
+ (lambda : (print 'yes)))
+```
+This is what it takes to spell out a ternary without an inject:
+```racket
 (operator..getitem
    `(,(lambda : (print 'no))
      ,(lambda : (print 'yes)))
    (bool (ast..literal_eval (input))))
 ```
-With a `&#` (thunk), `flip#` (not bundled), list display macro (`@`), operator alias (`op#`), and a not instead of a bool to reverse the order,
+The original `if-else` macro was implemented like this.
+
+With a `O#` (thunk), `flip#` (not bundled), list display macro (`@`), operator alias (`op#`), and a not instead of a bool to reverse the order,
 ```racket
 (flip#op#getitem (op#not_ (ast..literal_eval (input)))
   (@ &#(print 'yes)
@@ -222,8 +234,8 @@ With a `&#` (thunk), `flip#` (not bundled), list display macro (`@`), operator a
 Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function of a boolean and thunks to get to Smalltalk's level:
 ```racket
 (if-else (ast..literal_eval (input)))
-  &#(print 'yes)
-  &#(print 'no))
+  O#(print 'yes)
+  O#(print 'no))
 ```
 At this point we may as well define `if-else` as a macro to eliminate the thunks.
 
@@ -337,7 +349,7 @@ One quibble is that docstrings don't work in lambdas. You can `attach` them with
 
 Before Python 3.0, functions could unpack in their parameters. This is unfortunate, because the ability to destructure iterables would have made functions much more useful in a Lisp. Clojure's can do that much, and destructure mappings as well. The documented workaround is to unpack the parameter in an assignment statement at the top of the function body. Unfortunately, this doesn't work in lambdas, so we resort to index lookups for each use.
 
-Hebigo's let can do full Clojure-style destructuring, but this is too complex for a bundled macro. The common case is to unpack one layer. The bundled macro for this is `let-from`. Iterable-only destructuring, like Python used to have, would be less complex, but maybe still too much.
+Hebigo's let can do Clojure-style destructuring, but this is too complex for a bundled macro. The common case is to unpack one layer. The bundled macro for this is `let-from`. Iterable-only destructuring, like Python used to have, would be less complex, but maybe still too much.
 
 One of the reasons for using a `:` separator in parameters tuples instead of simply wrapping pairs in `()` is to reserve the `()` for destructuring in macros built on Hissp's lambda form.
 
@@ -357,11 +369,11 @@ Would be
 ```
 There's also a reader macro for the decorator sugar, which has about the same effect.
 ```racket
-@@#!(foo bar)
+@#!(foo bar)
 (define baz
   (lambda : ...))
 ```
-Note that `@@#` only works on global definitions. Hissp's locals are single-assignment anyway, but it does mean you have to use the former style for methods.
+Note that `@#` only works on global definitions. Hissp's locals are single-assignment anyway, but it does mean you have to use the former style for methods created at class definition time. You can usually create a class and `attach` them afterwards though.
 
 #### annotations ####
 
@@ -385,13 +397,13 @@ Hebigo has a better implementation that handles `super()`, docstrings, and metac
 ```
 The macro does save some overhead, but not much. Classes are mostly redundant given dicts and function closures. API inheritance and magic methods are still a problem, but most magic methods are for operator overloading, which Lissp mostly doesn't care about. I don't think Arc and Scheme have them. Clojure only does for interop, and mostly avoids them otherwise. For the single-file/embedded uses where only the bundled macros are available, you might not need classes at all.
 
-Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. There's probably no need to touch it.
+Definitely one of the weaker candidates. On the other hand, the macro is fairly simple and has been stable for some time now. ~~There's probably no need to touch it.~~ https://github.com/gilch/hissp/issues/194
 
 #### decorators ####
 
 Method decorators are just function decorators inside a class. They work the same way. Wrap the lambda used as a method.
 
-Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. The bundled reader macro for decorator sugar is `@@#`. This currently only works on globals, since locals are single-assignment in Hissp anyway.
+Class decorators were added in Python 2.6. They're very similar to function/method decorators. You can call the decorator in between the define and type calls. Hebigo's class macro takes decorator clauses to handle this properly, but the simpler `deftype` does not. Decorators are just sugar. After `(deftype foo ...)`, a `(define foo (foo-decorator foo))` would work. Given the easy workaround, the likely rarity of classes (and further rarity of class decorators) in Lissp code, and the added complexity for `deftype`, it's probably not worth adding to `deftype`. The bundled reader macro for decorator sugar is `@#`. This currently only works on globals, since locals are single-assignment in Hissp anyway.
 
 ### assert ###
 
@@ -423,11 +435,11 @@ You can create your own context managers by defining classes with the requisite 
 
 Using them as decorators doesn't work if you need the return value of `.__enter__()`, but you can call this yourself, patch on the instance with a no-op (like `lambda self, *a, **kw: self`) and then use as a decorator. This is error-prone enough to maybe be worth a macro or prelude function.
 
-The prelude function is `enter`.
+The prelude function is `enter`, and its definition is quite small.
 
 ### nonlocal ###
 
-Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still works, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, combined with `set@`.
+Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still works, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, usually combined with `set@`.
 
 ### async/await ###
 
