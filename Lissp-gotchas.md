@@ -61,7 +61,7 @@ Use `prelude` or `alias` instead. They don't have these problems. If you take ca
 
 For sharing macros among your own modules in a larger project, you probably just want `alias`, but it is possible to use the fully-qualified names to pick out individual macro functions and `attach` them to your module's `_macro_` object (once you have one).
 
-## reader macro tags _end_ in #
+## reader macro tags _end_ in `#`
 
 E.g. `_#` discards in Lissp, but `#_` discards in EDN and Clojure.
 
