@@ -23,7 +23,7 @@ Once evaluated, it will be available with `M-x`. You'll probably want to add thi
 ```
 Unlike a paste, `send-region` works better in char mode (the default). If your ansi-term is in line mode, you can switch back with `C-c C-k`.
 
-I highly recommend using Parinfer when editing Lissp, especially when using Evil. If you're already very comfortable with structural editing, you may not need it, but it is possible to use both. E.g. in Spacemacs:
+I highly recommend using Parinfer when editing Lissp, especially when using Evil. If you're already very comfortable with structural editing, you may not need it, but it is possible to use both. E.g., in Spacemacs:
 ```Emacs
 (defun evil-state-watcher (symbol newval operation where)
   (when (and (not (eq newval 'lisp))
