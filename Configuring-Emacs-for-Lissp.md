@@ -10,7 +10,7 @@ When you open a `.lissp` file in Emacs, use `M-x lisp-mode`. You can automate th
 
 The Lissp reader does not allow tabs as whitespace. Vanilla Emacs is configured to replace a run of 8 spaces with a tab (although Spacemacs doesn't do this). You will need to turn this off while editing Lissp.
 
-The Lissp REPL should work OK in an ansi-term. A typical setup would split the screen and show the REPL and the `.lissp` file being edited together. You can switch the ansi-term to line mode with `C-c C-j` to paste in snippets, but a simple `process-send-region` helper function makes this much easier. This version sends to the buffer named `*target*`. Use `M-x rename-buffer` to give the ansi-term buffer running Lissp that name.
+The Lissp REPL should work OK in an ansi-term. A typical setup would split the screen and show the REPL and the `.lissp` file being edited together. You can switch the ansi-term to line mode with `C-c C-j` to paste in snippets, but a simple `process-send-region` helper function makes this much easier. This version sends to the buffer named `*target*`. Use `M-x rename-buffer` to give the ansi-term buffer running the Lissp REPL that name.
 ```Emacs
 (defun send-region (beg end)
   (interactive "r")
