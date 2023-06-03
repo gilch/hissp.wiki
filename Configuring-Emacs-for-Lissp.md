@@ -20,3 +20,17 @@ Once evaluated, it will be available with `M-x`. You'll probably want to add thi
 (spacemacs/set-leader-keys-for-major-mode 'lisp-mode "oe" 'send-region)
 ```
 Unlike a paste, `send-region` works better in char mode (the default). If your ansi-term is in line mode, you can switch back with `C-c C-k`.
+
+I highly recommend using Parinfer when editing Lissp. If you're already very comfortable with structural editing, you may not need it, but it is possible to use both:
+```Emacs
+(defun evil-state-watcher (symbol newval operation where)
+  (when (and (not (eq newval 'lisp))
+             (eq evil-state 'lisp))
+    (smartparens-mode 0)))
+
+;; ...
+
+(add-hook 'lisp-mode-hook 'parinfer-rust-mode)
+(electric-indent-mode 0)
+(add-variable-watcher 'evil-state #'evil-state-watcher)
+```
