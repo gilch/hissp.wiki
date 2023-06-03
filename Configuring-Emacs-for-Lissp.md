@@ -4,6 +4,7 @@ Lissp was designed to parse in nearly the same way as traditional Lisps, like Co
 
 When you open a `.lissp` file in Emacs, use `M-x lisp-mode`. You can automate this in your config with something like
 ```Emacs
+;; dotspacemacs/user-init
 (add-to-list 'auto-mode-alist '("\\.lissp\\'" . lisp-mode))
 ```
 
@@ -17,20 +18,22 @@ The Lissp REPL should work OK in an ansi-term. A typical setup would split the s
 ```
 Once evaluated, it will be available with `M-x`. You'll probably want to add this to your config if you edit Lissp much. You can also add a keybinding as normal. E.g. in Spacemacs,
 ```Emacs
+;; dotspacemacs/user-config
 (spacemacs/set-leader-keys-for-major-mode 'lisp-mode "oe" 'send-region)
 ```
 Unlike a paste, `send-region` works better in char mode (the default). If your ansi-term is in line mode, you can switch back with `C-c C-k`.
 
-I highly recommend using Parinfer when editing Lissp, especially when using Evil. If you're already very comfortable with structural editing, you may not need it, but it is possible to use both:
+I highly recommend using Parinfer when editing Lissp, especially when using Evil. If you're already very comfortable with structural editing, you may not need it, but it is possible to use both. E.g. in Spacemacs:
 ```Emacs
 (defun evil-state-watcher (symbol newval operation where)
   (when (and (not (eq newval 'lisp))
              (eq evil-state 'lisp))
     (smartparens-mode 0)))
 
-;; ...
-
+;; dotspacemacs/user-init
 (add-hook 'lisp-mode-hook 'parinfer-rust-mode)
+
+;; dotspacemacs/user-config
 (electric-indent-mode 0)
 (add-variable-watcher 'evil-state #'evil-state-watcher)
 ```
