@@ -16,7 +16,7 @@ The Lissp REPL should work OK in an ansi-term. A typical setup would split the s
   (interactive "r")
   (process-send-region "*target*" beg end))
 ```
-Once evaluated, it will be available with `M-x`. You'll probably want to add this to your config if you edit Lissp much. You can also add a keybinding as normal. E.g. in Spacemacs,
+Once evaluated, it will be available with `M-x`. You'll probably want to add this to your config if you edit Lissp much. You can also add a keybinding as normal. E.g., in Spacemacs,
 ```Emacs
 ;; dotspacemacs/user-config
 (spacemacs/set-leader-keys-for-major-mode 'lisp-mode "oe" 'send-region)
