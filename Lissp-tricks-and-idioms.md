@@ -34,6 +34,8 @@ The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `
 
 If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo)` first.
 
+If you want to clear some other module `foo.`, you can do that more easily with `(delitem sys..modules 'foo)`. The next usage of `foo.` will import it again.
+
 ## the prelude is optional
 
 Writing
