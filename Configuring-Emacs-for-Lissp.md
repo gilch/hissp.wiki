@@ -2,6 +2,11 @@ Emacs has been the traditional editor of choice for Lisp and is a Lisp dialect i
 
 Lissp was designed to parse in nearly the same way as traditional Lisps, like Common Lisp or Emacs Lisp, although there are some subtleties around reader macros and whitespace. This means any editor with a Lisp mode should mostly just work.
 
+When you open a `.lissp` file in Emacs, use `M-x lisp-mode`. You can automate this in your config with something like
+```Emacs
+(add-to-list 'auto-mode-alist '("\\.lissp\\'" . lisp-mode))
+```
+
 The Lissp reader does not allow tabs as whitespace. Vanilla Emacs is configured to replace a run of 8 spaces with a tab (although Spacemacs doesn't do this). You will need to turn this off while editing Lissp.
 
 The Lissp REPL should work OK in an ansi-term. You can switch to line mode with `C-c C-j` to paste in snippets, but a simple `process-send-region` helper function makes this much easier. This version sends to the buffer named `*target*`. Use `M-x rename-buffer` to give the ansi-term buffer running Lissp that name.
