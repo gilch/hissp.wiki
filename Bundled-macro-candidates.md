@@ -227,7 +227,7 @@ The original `if-else` macro was implemented like this.
 
 With a `O#` (thunk), `flip#` (not bundled), list display macro (`@`), operator alias (`op#`), and a not instead of a bool to reverse the order,
 ```racket
-(flip#op#getitem (op#not_ (ast..literal_eval (input)))
+(flip#op#getitem (not (ast..literal_eval (input)))
   (@ &#(print 'yes)
      &#(print 'no)))
 ```
@@ -239,7 +239,7 @@ Better, but it's still too much. And `elif` cases would mean nesting these. A `c
 ```
 At this point we may as well define `if-else` as a macro to eliminate the thunks.
 
-There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `operator..not_`.
+There's also `unless`, which is like a negated `when`. Clojure calls it `when-not`, but it's equivalent. The lack of a direct Python equivalent puts it in a lower tier. It's also trivial to work around not having it by using `when` and `not`.
 
 ### while ###
 
@@ -415,7 +415,7 @@ if __debug__:
 Which means
 ```racket
 (when __debug__
-  (when (operator..not_ foo) ; unless
+  (when (not foo) ; unless
     ((lambda (: ex (AssertionError bar)) ; let
        (exec "raise ex")))))
 ```
@@ -679,7 +679,7 @@ Arc conditional macros
 * `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
 * `foo!bar` - `.` compiles all the way down to the Python level for attr access, but it's not as general.
 * `foo.bar` - `getattr`/`op#getitem`. Maybe worth adding.
-* `~foo` - `X#(op#not_ foo)`. Maybe worth adding.
+* `~foo` - `X#(not foo)`. Maybe worth adding.
 
 Arc has one-argument function literals with `[]` and `_`. The equivalent macro is `X#`.
 
