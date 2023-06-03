@@ -1,3 +1,17 @@
 Emacs has been the traditional editor of choice for Lisp and is a Lisp dialect in its own right. However, it predates the familiar GUI paradigm, making it rather idiosyncratic by modern sensibilities. There is a learning curve. Those expecting a modern IDE will find its default configuration inadequate, but bringing Emacs up to that level requires many third-party packages which often break with updates or interact poorly. Doom Emacs or Spacemacs can give you a head start but one should expect to need some custom configuration anyway. If you're not already familiar with Emacs or at least very interested in learning it, a more modern editor like Atom may be easier to get started with.
 
 Lissp was designed to parse in nearly the same way as traditional Lisps, like Common Lisp or Emacs Lisp, although there are some subtleties around reader macros and whitespace. This means any editor with a Lisp mode should mostly just work.
+
+The Lissp reader does not allow tabs as whitespace. Vanilla Emacs is configured to replace a run of 8 spaces with a tab (although Spacemacs doesn't do this). You will need to turn this off while editing Lissp.
+
+The Lissp REPL should work OK in an ansi-term. You can switch to line mode with `C-c C-j` to paste in snippets, but a simple `process-send-region` helper function makes this much easier. This version sends to the buffer named `*target*`. Use `M-x rename-buffer` to give the ansi-term buffer running Lissp that name.
+```Emacs
+(defun send-region (beg end)
+  (interactive "r")
+  (process-send-region "*target*" beg end))
+```
+Once evaluated, it will be available with `M-x`. You'll probably want to add this to your config if you edit Lissp much. You can also add a keybinding as normal. E.g. in Spacemacs,
+```Emacs
+(spacemacs/set-leader-keys-for-major-mode 'lisp-mode "oe" 'send-region)
+```
+Unlike a paste, `send-region` works better in char mode (the default). If your ansi-term is in line mode, you can switch back with `C-c C-k`.
