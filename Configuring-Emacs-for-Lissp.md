@@ -4,7 +4,7 @@ Lissp was designed to parse in nearly the same way as traditional Lisps, like Co
 
 When you open a `.lissp` file in Emacs, use `M-x lisp-mode`. You can automate this in your config with something like
 ```Emacs
-;; dotspacemacs/user-init
+;; in dotspacemacs/user-init
 (add-to-list 'auto-mode-alist '("\\.lissp\\'" . lisp-mode))
 ```
 
