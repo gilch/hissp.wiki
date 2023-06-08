@@ -35,5 +35,6 @@ I highly recommend using Parinfer when editing Lissp, especially when using Evil
 
 ;; dotspacemacs/user-config
 (electric-indent-mode 0)
+(add-to-list 'spacemacs-indent-sensitive-modes 'lisp-mode)
 (add-variable-watcher 'evil-state #'evil-state-watcher)
 ```
