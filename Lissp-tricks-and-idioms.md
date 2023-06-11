@@ -26,7 +26,7 @@ The prompt in Clojure's REPL shows the current ns. LisspREPL doesn't, but a long
 
 ### reloading modules
 
-Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ __name__)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
+Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ 'foo)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with e.g., `(del foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a following tuple and everything inside it.
 
