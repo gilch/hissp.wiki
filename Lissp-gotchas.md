@@ -61,7 +61,7 @@ The above is only for illustration. You wouldn't write it this way yourself (alt
 ```racket
 .#(.update (globals) : _macro_ (types..SimpleNamespace : :** (vars hissp.._macro_)))
 ```
-Beware of side effects in injections, but this would at least be idempotent. `.update` always returns None, so nothing gets compiled in and nothing happens at run time, but the macros do get added as a side effect of the form being read, making them available during compilation.
+Beware of side effects in injections, but this would at least be idempotent. `.update` always returns `None`, so nothing gets compiled in and nothing happens at run time, but the macros do get added as a side effect of the form being read, making them available during compilation.
 
 For sharing macros among your own modules in a larger project, you probably just want `alias`, but it is possible to use the fully-qualified names to pick out individual macro functions and `attach` them to your module's `_macro_` object.
 
