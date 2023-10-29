@@ -29,10 +29,10 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `let` - `=`.
 * `let*from`/`let-from` - unpacking assignments.
 * `loop-from` - `while`.
+* `my#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
 * `prelude` - `try`/`with`/`yield` (`from`). Maybe `async`/`await` too. Execs definition code, rather than inlining it.
 * `progn` - expression statements.
 * `set@`/`set!` - place assignments.
-* `the#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
 * `throw`/`throw-from` - `raise` (`from`).
 * `when` - `if`.
 * `zap@`/`zap!` - augmented assignments.
@@ -96,7 +96,7 @@ It's mostly not too bad in Hissp, but macros do help.
 ((lambda (a b : :* c)
    (print c b a))
  "abcdefg")
-;; reassignment -- the# and set@ macros
+;; reassignment -- my# and set@ macros
 ;; where nested locals wouldn't do
 ((lambda (: the (types..SimpleNamespace))
    (setattr the 'foo 2)
@@ -439,7 +439,7 @@ The prelude function is `enter`, and its definition is quite small.
 
 ### nonlocal ###
 
-Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still works, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `the#`, usually combined with `set@`.
+Moot since locals are single-assignment. The usual Python 2 workaround of mutating an attribute or item still works, and (short of injecting `:=`) we have to do this kind of thing for mutable locals in Hissp anyway. The bundled macro for mutable locals is `my#`, usually combined with `set@`.
 
 ### async/await ###
 
@@ -618,7 +618,7 @@ Also, lambdas are at this precedence level. They're one of the Hissp special for
 
 ### Assignment := ###
 
-Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let` is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `the#` and `set@`.
+Added in Python 3.8. Avoid injecting `:=` except as an optimization. Like most injections, it interferes with code-walking macros, and because control-structure macros expand to lambdas, the scope may be more limited than you expect, but this can work if you know what you are doing. Note that `let` is already an expression. It may be good enough in some cases. The bundled macros for mutable "locals" are `my#` and `set@`.
 
 ## Tier 3: ##
 
@@ -654,7 +654,7 @@ Arc Boolean macros.
 Arc iteration macros
 * `while` - Probably `loop-from`. See while statement.
 * `until` - Just negate the while condition.
-* `whilet` - Like using `:=` in while condition. Use `the#`/`set@`.
+* `whilet` - Like using `:=` in while condition. Use `my#`/`set@`.
 * `whiler` - Use 2-arg `iter()` in an `any-map`.
 * `loop` - `loop-from` again.
 * `drain` - call `list` on 2-arg `iter()`.
@@ -667,13 +667,13 @@ Arc iteration macros
 * `ontable` - `any*map` on `.items()`.
 
 Arc conditional macros
-* `iflet` - `the#`/`set@` on a `cond`.
+* `iflet` - `my#`/`set@` on a `cond`.
 * `when` - `when`
-* `whenlet` - `the#`/`set@` on a `when`.
+* `whenlet` - `my#`/`set@` on a `when`.
 * `unless` - `unless`.
 * `case` - `case`.
-* `caselet` - `the#`/`set@` on a `case`.
-* `check` - `the#`/`set@` on `if-else`.
+* `caselet` - `my#`/`set@` on a `case`.
+* `check` - `my#`/`set@` on `if-else`.
 
 ⭐ Arc has "special syntax" with symbols containing certain characters. Anarki might add a few more. Ssyntax could maybe be parsed from a single symbol and expanded with a reader macro. (Or the components could be passed in as extras, but this seems less compact.) I'm still looking into something like this, taking inspiration from concatenative languages. (Drython also had something like this.)
 * `foo:bar` - Thread `->` is kind of similar. This already works in Hebigo. Maybe worth adding.
@@ -702,7 +702,7 @@ Arc string macros.
 
 Arc table macros.
 * `obj` - `%`.
-* `w/table` - `the#`.
+* `w/table` - `my#`.
 
 Arc variable macros.
 * `do` - `progn`. Implied in `lambda` forms, and thereby in most macros with a body argument.
@@ -713,7 +713,7 @@ Arc variable macros.
 * `safeset` - Doesn't seem that useful. Probably not worth bundling.
 * `with` - `let`.
 * `let` - `let` with one binding.
-* `withs` - `let*from` or `the#`/`set@`.
+* `withs` - `let*from` or `my#`/`set@`.
 * `in` - `op#contains` on a `@`.
 * `defhook` - Not clear what these are for. Just use a module.
 
@@ -724,7 +724,7 @@ Clojure special forms
 * `if` - `if-else`/`when`
 * `do` - `progn`
 * `let` - `let*from`. Full destructuring may be too complex to bundle, but this can do it layer-by-layer. You can also destructure dicts by converting them to iterables of values with a known order, like `(map foo.get keys)`.
-* `letfn` - `the#`/`set@` or `type` with `self`?
+* `letfn` - `my#`/`set@` or `type` with `self`?
 * `quote` - `quote`/`'`.
 * `var` - Not really applicable to Python's object model, but see `contextvars`.
 * `fn` - `lambda`
@@ -742,7 +742,7 @@ Clojure core macros
 * `amap` - `map`. See `array` module.
 * `and` - `&&`, which uses Python truthiness.
 * `areduce` - `functools.reduce`.
-* `as->` - `-<>>`. Maybe `the#`/`set@`.
+* `as->` - `-<>>`. Maybe `my#`/`set@`.
 * `assert` - `ensure`
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
@@ -771,13 +771,13 @@ Clojure core macros
 * `doto` - `doto`.
 * `extend-protocol` - N/A. Duck typed.
 * `extend-type` - Maybe `register` from `singledispatch`. Python classes are also mutable.
-* `for` - `map`/`filter`/`i#`/`the#`/`set@`. Maybe `Ensue`. Can also inject Python comprehensions, if necessary.
+* `for` - `map`/`filter`/`i#`/`my#`/`set@`. Maybe `Ensue`. Can also inject Python comprehensions, if necessary.
 * `future` - `concurrent.futures`
 * `gen-class` - `deftype`/`type`/`types.new_class()`/`exec`.
 * `gen-interface` - N/A. Duck typed.
-* `if-let` - `the#`/`set@` on `if-else`.
+* `if-let` - `my#`/`set@` on `if-else`.
 * `if-not` - `unless`, `not` on `if-else`. Probably no need.
-* `if-some` - `the#`/`set@` and whatever stricter truthiness test you want.
+* `if-some` - `my#`/`set@` and whatever stricter truthiness test you want.
 * `import` - various. Python is not Java. See import section.
 * `io!` - `progn`. N/A; no STM.
 * `lazy-cat` - `i#chain`/`chain#`.
@@ -798,15 +798,15 @@ Clojure core macros
 * `vswap!` - volatile semantics are not really applicable to Python's object model, since everything is on the heap.
 * `when` - `when`
 * `when-first` - probably not worth bundling. Python doesn't really have seqs. Iterators wouldn't work. Empty collections are already falsey.
-* `when-let` - `the#`/`set@` on `when`.
+* `when-let` - `my#`/`set@` on `when`.
 * `when-not` - `unless`.
-* `when-some` - `the#`/`set@` on `when` with an appropriate operator.
+* `when-some` - `my#`/`set@` on `when` with an appropriate operator.
 * `while` - see while section.
 
 Clojure `with-` macros. Uses `enter`. See the with statement section.
 * `with-bindings` - `contextvars.copy_context.run` on a contex var. Or maybe with `unittest.mock.patch`.
 * `with-in-str` - with `unittest.mock.patch` on `sys.stdin`, replacing with an `io.StringIO` object.
-* `with-local-vars` - `the#`/`set@`. Probably the closest Clojure equivalent to these.
+* `with-local-vars` - `my#`/`set@`. Probably the closest Clojure equivalent to these.
 * `with-open` - with `contextlib.closing`. Closable things are often context managers in their own right in Python though.
 * `with-out-str` - with `contextlib.redirect_stdout`.
 * `with-precision` - with `decimal.localcontext`.
@@ -832,8 +832,8 @@ r7rs derived conditional expressions
 
 r7rs derived binding constructs
 * `let` - `let`
-* `let*` - `let*`. This was easy enough to implement, but it's probably a bad idea in Python which has fairly limited stack space compared to most functional languages. `let*from` with as much as possible in parallel or `the#`/`set@`, which doesn't add stack frames, are better alternatives. Removed it.
-* `letrec`/`letrec*` - `the#`/`set@` or possibly `type` with `self` arguments.
+* `let*` - `let*`. This was easy enough to implement, but it's probably a bad idea in Python which has fairly limited stack space compared to most functional languages. `let*from` with as much as possible in parallel or `my#`/`set@`, which doesn't add stack frames, are better alternatives. Removed it.
+* `letrec`/`letrec*` - `my#`/`set@` or possibly `type` with `self` arguments.
 * `let-values` - `let-from`. Python doesn't really have multiple value returns. The idiom is to return a tuple.
 * `let*-values` - `let*from`. Again, this just unpacks. Probably worth keeping despite doubts about `let*`. `let*from` seems less bad because it can do more in parallel, so it wouldn't have to stack as deep.
 
