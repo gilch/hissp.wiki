@@ -204,7 +204,7 @@ This is a builtin function now. Use that.
 
 ### if ###
 
-Also its `elif` and `else` clauses. The bundled macros are `cond` and `when`, which expand to the ternary conditional macro `if-else`. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much easier to implement `if-else` first, so we have both. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
+Also its `elif` and `else` clauses. The equivalent bundled macros are `if-else`, `cond` and `when`, which are implemented in terms of injected ternary expressions. `cond` (and thereby `if-else`) is a very strong candidate for inclusion. `if-else` might be redundant given `cond`, but it's much closer to the expansion. All the Lisps have equivalents. Spelling out the expansion for `if-else` without a macro is a bit too much, and `cond` is way too much, although a shorter syntax for thunks would go a long way, which is how Smalltalk manages to get along fine without it, but its booleans have methods for it.
 
 The Bundled branching macros are implemented in terms of helper functions using injected branching expressions, `if-else` expands to something like:
 ```racket
@@ -228,8 +228,8 @@ The original `if-else` macro was implemented like this.
 With a `O#` (thunk), `flip#` (not bundled), list display macro (`@`), operator alias (`op#`), and a not instead of a bool to reverse the order,
 ```racket
 (flip#op#getitem (not (ast..literal_eval (input)))
-  (@ &#(print 'yes)
-     &#(print 'no)))
+  (@ O#(print 'yes)
+     O#(print 'no)))
 ```
 Better, but it's still too much. And `elif` cases would mean nesting these. A `cond` is worth it. Even with thunk macros, we'd need to define a new function of a boolean and thunks to get to Smalltalk's level:
 ```racket
