@@ -98,11 +98,11 @@ It's mostly not too bad in Hissp, but macros do help.
  "abcdefg")
 ;; reassignment -- my# and set@ macros
 ;; where nested locals wouldn't do
-((lambda (: the (types..SimpleNamespace))
-   (setattr the 'foo 2)
-   (print the.foo)
-   (setattr the 'foo 3)
-   (print the.foo)))
+((lambda (: my (types..SimpleNamespace))
+   (setattr my 'foo 2)
+   (print my.foo)
+   (setattr my 'foo 3)
+   (print my.foo)))
 ```
 Nested unpacking is harder, and not trivial with a macro either. Hebigo has Clojure-style destructuring, but this might be too complex for a bundled macro. The bundled macro for this is `let*from`, which expands to nested `let-from`s, so nested unpacking can be accomplished via intermediate variables. Not quite as nice as Python, but close enough to be usable.
 
