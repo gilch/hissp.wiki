@@ -1,5 +1,9 @@
 This page collects tricks and idioms learned from experience that may not be obvious from reading the other docs. Parts may eventually be moved into `docs/`.
 
+## libraries
+
+Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a more powerful macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring let.
+
 ## unary operators
 
 `not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like function calls as well.
@@ -81,7 +85,3 @@ For example, `python -O -m hissp -c "(assure 0 bool)"` wouldn't raise an `Assert
 ### starting the REPL with the prelude
 
 The prelude is implied for `lissp -c`, so `lissp -ic ""` will run the prelude, run an empty command, and then drop into a REPL. You can alias this in your shell if you like. The default REPL does start with a `_macro_` namespace that includes all the bundled macros, so if you forget, you can always invoke `(prelude)` later, without typing out the fully-qualified name. Note that this replaces your `_macro_` and everything inside, however.
-
-## libraries
-
-Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, installing a few functional libraries like `toolz` and `pyrsistent` can be really helpful. Hebigo also has a more powerful macro suite, which is compatible with Lissp.
