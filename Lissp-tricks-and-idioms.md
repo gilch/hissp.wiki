@@ -10,7 +10,7 @@ Hissp is designed to be standalone, requiring only Python itself and its standar
 
 ## statements work at the top level
 
-Similar to the unary `not` operator, `(del foo)` happens to work correctly when compiled like a function call, but only at the top level. Unlike a `not` expression, `del` is a statement. Similarly, the one-argument forms of `raise` and `assert` can be compiled this way, although they're less useful there.
+Similar to the unary `not` operator, `(del foo)` happens to work correctly when compiled like a function call, but only at the top level. (Unlike a `not` expression, `del` is a statement.) This can be handy in the REPL. Similarly, the one-argument forms of `raise` and `assert` can be compiled this way, although they're less useful at the top level.
 
 Arbitrary Python code can be injected with `.#` applied to a string. At the top level, this includes statements. It's possible to inject arbitrary text this way, including magic comments recognized by other tools, such as a shebang line.
 
