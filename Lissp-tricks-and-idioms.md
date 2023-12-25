@@ -2,7 +2,7 @@ This page collects tricks and idioms learned from experience that may not be obv
 
 ## libraries
 
-Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a more powerful macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring let.
+Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a more powerful macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring `let`.
 
 ## unary operators
 
