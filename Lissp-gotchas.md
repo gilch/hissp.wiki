@@ -23,7 +23,7 @@ Lissp's string literals are raw by default; they don't process escape sequences.
 ## subscription tag
 The `[#` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` to do it. This makes it a poor choice for expressions containing string literals or munged symbols.
 
-E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. The correct spelling is `[#\'foo']`, which tokenizes properly. While acceptable style, a `get#"foo"` may be more natural in this case.
+E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. Correct spellings include `[#\'foo']` or `[#|'foo']|`, which tokenize properly. While acceptable style, a `get#"foo"` may be more natural in this case.
 
 Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined as a global. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#QzPLUSQzLOWxLINE_]`. The `QzPLUS` isn't recognized as a munged name, the `QzLOWxLINE_` demunges to `_`, and demunging is not recursive, so this results in the desired `QzPLUS_` identifier.
 
