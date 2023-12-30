@@ -10,7 +10,7 @@ Targets are not evaluated in the `case` macro, similar to a `quote` form. If you
 It's idiomatic to use a symbol in place of a lambda's parameter tuple when only single-character positional parameters are desired. This works because symbols happen to compile to `str`s which are also iterables of (character) `str`s. But if anything munges, you'll get more parameters than you asked for.
 
 ## tuple and str are special
-Most types in Hissp represent themselves, but the `tuple` and `str` types have special evaluation rules. You can't just use them literally. Tuples are forms and `str`s are raw Python code (with some preprocessing).
+Most types in Hissp represent themselves, but the `tuple` and `str` atom types have special evaluation rules. You can't just use them literally, but they can be quoted as data. Tuples are invocation forms and `str`s are raw Python code (with some preprocessing).
 
 ### there is only str
 There are no separate string/symbol/keyword types like in other Lisps, because Python only uses strings for these concepts. Although Lissp has a notation for each of these, Hissp proper only has `str` atoms and all three token types get read as those, though with differing rules. Control words, symbols, and string literals are reader-level concepts. They exist in Lissp, but not Hissp proper. A quoted Lissp string literal (like `'"foo"`) gives you a `str` atom containing the Python code for a Python string literal (like `"('foo')"`).
