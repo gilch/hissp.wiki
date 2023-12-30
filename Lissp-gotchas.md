@@ -18,7 +18,7 @@ There are no separate string/symbol/keyword types like in other Lisps, because P
 This is surprising if you expect Lissp `""` tokens to represent themselves like the other atoms. Remember, literal fragments are spelled with `||` in Lissp, not `""`, which is (approximately) a shorthand for `|('')|`. You have to use inject (`.#`) on a Lissp `""` token to make it behave like that. If it happens to be a valid identifier, you could use a symbol token, otherwise it would munge. This also applies to recursively quoted tuples containing Lissp string literals. E.g. `'("spam" "ham" "eggs")` compiles to (the equivalent of) `("('spam')", "('ham')", "('eggs')")`, not `('spam', 'ham', 'eggs')` as one might expect. But ``` `(,"spam" .#"ham" |eggs|)``` or `'(spam ham eggs)` does evaluate to that.
 
 ## subscription tag
-The `[#` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` to do it. This makes it a poor choice for expressions containing string literals or munged symbols.
+The `[#` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` atom to do it. This makes it a poor choice for expressions containing Python string literals or munged symbols.
 
 E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. Correct spellings include `[#\'foo']` or `[#|'foo']|`, which tokenize properly. While acceptable style, a `get#"foo"` may be more natural in this case.
 
