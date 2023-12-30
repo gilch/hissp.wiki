@@ -15,10 +15,7 @@ Most types in Hissp represent themselves, but the `tuple` and `str` types have s
 ### there is only str
 There are no separate string/symbol/keyword types like in other Lisps. For each of these, Hissp proper only has `str`s. Control words, symbols, and string literals are reader-level concepts. They exist in Lissp, but not Hissp proper. A quoted Lissp string literal (like `'"foo"`) gives you a `str` containing the Python code for a Python string literal (like `"('foo')"`).
 
-This is surprising if you expect Lissp string literals to represent themselves like the other types. You have to use inject (`.#`) on a Lissp string literal for that (if it happens to be a valid identifier, you could use a symbol, otherwise it would munge). This also applies to quoted tuples containing Lissp string literals. E.g. `'("spam" "ham" "eggs")` compiles to (the equivalent of) `("('spam')", "('ham')", "('eggs')")`, not `('spam', 'ham', 'eggs')` as one might expect. But ``` `(,"spam" .#"ham" ,'eggs)``` or `'(spam ham eggs)` does evaluate to that.
-
-## Lissp string literals are raw
-Lissp's string literals are raw by default; they don't process escape sequences. The most common is probably `\n`, but Lissp's string literals can contain literal newlines. If you need them processed the way Python does, you can use a hash string: `#"..."`.
+This is surprising if you expect Lissp `""` tokens to represent themselves like the other atoms. Remember, literal fragments are spelled with `||`, not `""`, which is more like a shorthand for `|('')|`. You have to use inject (`.#`) on a Lissp `""` token to make it behave like that (if it happens to be a valid identifier, you could use a symbol token, otherwise it would munge). This also applies to quoted tuples containing Lissp string literals. E.g. `'("spam" "ham" "eggs")` compiles to (the equivalent of) `("('spam')", "('ham')", "('eggs')")`, not `('spam', 'ham', 'eggs')` as one might expect. But ``` `(,"spam" .#"ham" |eggs|)``` or `'(spam ham eggs)` does evaluate to that.
 
 ## subscription tag
 The `[#` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` to do it. This makes it a poor choice for expressions containing string literals or munged symbols.
