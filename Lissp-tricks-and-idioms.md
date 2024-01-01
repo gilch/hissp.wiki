@@ -6,7 +6,11 @@ Hissp is designed to be standalone, requiring only Python itself and its standar
 
 ## unary operators
 
-`not` is a reserved word and unary boolean operator in Python. It happens to work correctly when compiled like a function call in Lissp, but it is not a true function. (`opearator..not_` is the function version for use with higher-order functions.) The other Python unary operators (`+`, `-`, and `~`) can be injected and compiled like function calls as well.
+While it may look like an identifier, `not` is a reserved word and unary Boolean operator in Python, not a builtin. In the invocation position, Hissp will attempt to compile it like a function call, as if it were an identifier. The resulting Python happens to be valid and also works correctly. The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`.
+
+This only works in the invocation position because these are not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (like `opearator..not_`) in higher-order functions.
+
+##
 
 ## statements work at the top level
 
