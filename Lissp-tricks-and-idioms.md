@@ -71,7 +71,7 @@ Alternatively, a project with multiple modules need only expand it in one and th
 ## lambda idioms
 
 The bundled `O#` `X#` `XY#` `XYZ#` and `XYZW#` are shorthand for making lambdas with 0-4 positional arguments, which are very common.
-These are often combined with a `.#""` string injection to make a function from a Python expression.
+These are often combined with a `||` injection to make a function from a Python expression.
 `en#X#` makes a variadic lambda.
 
 The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. Beware of munging; a single character can expand to a much longer munged name. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`. `O#` is commonly used instead when available, unless it would be used on a `progn` form.
