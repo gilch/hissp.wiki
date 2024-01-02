@@ -213,8 +213,16 @@ The Bundled branching macros are implemented in terms of helper functions using 
 
 ((lambda bca |c()if b else a()|)
  (ast..literal_eval (input))
- (lambda : (print 'no))
- (lambda : (print 'yes)))
+ (lambda : (print 'yes))
+ (lambda : (print 'no)))
+```
+Or, using default arguments,
+```
+((lambda
+  (: IF (ast..literal_eval (input))
+   THEN (lambda : (print 'yes))
+   ELSE (lambda : (print 'no)))
+ |THEN()if IF else ELSE()|))
 ```
 This is what it takes to spell out a ternary without an inject:
 ```racket
