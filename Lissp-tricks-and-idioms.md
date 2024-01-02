@@ -4,13 +4,32 @@ This page collects tricks and idioms learned from experience that may not be obv
 
 Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a more powerful macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring `let`.
 
-## unary operators
+## pseudo special forms
 
-While it may look like an identifier, `not` is a reserved word and unary Boolean operator in Python, not a builtin. In the invocation position, Hissp will attempt to compile it like a function call, as if it were an identifier. The resulting Python happens to be valid and also works correctly. The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`.
+While it may look like an identifier, `not` is a reserved word and unary Boolean operator in Python, not a builtin. In the invocation position, Hissp will attempt to compile it like a function call, as if it were an identifier. The resulting Python happens to be valid and also works correctly.
+```racket
+(not foo)
+```
+```python
+not(
+  foo)
+```
+ The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless these are just `str` atoms.)
 
-This only works in the invocation position because these are not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (like `opearator..not_`) in higher-order functions.
+This only works in the invocation position because these are operators, not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (like `operator..not_`) in higher-order functions.
 
-##
+You can also make a data tuple by calling the empty fragment:
+```racket
+(|| 1 "a" 'b)
+```
+```python
+(
+  (1),
+  ('a'),
+  'b')
+```
+This is a bit more of a compiler hack than the unary operators, which are better behaved. It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode (invoke an empty `str` atom) so it does have uses. Beware that Python requires a trailing common for 1-tuples, but Hissp doesn't add those for function calls. You can easily force Hissp to include one by ending with `||`, so `(|| 1)` is an int, but `(|| 1 ||)` is a tuple. This is a bit more awkward on the paired side of a call (for unpacking), but does work, e.g., `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error.
+
 
 ## statements work at the top level
 
