@@ -609,16 +609,16 @@ Calls are also primaries, but that's built in to Hissp.
 
 With `operator.`, it's all calls. There's an `op#` alias. Python comparisons can be chained, which is mostly used for intervals. The operator functions don't support that. Probably not worth fixing in the bundled macros. Other languages get by without it, although comparisons in other Lisps are at least multiary. You can inject arithmetic to get infix notation. This is normal in Hebigo, but should only be done for complicated expressions in Lissp. The `XYZW#` series or `en#X#` with subscripts on an injection are easy ways to give injectable short local names to Lissp subexpressions that would be difficult to express in Python, with less overhead than a `let`. Think of it like a `where` expression in Haskell.
 
-```
-;; .#"math..tau - 2*math..pi" isn't valid Python, but this works:
-(XY#.#"X - 2*Y"
+```racket
+;; |math..tau - 2*math..pi| isn't a valid Python fragment, but this works:
+(XY#|X - 2*Y|
  : X math..tau
  Y math..pi)
 ```
 
 ### Boolean ###
 
-`not` happens to work when compiled like a function call. Try it. It's also got an equivalent in `operator.` if you need it for higher-order functions. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `&&` and `||`, which just use a lambda containing an injected expression with the appropriate number of `and`s or `or`s. When spelled out without injections, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it, although writing the injections yourself isn't hard once you know how.
+`not` happens to work when compiled like a function call. Try it. It's also got an equivalent in `operator.` if you need it for higher-order functions. The others shortcut. Bools are a special case of ints in Python, so the bitwise operators mostly still work on them. That may be good enough in some cases, however, shortcutting `and` and `or` are desirable. The bundled macros for that are `ands` and `ors`, which just use a lambda containing an injected expression with the appropriate number of `and`s or `or`s. When spelled out without injections, these amount to special cases of `if-else` where the condition is also a possible return value. This is difficult enough that macros seem worth it, although writing the injections yourself isn't hard once you know how.
 
 Ternary conditional expressions were added in Python 2.5. The bundled macro for that is `if-else`. It's also used by `cond`. See the section on `if`.
 
@@ -655,8 +655,8 @@ Arc assignment macros. Encourages mutations, which maybe should be avoided.
 * `pull` - Makes more sense for linked lists. You probably want `filter()` in Python.
 
 Arc Boolean macros.
-* `and` - `&&` Finds first Falsey, else `True`
-* `or` - `||` Finds first Truthy, else `()`.
+* `and` - `ands` Finds first Falsey, else `True`
+* `or` - `ors` Finds first Truthy, else `()`.
 * `nor` - Maybe not.
 
 Arc iteration macros
@@ -748,10 +748,10 @@ Clojure core macros
 * `..` - `->` with `(X#X.foo.bar.etc)`. Clojure docs on `..` also mention `->` as an alternative.
 * `alias` - `alias`.
 * `amap` - `map`. See `array` module.
-* `and` - `&&`, which uses Python truthiness.
+* `and` - `ands`, which uses Python truthiness.
 * `areduce` - `functools.reduce`.
-* `as->` - `-<>>`. Maybe `my#`/`set@`.
-* `assert` - `ensure`
+* `as->` - `-<>>`. Maybe `X#`, `my#`/`set@`.
+* `assert` - `assure`
 * `binding` - Maybe `contextvars` or `unittest.mock.patch`.
 * `bound-fn`/`bound-fn*`
 * `case` - `case`.
@@ -793,7 +793,7 @@ Clojure core macros
 * `locking` - `prelude`/`enter` with locks from `threading` module.
 * `memfn` - N/A, Python methods are already first-class.
 * `ns` - `prelude` maybe, and `_macro_`. `alias`. Hissp uses Python's modules to store globals, just like Python.
-* `or` - `||`.
+* `or` - `ors`.
 * `proxy`, `proxy-super` - Probably N/A. Not in ClojureScript.
 * `pvalues` - See `concurrent.futures`.
 * `refer` - `define`/`.#"from ... import ..."`. See import section.
@@ -832,8 +832,8 @@ Besides variables, literals, and calls, a number of special forms are called pri
 r7rs derived conditional expressions
 * `cond` - `cond`
 * `case` - `case`
-* `and` - `&&`
-* `or` - `||`
+* `and` - `ands`
+* `or` - `ors`
 * `when` - `when`
 * `unless` - `unless`
 * `cond-expand` - Maybe `.#(cond ...`. Maybe not that applicable.
@@ -857,7 +857,7 @@ Used with `promise?` and `make-promise` procedures.
 * `force`
 * `delay-force`
 
-These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more that these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. For occasional re-use of iterators, there's `itertools.tee`. See also `Ensue` and `lazy-seq` in the Clojure section.
+These don't seem to be that hard to implement, but what we really want are stateless streams (compare to Clojure's `lazy-seq`) and that would take a lot more than these. They're just not that useful by themselves. Python's standard library mostly uses lazy stateful iterators for this kind of thing. It's too bad it's not stateless, but it's maybe not worth fighting it in the bundled macros. For occasional re-use of iterators, there's `itertools.tee`. See also `Ensue` and `lazy-seq` in the Clojure section.
 
 r7rs `parameterize` - Python doesn't exactly have dynamic vars, but `contextvars` may come close. Ordinary attrs/items (including globals) can also be swapped out with `unittest.mock.patch`, which works as a decorator or context manager.
 
