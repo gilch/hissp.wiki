@@ -217,7 +217,7 @@ The Bundled branching macros are implemented in terms of helper functions using 
  (lambda : (print 'no)))
 ```
 Or, using default arguments,
-```
+```racket
 ((lambda
   (: IF (ast..literal_eval (input))
    THEN (lambda : (print 'yes))
