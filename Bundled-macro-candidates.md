@@ -145,9 +145,7 @@ Functional style is to propagate recoverable errors through return values rather
 
 The `.throw()` method of a _closed_ generator functions as a raise statement. (If it's not closed, a `StopIteration` is converted to a `RuntimeError`.) The easiest way to make a generator is probably `(x for x in'')`, but that would have to be injected, and then closed:
 ```racket
-(let (g .#"(x for x in'')")
-  (.close g)
-  g)
+(doto |(x for x in'')| .close)
 ```
 Since we're injecting anyway, it would be a little more concise to do it all in the inject (The bundled macro for this is `throw`.):
 ```python
@@ -156,7 +154,7 @@ Since we're injecting anyway, it would be a little more concise to do it all in 
 ```
 so the invocation becomes
 ```racket
-(.throw .#"(g:=(x for x in'')).close()or g" FooException)
+(.throw |(g:=(x for x in'')).close()or g| FooException)
 ```
 
 It is possible to get a generator iterator without an inject. There are a number of generator functions in the standard library that could produce one, e.g. `traceback..walk_tb`.
@@ -170,7 +168,7 @@ The `raise` `from` statement was added in Python 3.0. `raise foo from bar` is su
 foo.__cause__ = bar
 raise foo
 ```
-You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar))`, but you'd have to know this is possible, and both elements have to be instances, not classes, unlike the statement. It's obscure enough and easy enough to mess up to make the `throw-from` macro worth having. Note that `__cause__` can also be set to `None`, per [PEP 415](https://peps.python.org/pep-0415/). The `raise`...`from None` statement was added in Python 3.3.
+You can write this easily enough in Lissp as `(throw (attach foo : __cause__ bar))`, but you'd have to know this is possible, and both elements have to be instances, not classes, unlike the statement. It's obscure enough and easy enough to mess up to make the `throw-from` macro worth having. If you're avoiding the bundled macros for some reason, you'd best use exec. Note that `__cause__` can also be set to `None`, per [PEP 415](https://peps.python.org/pep-0415/). The `raise`...`from None` statement was added in Python 3.3.
 
 ### break ###
 
@@ -213,7 +211,7 @@ The Bundled branching macros are implemented in terms of helper functions using 
 ;; like the Python ternary conditional expression,
 ;; print('yes') if literal_eval(input()) else print('no')
 
-((lambda bca .#"c()if b else a()")
+((lambda bca |c()if b else a()|)
  (ast..literal_eval (input))
  (lambda : (print 'no))
  (lambda : (print 'yes)))
