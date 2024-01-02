@@ -21,11 +21,12 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 ## Bundled Macros Summary ##
 
 ### tier 1: Python statements ###
+* `@#` - `@` (decorators).
 * `any*map`/`any-map` - `for`/`break`.
 * `cond` - `if`/`elif`/`else`.
 * `define` - `=`/`global`, maybe `def`.
 * `deftype` - `class`.
-* `ensure` - `assert`.
+* `assure`/`avow` - `assert`.
 * `let` - `=`.
 * `let*from`/`let-from` - unpacking assignments.
 * `loop-from` - `while`.
@@ -39,8 +40,8 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 
 ### tier 2: Python expressions ###
 * `@` - list `[]`.
-* `||` - `or`.
-* `&&` - `and`.
+* `ors` - `or`.
+* `ands` - `and`.
 * `#` - set `{...}`.
 * `<<#` - `"""`/`'''`.
 * `%` - dict `{}`.
@@ -64,11 +65,12 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 * `unless` - in Arc and Scheme. Also `when-not` in Clojure.
 
 ### tier 4: too useful to omit ###
+* `[#` - mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
 * `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
 * `en#` - list/set, maybe. Less important now, given `@` lists. Combine with `X#` to get variadic lambdas.
-* `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
 * `get#` - Item getters. Also useful in `->`.
-* `[#` - mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
+* `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
+* `nil#` - Translates falsy to `()`. Honestly one of the weaker candidates, but need more experience with it.
 
 ## Tier 1: ##
 
