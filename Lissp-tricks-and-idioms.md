@@ -14,7 +14,7 @@ While it may look like an identifier, `not` is a reserved word and unary Boolean
 not(
   foo)
 ```
- The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless these are just `str` atoms.)
+ The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless, these are just `str` atoms.)
 
 This only works in the invocation position because these are operators, not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`) in higher-order functions.
 
