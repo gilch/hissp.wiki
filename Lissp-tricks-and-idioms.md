@@ -40,7 +40,7 @@ You can do unpacking the same way as you would in `en#tuple` (or any other funct
 
 ## statements work at the top level
 
-Similar to the unary `not` operator, `(del foo)` happens to work correctly when compiled like a function call, but only at the top level. (Unlike a `not` expression, `del` is a statement.) This can be handy in the REPL but is less useful in modules where you're probably better off using `let` when you need a variable to have limited scope. Similarly, the one-argument forms of `raise` and `assert` can be compiled this way, although they're even less useful at the top level.
+Similar to the unary `not` operator, `(del foo)` happens to work correctly when compiled like a function call, but only at the top level. (Unlike a `not` expression, `del` is a statement.) This can be handy in the REPL but is less useful in modules where you're probably better off using `let` when you need a variable to have limited scope. Similarly, the one-argument forms of `raise` and `assert` can be compiled this way, but they're even less useful at the top level.
 
 Arbitrary Python code can be injected with `||` fragments or `.#` applied to a string. At the top level, this includes statements. It's possible to inject arbitrary text this way, including magic comments recognized by other tools, such as a shebang line.
 
