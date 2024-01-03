@@ -18,16 +18,19 @@ not(
 
 This works in the invocation position only, because these are operators, not first-class function objects. You can think of them like special forms instead (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`) in higher-order functions.
 
-You can also make a data tuple by using `(||`, `||)` brackets. This almost looks like read syntax, but the equivalent readerless using empty `str` atoms works too. 
+You can also make a tuple display (full interpolation) by using `(||`, `||)` brackets. This almost looks like read syntax, but the equivalent readerless using empty `str` atoms works too. 
 ```racket
-(|| 1 "a" 'b ||)
+(|| (sub 1 1) "a" 'b ||)
 ```
 ```python
 (
-   (0),
-   ('a'),
-   'b',
-   )
+  sub(
+    (1),
+    (1)),
+  ('a'),
+  'b',
+  )
+# => (0, 'a', 'b')
 ```
 Again, not a true special form, because Hissp is not treating this specially. It's compiling like a normal function call, but the function's name happens to be empty. In Python, that looks like a tuple. The trailing `||` is compiling like a normal positional argument, which again, happens to be empty. You only need that to add the trailing comma, which Hissp wouldn't bother including otherwise. Python doesn't need it either, unless the tuple happens to be made with a single argument. If you forget it, it's not a syntax error, but the result probably not a tuple either (`(|| 1)` is an int, but `(|| 1 ||)` is a tuple).
 
