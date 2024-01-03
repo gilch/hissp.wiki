@@ -28,7 +28,7 @@ You can also make a data tuple by calling the empty fragment:
   ('a'),
   'b')
 ```
-This is a bit more of a compiler hack than the unary operators, which are better behaved. It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode (invoke an empty `str` atom) so it does have uses. Beware that Python requires a trailing comma for 1-tuples, but Hissp doesn't add those for function calls. You can easily force Hissp to include one by ending with `||`, so `(|| 1)` is an int, but `(|| 1 ||)` is a tuple. This is a bit more awkward on the paired side of a call (for unpacking), but does work, e.g., `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error.
+This is a bit more of a compiler hack than the unary operators, which are better behaved (and at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode (invoke an empty `str` atom) so it does have uses. Beware that Python requires a trailing comma for 1-tuples, but Hissp doesn't add those for function calls. You can easily force Hissp to include one by ending with `||`, so `(|| 1)` is an int, but `(|| 1 ||)` is a tuple. This is a bit more awkward on the paired side of a call (for unpacking), but does work, e.g., `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error.
 
 ## statements work at the top level
 
