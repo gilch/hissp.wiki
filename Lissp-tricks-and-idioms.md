@@ -18,19 +18,22 @@ not(
 
 This only works in the invocation position because these are operators, not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`) in higher-order functions.
 
-You can also make a data tuple by calling the empty fragment:
+You can also make a data tuple by using `(||`, `||)` brackets. This almost looks like read syntax, but the equivalent readerless using empty `str` atoms works too. 
 ```racket
-(|| 1 "a" 'b)
+(|| 1 "a" 'b ||)
 ```
 ```python
 (
-  (1),
-  ('a'),
-  'b')
+   (0),
+   ('a'),
+   'b',
+   )
 ```
-This is a bit more of a compiler hack than the unary operators, which are better behaved (and at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode (invoke an empty `str` atom) so it does have uses.
+Again, not a true special form, because Hissp is not treating this specially. It's compiling like a normal function call, but the function's name happens to be empty. In Python, that looks like a tuple. The trailing `||` is compiling like a normal positional argument, which again, happens to be empty. You only need that to add the trailing comma, which Hissp wouldn't bother including otherwise. Python doesn't need it either, unless the tuple happens to be made with a single argument. If you forget it, it's not a syntax error, but the result probably not a tuple either (`(|| 1)` is an int, but `(|| 1 ||)` is a tuple).
 
-Beware that Python requires a trailing comma for 1-tuples, but Hissp doesn't add those for function calls. You can easily force Hissp to include one by ending with `||`, so `(|| 1)` is an int, but `(|| 1 ||)` is a tuple. This is a bit more awkward on the paired side of a call (for unpacking), but does work, e.g., `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error.
+This is a bit more of a compiler hack than the unary operators, which are better behaved (and, at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode, so it does have uses.
+
+You can do unpacking the same way as you would in `en#tuple` (or any other function call), but then trailing `||` needs to be paired (with `:?`), which kind of destroys the illusion that it's part of a special bracket. `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error. A `:* ""` pair would also work but might add a little run time overhead. If you know you're going to unpack a single argument (not always the case when metaprogramming), then you're better off using the builtin, like `(tuple "abc")`. If you know you're going to have at least two arguments, then you don't need the trailing `||` at all.
 
 ## statements work at the top level
 
