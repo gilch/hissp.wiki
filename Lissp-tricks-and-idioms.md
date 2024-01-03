@@ -16,7 +16,7 @@ not(
 ```
  The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless these are just `str` atoms.)
 
-This only works in the invocation position because these are operators, not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (like `operator..not_`) in higher-order functions.
+This only works in the invocation position because these are operators, not true functions. You can think of them like special forms (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`) in higher-order functions.
 
 You can also make a data tuple by calling the empty fragment:
 ```racket
