@@ -36,7 +36,7 @@ Again, not a true special form, because Hissp is not treating this specially. It
 
 This is a bit more of a compiler hack than the unary operators, which are better behaved (and, at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode, so it does have uses.
 
-You can do unpacking the same way as you would in `en#tuple` (or any other function call), but then the trailing `||` needs to be paired (with `:?`), which kind of destroys the illusion that it's part of a special bracket. `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error. A `:* ""` pair would also work but might add a little run time overhead. If you know you're going to unpack a single argument (not always the case when metaprogramming), then you're better off using the builtin, like `(tuple "abc")`. If you know you're going to have at least two arguments, then you don't need the trailing `||` at all.
+You can do unpacking the same way as you would in `en#tuple` (or any other function call), but then the trailing `||` needs to be paired (with `:?`), which kind of destroys the illusion that it's part of a special bracket. `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error. A `:* ""` pair would also work but might add a little run time overhead. If you know you're going to unpack a single argument (not always the case when metaprogramming), then you're better off using the builtin, like `(tuple "abc")`. If you know you're going to have at least two arguments, then you don't need the trailing `||` at all.
 
 ## statements work at the top level
 
