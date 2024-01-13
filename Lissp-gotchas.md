@@ -34,6 +34,16 @@ A `->` is smart enough to wrap non-tuple arguments in a tuple. However, a common
 ## pickles
 Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macroexpansion.
 
+If your use case allows adding dependencies and you need Hissp to be able to pickle more types, consider adding [Dill](https://pypi.org/project/dill/). You can use
+```racket
+(setattr hissp.compiler. 'pickle dill.)
+```
+or (in Python)
+```python
+import dill, hissp.compiler; hissp.compiler.pickle = dill
+```
+to enable Dill in the compiler.
+
 ## comments
 Comments are not simply ignored by the reader. They're parsed objects of a type that gets dropped by the reader by default. But they can still be arguments for reader macros before that happens. If you put a reader tag on its own line, take care not to accidentally add a line comment after it.
 
