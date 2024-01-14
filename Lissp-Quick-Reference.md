@@ -3,13 +3,15 @@ This is a condensed quick reference card or "cheat sheet". It's not intended to 
 ## Tuples
 A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always. Indentation is important for legibility. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html).
 
+A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace) or special form (viz, `quote` and `lambda`).
+
 ## Fragments
 Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
 
 Fragment Token Type | Example | Quoted value | Notes
 ---                 | ---     | ---          | ---
 Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
-Control word | `:control\ word` | `':control word'` |
+Control word | `:control\ word` | `':control word'` | Called "keywords" in other Lisps.
 Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
 Simple identifier | `foo` | `'foo'`
 Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'`
@@ -49,6 +51,8 @@ Template Helper | Name | Notes
 `,` | unquote | Interpolates
 `,@` | splice unquote | Interpolates and unpacks.
 `$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
+
+A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote.
 
 ## Comments
 Comments lines may be indented and are delimited beginning with some number of `;`s (usually followed by one space) and ending with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one, then try `(.contents _)`. Proper style uses
