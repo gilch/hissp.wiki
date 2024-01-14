@@ -49,7 +49,7 @@ Tags look like atoms that end in a `#`. They're not atoms themselves, but rather
 Built in Macro | Name | Notes
 ---            |---   |---
 `'` | quote | `'foo` => `(quote foo)`
-`` ` `` | template quote
+`` ` `` | template quote | "Quasiquote"/"syntax quote" in other Lisps.
 `_#` | discard | The reader omits its result.
 `.#` | inject | Evaluate and use result as an atom.
 
@@ -60,7 +60,7 @@ Template Helper | Name | Notes
 `,@` | splice unquote | Interpolates and unpacks.
 `$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
 
-A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote.
+A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with `,'`.
 
 ## Comments
 Comments lines may be indented and are delimited beginning with some number of `;`s (usually followed by one space) and ending with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one, then try `(.contents _)`. Proper style uses
