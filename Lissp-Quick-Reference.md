@@ -62,7 +62,7 @@ Template Helper | Name | Notes
 
 A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with `,'`.
 
-Any fully qualified callable plus a `#` is valid as a reader tag. Unqualified tags can be defined in the `_macro_` namespace but must end in a `#` (i.e., `QzHASH_`).
+Any fully qualified callable plus a `#` is valid as a reader tag. Unqualified tags can be defined in the `_macro_` namespace but must end in a `\#` (i.e., `QzHASH_`).
 
 Tags can take additional arguments by appending more `#`s. `####` is pushing it. By default, these are positional, but special objects can be made with a `Kwarg` helper tag, which ends in `=#`, like `foo=#`. Use `*=#` or `**=#` to unpack. Complicated expressions should just use `.#`.
 
