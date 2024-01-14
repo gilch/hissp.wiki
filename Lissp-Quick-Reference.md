@@ -3,7 +3,7 @@ This is a condensed quick reference card or "cheat sheet". It's not intended to 
 ## Tuples
 A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always. Indentation is important for legibility. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html).
 
-A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace), special form (viz, `quote` and `lambda`), or simply a container for data (e.g., when quoted).
+A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace), special form (viz, `quote` and `lambda`), or simply a container for data (e.g., when quoted). See [Bundled macro candidates](https://github.com/gilch/hissp/wiki/Bundled-macro-candidates) for the bundled macro equivalents other Lisps or of Python syntax.
 
 The first element is the function (`.foo` for methods, must have a self). Calls pair arguments with a target:
 * `:? foo` no target/positional (implied before the `:`, which is implied at the end if omitted.)
@@ -22,7 +22,7 @@ Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
 Control word | `:control\ word` | `':control word'` | Called "keywords" in other Lisps.
 Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
 Simple identifier | `foo` | `'foo'`
-Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'`
+Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'` | For characters not allowed in Python identifiers.
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
 Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
 Submodule handle | `foo.bar.` | `'foo.'` | Compiles like `__import__('foo.bar',fromlist='?')`
