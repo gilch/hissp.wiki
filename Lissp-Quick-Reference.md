@@ -1,7 +1,7 @@
 This is a condensed quick reference card or "cheat sheet". It's not intended to be an introduction and may not be comprehensible before you've [read one](https://hissp.readthedocs.io/en/latest/primer.html). See the [Lissp Whirlwind Tour](https://hissp.readthedocs.io/en/latest/lissp_whirlwind_tour.html) for more examples.
 
 ## Tuples
-A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always.
+A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always. Indentation is important for legibility. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html).
 
 ## Fragments
 Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
