@@ -3,7 +3,15 @@ This is a condensed quick reference card or "cheat sheet". It's not intended to 
 ## Tuples
 A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always. Indentation is important for legibility. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html).
 
-A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace) or special form (viz, `quote` and `lambda`).
+A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace), special form (viz, `quote` and `lambda`), or simply a container for data (e.g., when quoted).
+
+The first element is the function (`.foo` for methods, must have a self argument). Calls pair arguments with a target:
+* `:? foo` positional (implied before the `:`, which is implied at the end if omitted.)
+* `:* xs` unpacks args
+* `foo bar` keyword target
+* `:** kvs` unpacks kwargs
+
+These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional "parameter" terminates the positional-only parameters.
 
 ## Fragments
 Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
@@ -61,4 +69,4 @@ Comments lines may be indented and are delimited beginning with some number of `
 * `;;;` top level
 * `;;;;` header
 
-Margin comments use `;`, begin on column 40, and omit the following space on their first line. Using a single `;` for form/group or top level is a common error. Emacs will automatically indent such to column 40 like a margin continuation. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
+Margin comments use `;`, begin on column 40, and omit the following space on their first line. Using a single `;` for form/group or top level is a common but serious error. Emacs will automatically indent such to column 40 like a margin continuation. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
