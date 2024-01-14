@@ -34,7 +34,19 @@ imaginary | `1j` | `(1j)` | Counts as `complex` type.
 `ellipsis` | `...` | `Ellipsis` | Singleton often used in `slice`.
 
 ## Reader macros
-Tags end in a `#`. They're not atoms themselves, but rather modify the next one.
+Tags look like atoms that end in a `#`. They're not atoms themselves, but rather compute one, usually by modifying the next one. Four of the built in reader macros don't end in `#`, but otherwise act like tags.
+
+Built in Macro | Name | Notes
+---            |---   |---
+`'` | quote | `'foo` => `(quote foo)`
+`` ` `` | template quote
+`_#` | discard | The reader omits its result.
+`.#` | inject | Evaluate and use result as an atom.
+
+Template Helper | Name | Notes
+`,` | unquote
+`,@` | splice unquote
+`$#` | gensym
 
 ## Comments
 Comments lines begin with `;` and end with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one.
