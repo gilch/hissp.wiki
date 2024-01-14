@@ -8,9 +8,9 @@ Fragments read as `str` atoms. The quoted value shows how it could be written in
 
 Fragment Token Type | Example | Quoted value | Notes
 ---                 | ---     | ---          | ---
-Pipe token | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
+Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
 Control word | `:control\ word` | `':control word'` |
-Double-quote token | 
+Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
 Simple identifier | `foo` | `'foo'`
 Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'`
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
