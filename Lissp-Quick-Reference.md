@@ -39,7 +39,7 @@ Literal Token Type | Example | Quoted value | Notes
 hex | `0xBAD_F002` | `(195948546)` | Still type `int`. `0b`, `0o` too.
 `float` | `-1.6e-2` | `(-0.016)`
 imaginary | `1j` | `(1j)` | Counts as `complex` type.
-`complex` | -1_2.3_4e-5_6+7_8.9_8e-7_6j | `(-1.234e-55+7.898e-75j)`
+`complex` | -1_2.3_4e-5_6+7_8.9_8e-7_6j | `(-1.234e-55+7.898e-75j)` | `_`s optional.
 `NoneType` | `None` | `None` | `\N\o\n\e` also works. Singleton.
 `ellipsis` | `...` | `Ellipsis` | Singleton often used in `slice`.
 
