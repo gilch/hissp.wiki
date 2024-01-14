@@ -1,19 +1,21 @@
+This is a condensed quick reference card or "cheat sheet". It's not intended to be an introduction and may not be comprehensible before you've [read one](https://hissp.readthedocs.io/en/latest/primer.html). See the [Lissp Whirlwind Tour](https://hissp.readthedocs.io/en/latest/lissp_whirlwind_tour.html) for more examples.
+
 ## Tuples
-A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms.
+A tuple begins with `(` and ends with `)` and may contain elements. They can nest to form syntax tree structures: the inner nodes are nested tuples and the leaf nodes are called atoms. Successive elements in the same tuple may need to be separated with whitespace to tokenize separately, but not always.
 
 ## Fragments
-Fragments read as `str` atoms. 
+Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
 
 Fragment Token Type | Example | Quoted value | Notes
 ---                 | ---     | ---          | ---
 Pipe token | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
-Control word |
+Control word | `:control\ word` | `':control word'` |
 Double-quote token |
-Simple identifier
-Attribute identifier
-Module handle
-Submodule handle
-Fully qualified identifier
+Simple identifier | `foo`
+Attribute identifier | `foo.bar`
+Module handle | `foo.`
+Submodule handle | `foo.bar.`
+Fully qualified identifier | `math..tau` | | Attribute of (sub)module handle.
 
 ## Simple literals
 Lissp's simple literals are spelled the same way as Python. They read as atoms of the appropriate type.
