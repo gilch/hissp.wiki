@@ -57,4 +57,4 @@ Comments lines may be indented and are delimited beginning with some number of `
 * `;;;` top level
 * `;;;;` header
 
-Margin comments use `;`, begin on column 40, and omit the following space on their first line. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
+Margin comments use `;`, begin on column 40, and omit the following space on their first line. Using a single `;` for form/group or top level is a common error. Emacs will automatically indent such to column 40 like a margin continuation. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
