@@ -16,14 +16,22 @@ Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'`
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
 Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
 Submodule handle | `foo.bar.` | `'foo.'` | Compiles like `__import__('foo.bar',fromlist='?')`
-Fully qualified identifier | `math..tau` | | Attribute of (sub)module handle.
+Fully qualified identifier | `math..tau` | `'math..tau'` | Attribute of (sub)module handle.
 
 ## Simple literals
 Lissp's simple literals are spelled the same way as Python. They read as atoms of the appropriate type.
-* singletons
-* bool
-* int
-* float
+"Literal" means anything `ast.literal_eval` can evaluate, but "Simple" excludes the iterable types.
+
+Literal Token Type | Example | Quoted value | Notes
+---                | ---     | ---          | ---
+`bool` | `True` | `True` | Also, `False`. Subtype of `int`.
+`int` | 42 | `(42)`
+hex | `0xBAD_F002` | `(195948546)` | Still type `int`.
+`float` | `-1.6e-2` | `(-0.016)`
+imaginary | `1j` | `(1j)` | Counts as `complex` type.
+`complex` | -1_2.3_4e-5_6+7_8.9_8e-7_6j | `(-1.234e-55+7.898e-75j)`'
+`NoneType` | `None` | `None` | `\N\o\n\e` also works. Singleton.
+`ellipsis` | `...` | `Ellipsis` | Singleton often used in `slice`.
 
 ## Reader macros
 Tags end in a `#`. They're not atoms themselves, but rather modify the next one.
