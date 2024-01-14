@@ -20,7 +20,7 @@ Fully qualified identifier | `math..tau` | `'math..tau'` | Attribute of (sub)mod
 
 ## Simple literals
 Lissp's simple literals are spelled the same way as Python. They read as atoms of the appropriate type.
-"Literal" means anything `ast.literal_eval` can evaluate, but "Simple" excludes the iterable types.
+"Literal" means anything `ast.literal_eval` can evaluate, but "Simple" excludes the iterable types, which can still be written in pipe-delimited fragments, like any Python expression.
 
 Literal Token Type | Example | Quoted value | Notes
 ---                | ---     | ---          | ---
