@@ -21,7 +21,7 @@ Fragment Token Type | Example | Quoted value | Notes
 Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it. Otherwise raw.
 Control word | `:control\ word` | `':control word'` | Called "keywords" in other Lisps.
 Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
-Simple identifier | `foo` | `'foo'`
+Simple identifier | `foo` | `'foo'` | Symbolic value.
 Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'` | "Quotez" characters not allowed in Python identifiers.
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
 Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
