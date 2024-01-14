@@ -56,4 +56,5 @@ Comments lines may be indented and are delimited beginning with some number of `
 * `;;` form/group
 * `;;;` top level
 * `;;;;` header
+
 Margin comments use `;`, begin on column 40, and omit the following space on their first line. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
