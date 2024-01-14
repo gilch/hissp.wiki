@@ -22,7 +22,7 @@ Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
 Control word | `:control\ word` | `':control word'` | Called "keywords" in other Lisps.
 Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
 Simple identifier | `foo` | `'foo'`
-Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'` | For characters not allowed in Python identifiers.
+Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'` | "Quotez" characters not allowed in Python identifiers.
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
 Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
 Submodule handle | `foo.bar.` | `'foo.bar.'` | Compiles like `__import__('foo.bar',fromlist='?')`
