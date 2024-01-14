@@ -10,11 +10,12 @@ Fragment Token Type | Example | Quoted value | Notes
 ---                 | ---     | ---          | ---
 Pipe token | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
 Control word | `:control\ word` | `':control word'` |
-Double-quote token |
-Simple identifier | `foo`
-Attribute identifier | `foo.bar`
-Module handle | `foo.`
-Submodule handle | `foo.bar.`
+Double-quote token | 
+Simple identifier | `foo` | `'foo'`
+Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'`
+Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
+Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
+Submodule handle | `foo.bar.` | `'foo.'` | Compiles like `__import__('foo.bar',fromlist='?')`
 Fully qualified identifier | `math..tau` | | Attribute of (sub)module handle.
 
 ## Simple literals
