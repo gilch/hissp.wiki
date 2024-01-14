@@ -11,7 +11,7 @@ The first element is the function (`.foo` for methods, must have a self argument
 * `foo bar` keyword target
 * `:** kvs` unpacks kwargs
 
-These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional "parameter" terminates the positional-only parameters.
+These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional pseudo-parameter terminates the positional-only parameters.
 
 ## Fragments
 Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
