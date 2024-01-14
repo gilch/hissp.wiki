@@ -5,13 +5,13 @@ A tuple begins with `(` and ends with `)` and may contain elements. They can nes
 
 A tuple usually represents a function call but can also be a macro form (for names in a `_macro_` namespace), special form (viz, `quote` and `lambda`), or simply a container for data (e.g., when quoted).
 
-The first element is the function (`.foo` for methods, must have a self argument). Calls pair arguments with a target:
-* `:? foo` positional (implied before the `:`, which is implied at the end if omitted.)
-* `:* xs` unpacks args
+The first element is the function (`.foo` for methods, must have a self). Calls pair arguments with a target:
+* `:? foo` no target/positional (implied before the `:`, which is implied at the end if omitted.)
+* `:* xs` unpacks args.
 * `foo bar` keyword target
 * `:** kvs` unpacks kwargs
 
-These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional pseudo-parameter terminates the positional-only parameters.
+These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional pseudo-parameter terminates the positional-only parameters. `:?` means no default value.
 
 ## Fragments
 Fragments read as `str` atoms. The quoted value shows how it could be written in readerless mode.
