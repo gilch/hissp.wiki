@@ -18,7 +18,7 @@ Fragments read as `str` atoms. The quoted value shows how it could be written in
 
 Fragment Token Type | Example | Quoted value | Notes
 ---                 | ---     | ---          | ---
-Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it.
+Pipe fragment | `\|1 \|\| 2\|` | `'1 \| 2'` | Double `\|` to escape it. Otherwise raw.
 Control word | `:control\ word` | `':control word'` | Called "keywords" in other Lisps.
 Double-quote token | `"Say \"Cheese!\" \u263a"` | `('Say "Cheese!" ☺')` | May contain newlines, like Python triple-quotes.
 Simple identifier | `foo` | `'foo'`
