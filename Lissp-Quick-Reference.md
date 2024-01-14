@@ -43,11 +43,12 @@ Built in Macro | Name | Notes
 `_#` | discard | The reader omits its result.
 `.#` | inject | Evaluate and use result as an atom.
 
+The template helper built-ins are only valid inside a template.
 Template Helper | Name | Notes
 ---             |---   |---
-`,` | unquote
-`,@` | splice unquote
-`$#` | gensym
+`,` | unquote | Interpolates
+`,@` | splice unquote | Interpolates and unpacks.
+`$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
 
 ## Comments
 Comments lines begin with `;` and end with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one.
