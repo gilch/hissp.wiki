@@ -25,7 +25,7 @@ Simple identifier | `foo` | `'foo'`
 Munged identifier | `foo-bar!` | `'fooQz_barQzBANG_'` | For characters not allowed in Python identifiers.
 Attribute identifier | `foo.bar` | `'foo.bar'` | Chainable: `foo.bar.baz.etc`
 Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
-Submodule handle | `foo.bar.` | `'foo.'` | Compiles like `__import__('foo.bar',fromlist='?')`
+Submodule handle | `foo.bar.` | `'foo.bar'` | Compiles like `__import__('foo.bar',fromlist='?')`
 Fully qualified identifier | `math..tau` | `'math..tau'` | Attribute of (sub)module handle.
 
 ## Simple literals
