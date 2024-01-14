@@ -51,4 +51,9 @@ Template Helper | Name | Notes
 `$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
 
 ## Comments
-Comments lines begin with `;` and end with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one.
+Comments lines may be indented and are delimited beginning with some number of `;`s (usually followed by one space) and ending with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these, but they can be arguments to reader macros. Try quoting one, then try `(.contents _)`. Proper style uses
+* `;` inline
+* `;;` form/group
+* `;;;` top level
+* `;;;;` header
+Margin comments use `;`, begin on column 40, and omit the following space on their first line. See the [Style Guide](https://hissp.readthedocs.io/en/latest/style_guide.html) for details.
