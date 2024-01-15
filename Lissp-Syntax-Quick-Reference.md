@@ -28,7 +28,7 @@ Module handle | `foo.` | `'foo.'` | Compiles like `__import__('foo')`
 Submodule handle | `foo.bar.` | `'foo.bar.'` | Compiles like `__import__('foo.bar',fromlist='?')`
 Fully qualified identifier | `math..tau` | `'math..tau'` | Attribute of (sub)module handle.
 
-## Simple literals
+## Simple Literals
 Lissp's simple literals are spelled the same way as Python. They read as atoms of the appropriate type.
 "Literal" means anything [`ast.literal_eval`](https://docs.python.org/3/library/ast.html#ast.literal_eval) can evaluate, but "Simple" excludes the iterable types (which can still be written in pipe-delimited fragments, like any Python expression).
 
@@ -43,7 +43,7 @@ imaginary | `1j` | `(1j)` | Counts as `complex` type.
 `NoneType` | `None` | `None` | `\N\o\n\e` also works. Singleton.
 `ellipsis` | `...` | `Ellipsis` | Singleton often used in `slice`.
 
-## Reader macros
+## Reader Macros
 Tags look like atoms that end in a `#`. They're not atoms themselves, but rather compute one, usually by modifying the next one. Four of the built in reader macros don't end in `#`, but otherwise act like tags.
 
 Built in Macro | Name | Notes
