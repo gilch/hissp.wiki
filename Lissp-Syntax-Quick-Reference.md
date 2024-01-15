@@ -30,7 +30,7 @@ Fully qualified identifier | `math..tau` | `'math..tau'` | Attribute of (sub)mod
 
 ## Simple literals
 Lissp's simple literals are spelled the same way as Python. They read as atoms of the appropriate type.
-"Literal" means anything `ast.literal_eval` can evaluate, but "Simple" excludes the iterable types, which can still be written in pipe-delimited fragments, like any Python expression.
+"Literal" means anything [`ast.literal_eval`](https://docs.python.org/3/library/ast.html#ast.literal_eval) can evaluate, but "Simple" excludes the iterable types (which can still be written in pipe-delimited fragments, like any Python expression).
 
 Literal Token Type | Example | Quoted value | Notes
 ---                | ---     | ---          | ---
@@ -56,11 +56,11 @@ Built in Macro | Name | Notes
 The template helper built-ins are only valid inside a template.
 Template Helper | Name | Notes
 ---             |---   |---
-`,` | unquote | Interpolates
+`,` | unquote | Interpolates.
 `,@` | splice unquote | Interpolates and unpacks.
 `$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
 
-A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with `,'`.
+A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with a hard quote interpolation: `,'foo`.
 
 Any fully qualified callable plus a `#` is valid as a reader tag. Unqualified tags can be defined in the `_macro_` namespace but must end in a `\#` (i.e., `QzHASH_`).
 
