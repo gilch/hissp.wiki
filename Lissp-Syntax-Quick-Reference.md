@@ -8,8 +8,8 @@ A tuple usually represents a function call but can also be a macro form (for nam
 The first element is the function (`.foo` for methods, must have a self). Calls pair arguments with a target:
 * `:? foo` no target/positional (implied before the `:`, which is implied at the end if omitted.)
 * `:* xs` unpacks args.
-* `foo bar` keyword target
-* `:** kvs` unpacks kwargs
+* `foo bar` keyword target.
+* `:** kvs` unpacks kwargs.
 
 These have analogous meaning in the `lambda` form's parameters tuple, additionally, the optional special `:/` positional pseudo-parameter terminates the positional-only parameters. `:?` means no default value.
 
