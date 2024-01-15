@@ -35,7 +35,7 @@ Lissp's simple literals are spelled the same way as Python. They read as atoms o
 Literal Token Type | Example | Quoted value | Notes
 ---                | ---     | ---          | ---
 `bool` | `True` | `True` | Also, `False`. Subtype of `int`.
-`int` | 4_2 | `(42)` | Optional `_`s, like Python.
+`int` | `4_2` | `(42)` | Optional `_`s, like Python.
 hex | `0xBAD_F002` | `(195948546)` | Still type `int`. `0b`, `0o` too.
 `float` | `-1.6e-2` | `(-0.016)`
 imaginary | `1j` | `(1j)` | Counts as `complex` type.
