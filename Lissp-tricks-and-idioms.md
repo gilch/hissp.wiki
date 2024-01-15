@@ -115,3 +115,8 @@ For example, `python -O -m hissp -c "(assure 0 bool)"` wouldn't raise an `Assert
 ### starting the REPL with the prelude
 
 The prelude is implied for `lissp -c`, so `lissp -ic ""` will run the prelude, run an empty command, and then drop into a REPL. You can alias this in your shell if you like. The default REPL does start with a `_macro_` namespace that includes all the bundled macros, so if you forget, you can always invoke `(prelude)` later, without typing out the fully-qualified name. Note that this replaces your `_macro_` and everything inside, however.
+
+## custom `_macro_` types
+
+The `_macro_` object made by the prelude and by `defmacro` when you don't have one (and thereby `alias` as well) is a `SimpleNamespace` type, but `hissp.._macro_` is a module type and still works. A `_macro_` object is only required to present the macros to the compiler as Python attributes. For `defmacro` to work, its attributes must be writable as well. Anything with a `__dict__` should basically work, even a simple `(lambda :)`, although a `SimpleNamespace` will have a better `repr`.
+
