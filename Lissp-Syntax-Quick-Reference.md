@@ -64,7 +64,7 @@ A normal quote `'` may be called a "hard quote" in some contexts to distinguish 
 
 Any fully qualified callable plus a `#` is valid as a reader tag. Unqualified tags can be defined in the `_macro_` namespace but must end in a `\#` (i.e., `QzHASH_`).
 
-Tags can take additional arguments by appending more `#`s. `####` is pushing it. By default, these are positional, but special objects can be made with a `Kwarg` helper tag, which ends in `=#`, like `foo=#`. Use `*=#` or `**=#` to unpack. Complicated expressions should just use `.#`.
+Tags can take additional arguments by appending more `#`s. Four of them (`####`) is pushing it. By default, these are positional, but special objects can be made with a `Kwarg` helper tag, which ends in `=#`, like `foo=#`. Use `*=#` or `**=#` to unpack. Complicated expressions should just use `.#` on a tuple.
 
 ## Comments
 Comments lines may be indented and are delimited beginning with some number of `;`s (usually followed by one space) and ending with a newline (or the EOF). A series of contiguous comment lines tokenize as a single object. The reader normally discards these but beware that they can be arguments to reader macros. Try quoting one, then try `(.contents _)`. Proper style uses
