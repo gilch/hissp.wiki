@@ -122,4 +122,4 @@ The `_macro_` object made by the prelude and by `defmacro` when you don't have o
 
 The README demonstrated that in readerless mode `_macro_` is easy to write using a [class statement](https://github.com/gilch/hissp?tab=readme-ov-file#macros). Other modules could inherit from a macro base class to use it like a common prelude.
 
-A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly. See https://github.com/gilch/hissp/pull/254#issuecomment-1909111283 for an example which makes Hissp into a Lisp-2.
+A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly, and what names are macros. For example, this could [make Hissp into a Lisp-2](https://github.com/gilch/hissp/pull/254#issuecomment-1909111283).
