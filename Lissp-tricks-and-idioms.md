@@ -118,5 +118,8 @@ The prelude is implied for `lissp -c`, so `lissp -ic ""` will run the prelude, r
 
 ## custom `_macro_` types
 
-The `_macro_` object made by the prelude and by `defmacro` when you don't have one (and thereby `alias` as well) is a `SimpleNamespace` type, but `hissp.._macro_` is a module type and still works. A `_macro_` object is only required to present the macros to the compiler as Python attributes. For `defmacro` to work, its attributes must be writable as well. Anything with a `__dict__` should basically work, even a simple `(lambda :)`, although a `SimpleNamespace` will have a better `repr`.
+The `_macro_` object made by the prelude and by `defmacro` when you don't have one (and thereby `alias` as well) is a `SimpleNamespace` type, but `hissp.._macro_` is a module type and still works. A `_macro_` object is only required to present the macro callables to the compiler as Python attributes. For `defmacro` to work, its attributes must be writable as well. Anything with a `__dict__` should basically work, even a simple `(lambda :)`, although a `SimpleNamespace` will have a somewhat better `repr`.
 
+The README demonstrated that in readerless mode `_macro_` is easy to write using a [class statement](https://github.com/gilch/hissp?tab=readme-ov-file#macros). Other modules could inherit from a macro base class to use it like a common prelude.
+
+A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly. See https://github.com/gilch/hissp/pull/254#issuecomment-1909111283 for an example which makes Hissp into a Lisp-2.
