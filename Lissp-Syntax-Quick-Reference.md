@@ -51,7 +51,7 @@ Built in Macro | Name | Notes
 `'` | quote | `'foo` => `(quote foo)`
 `` ` `` | template quote | "Quasiquote"/"syntax quote" in other Lisps.
 `_#` | discard | The reader omits its result.
-`.#` | inject | Evaluate and use result as an atom.
+`.#` | inject | Evaluate and use result as code.
 
 The template helper built-ins are only valid inside a template.
 Template Helper | Name | Notes
@@ -60,7 +60,7 @@ Template Helper | Name | Notes
 `,@` | splice unquote | Interpolates and unpacks.
 `$#` | gensym | Adds prefix hash. Move using `$`, like `$#self.$foo`.
 
-A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` syntax quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with a hard quote interpolation: `,'foo`.
+A normal quote `'` may be called a "hard quote" in some contexts to distinguish it from a `` ` `` template quote. Template quotes each have a unique gensym hash, but an outer hash can be interpolated into a nested template, or made in a completely separate template, saved in a variable, and interpolated later. Template quotes automatically qualify symbols with the handle of the current module (or `builtins`). Suppress for anaphors with a hard quote interpolation: `,'foo`.
 
 Any fully qualified callable plus a `#` is valid as a reader tag. Unqualified tags can be defined in the `_macro_` namespace but must end in a `\#` (i.e., `QzHASH_`).
 
