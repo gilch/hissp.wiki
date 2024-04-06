@@ -21,56 +21,64 @@ Usability in such environments is a major project goal of Hissp, but if somethin
 ## Bundled Macros Summary ##
 
 ### tier 1: Python statements ###
-* `@#` - `@` (decorators).
-* `any*map`/`any-map` - `for`/`break`.
-* `cond` - `if`/`elif`/`else`.
-* `define` - `=`/`global`, maybe `def`.
-* `deftype` - `class`.
-* `assure`/`avow` - `assert`.
-* `let` - `=`.
-* `let*from`/`let-from` - unpacking assignments.
-* `loop-from` - `while`.
-* `my#` - reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
-* `prelude` - `try`/`with`/`yield` (`from`). Maybe `async`/`await` too. Execs definition code, rather than inlining it.
-* `progn` - expression statements.
-* `set@`/`set!` - place assignments.
-* `throw`/`throw-from` - `raise` (`from`).
-* `when` - `if`.
-* `zap@`/`zap!` - augmented assignments.
+Macro | Python Statement
+---|---
+`@#` | `@` (decorators).
+`any*map`/`any-map` | `for`/`break`.
+`cond` | `if`/`elif`/`else`.
+`define` | `=`/`global`, maybe `def`.
+`deftype` | `class`.
+`assure`/`avow` | `assert`.
+`let` | `=`.
+`let*from`/`let-from` | unpacking assignments.
+`loop-from` | `while`.
+`my#` | reassignments. Super useful, and replaces a lot of macros, but maybe bad style?
+`prelude` | `try`/`with`/`yield` (`from`). Maybe `async`/`await` too. Execs definition code, rather than inlining it.
+`progn` | expression statements.
+`set@`/`set!` | place assignments.
+`throw`/`throw-from` | `raise` (`from`).
+`when` | `if`.
+`zap@`/`zap!` | augmented assignments.
 
 ### tier 2: Python expressions ###
-* `@` - list `[]`.
-* `ors` - `or`.
-* `ands` - `and`.
-* `#` - set `{...}`.
-* `<<#` - `"""`/`'''`.
-* `%` - dict `{}`.
-* `b#` - bytes `b''`.
-* `chain#` - for comprehensions.
-* `i#` - comprehensions.
-* `if-else` - `if`/`else` expressions.
-* `op#` - many expressions.
+Macro | Python Expression
+---|---
+`@` | list `[]`.
+`ors` | `or`.
+`ands` | `and`.
+`#` | set `{...}`.
+`<<#` | `"""`/`'''`.
+`%` | dict `{}`.
+`b#` | bytes `b''`.
+`chain#` | for comprehensions.
+`i#` | comprehensions.
+`if-else` | `if`/`else` expressions.
+`op#` | many expressions.
 
 ### tier 3: Lisp precedents not in Python ###
-* `O#`/`X#`/`XY#`/`XYZ#`/`XYZW#` - Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
-* `->` - in Clojure (and `thread_first` in toolz).
-* `-<>>` - like `~>>` from Racket but uses `:<>` to mark holes. Similar to `->>` or `as->` from Clojure (and `thread_last` from toolz).
-* `alias` - in Clojure.
-* `case` - variations in Arc, Clojure, and Scheme.
-* `defmacro` - variations in Arc and Clojure.
-* `defonce` - in Clojure.
-* `doto` - in Clojure.
-* `prog1` - variants in Arc and Scheme.
-* `time#` - in Clojure.
-* `unless` - in Arc and Scheme. Also `when-not` in Clojure.
+Macro | Lisp Precedent
+---|---
+`O#`/`X#`/`XY#`/`XYZ#`/`XYZW#` | Variant of Clojure's function literals. Arc also has an `X#` equivalent. The first three are very useful. Not sure about the last two.
+`->` | in Clojure (and `thread_first` in toolz).
+`-<>>` | like `~>>` from Racket but uses `:<>` to mark holes. Similar to `->>` or `as->` from Clojure (and `thread_last` from toolz).
+`alias` | in Clojure.
+`case` | variations in Arc, Clojure, and Scheme.
+`defmacro` | variations in Arc and Clojure.
+`defonce` | in Clojure.
+`doto` | in Clojure.
+`prog1` | variants in Arc and Scheme.
+`time#` | in Clojure.
+`unless` | in Arc and Scheme. Also `when-not` in Clojure.
 
 ### tier 4: too useful to omit ###
-* `[#` - mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
-* `attach` - `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
-* `en#` - list/set, maybe. Less important now, given `@` lists. Combine with `X#` to get variadic lambdas.
-* `get#` - Item getters. Also useful in `->`.
-* `spy#` - print debugging. We already have `print`, but this is a bit more useful inside expressions.
-* `nil#` - Translates falsy to `()`. Honestly one of the weaker candidates, but need more experience with it.
+Macro | Commentary
+---|---
+`[#` | mainly slices, but also does chained subscripts/attr lookups after the first one. It uses an injection, so there's some brittleness around that, but should be fairly well contained for most use cases.
+`attach` | `=`. Pretty useful in `__init__` and `Ensue` but repeated `set@` also works. Also `doto` on `setattr`s, but that's not as powerful either.
+`en#` | list/set, maybe. Less important now, given `@` lists. Combine with `X#` to get variadic lambdas.
+`get#` | Item getters. Also useful in `->`.
+`spy#` | print debugging. We already have `print`, but this is a bit more useful inside expressions.
+`nil#` | Translates falsy to `()`. Honestly one of the weaker candidates, but need more experience with it.
 
 ## Tier 1: ##
 
