@@ -86,7 +86,7 @@ The qualifiers can be abbreviated using `alias`, e.g., with
 ```
 (hissp.._macro_.alias - hissp.._macro_)
 ```
-at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-#!b"bytes"`, or `(-#define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
+at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-##b|bytes|`, or `(-#define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
 ### prelude ns
 
 `prelude` operates via an `exec` call and takes an optional `ns` argument, which defaults to the globals, and is passed to `exec`, but could be some other dict. This makes it possible to pick out something without otherwise affecting the current namespace, e.g.,
