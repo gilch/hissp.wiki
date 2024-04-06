@@ -31,7 +31,7 @@ Similarly, most Python identifiers work, but something like `[#+]` would result 
 Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->` if you need chained lookups.
 
 ## -> get#
-A `->` is smart enough to wrap non-tuple arguments in a tuple. However, a common need is something like `get#0`. While this doesn't look like a tuple, at macro expansion time, it is, because it's reader shorthand for `(operator..itemgetter 0)`, which is what the `->` macro sees. You need to double wrap it: `(-> foo (get#0))`, or it will expand to `(operator..itemgetter foo 0)`, which means something else.
+A `->` is smart enough to wrap non-tuple arguments in a tuple. However, a common need is something like `get#foo`. While this doesn't look like a tuple, at macro expansion time, it is, because it's reader shorthand for `(operator..itemgetter foo)`, which is what the `->` macro sees. You need to double wrap it: `(-> spam (get#foo))`, or it will expand to `(operator..itemgetter spam foo)` instead, which means something else.
 
 ## pickles
 Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macroexpansion.
