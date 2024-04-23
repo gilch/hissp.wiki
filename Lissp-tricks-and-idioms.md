@@ -80,7 +80,7 @@ at the top of your Lissp modules will bring the environment up to a basic standa
 
 ### alias
 
-Even without the prelude, it's still possible to use the other bundled macros via fully-qualified names. Likewise, the prelude imports from the standard library can be replaced with names qualified with `functools.`, `itertools.`, or `operator.`. This doesn't include the inlined "en-" group definitions `engarde`, `enter`, and `Ensure`, however.
+Even without the prelude, it's still possible to use the other bundled macros via fully-qualified names. Likewise, the prelude imports from the standard library can be replaced with names qualified with `functools.`, `itertools.`, or `operator.`. This doesn't include the inlined "en-" group definitions `engarde`, `enter`, and `Ensue`, however.
 
 The qualifiers can be abbreviated using `alias`, e.g., with
 ```
