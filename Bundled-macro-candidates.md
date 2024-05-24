@@ -532,8 +532,8 @@ If there are multiple `for`s, like `[a+x for a in 'ab' for x in 'xy']`, you'd ne
 If there's an early filter, like `[a+x for a in 'abracadabra' if a not in 'abr' for x in 'xy']`, then it can go on an input to `product`, like
 ```racket
 (list (i#starmap op#add (i#product (i#filterfalse X#(op#contains "abr" X)
-                                                        "abracadabra")
-                                       "xy")))
+                                                  "abracadabra")
+                                   "xy")))
 ```
 
 If there's a later filter that needs results from multiple iterables, like `[a+x for a in 'abc' for x in 'cba' if a!=x]`, it can go in the lambda if you use a `chain#` and return a list, like
