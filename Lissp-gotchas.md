@@ -1,10 +1,10 @@
 ## docstrings
-Lambda forms don't have docstrings (because Python lambdas don't either). However, you can `attach` one afterwards as the `__doc__` attribute.
-This includes lambdas used as methods in a `deftype` or in top-level function definitions. `deftype` has no special casing for docstrings either. Set the `__doc__` attribute if you want one, preferably first.
+* Lambda forms don't have docstrings (because Python lambdas don't either). However, you can `attach` one afterwards as the `.__doc__` attribute.
+This includes lambdas used as methods in a `deftype` or in top-level function definitions.
+* `deftype` has no special casing for docstrings either. Set the `__doc__` attribute if you want one, preferably first.
+* Module-level docstrings work the same as Python: if the first top-level statement is a string literal, it's the module's docstring. Anything that Hissp would compile to that works. Setting the `__doc__` global also works and may be more useful for metaprogramming because it doesn't have to come first in the compiled output, although it's best if the docstring is easy to find in the source code as well.
 
-Module-level docstrings work the same as Python though.
-
-Hebigo's class and function macros are more advanced. They work more like Python's statements and include docstrings.
+Hebigo's class and function macros are more advanced. They work more like Python's statements and may include docstrings.
 
 ## munging
 Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can use a `||` token or inject (`.#`) any read-time string expression.
