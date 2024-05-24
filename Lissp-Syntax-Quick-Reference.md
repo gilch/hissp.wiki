@@ -44,7 +44,7 @@ imaginary | `1j` | `(1j)` | Counts as `complex` type.
 `ellipsis` | `...` | `Ellipsis` | Singleton often used in `slice`.
 
 ## Reader Macros
-Tags look like atoms that end in a `#`. They're not atoms themselves, but rather compute one, usually by modifying the next one. Four of the built in reader macros don't end in `#`, but otherwise act like tags.
+Tags look like atoms that end in a `#`. They're not atoms themselves, but rather compute one, usually by modifying the next one. Four of the seven built in reader macros don't end in `#`, but otherwise act like tags.
 
 Built in Macro | Name | Notes
 ---            |---   |---
