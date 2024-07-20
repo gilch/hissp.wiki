@@ -81,3 +81,9 @@ For sharing macros among your own modules in a larger project, you probably just
 E.g. `_#` discards in Lissp, but `#_` discards in EDN and Clojure.
 
 Typically, in other Lisps, reader macros use a leading dispatch character, (e.g. `'`) with `#` used to expand the repertoire without wasting another character by dispatching on the next one, making it used in the majority of the cases. Lissp is tokenized by a backtracking regex and instead has the reader tag tokens _end_ in a `#`. This is a bit more compatible with generic Lisp editors which often don't know what to do with reader macros or do the wrong thing. They assume the Lissp reader tags are normal symbols, which is pretty much the correct behavior, although this can still confuse structural editing or automatic indents when in the function position. Lissp reader tags process the next parsed object (like EDN tags), not the raw character stream like Common Lisp reader macros. They can also often be applied to their argument without separating whitespace.
+
+## useless quirks
+
+These are unlikely to cause problems but should be noted somewhere.
+
+The `_macro_` namespace should only contain the callable objects used in macroexpansion. If you set an attribute of `_macro_` to `None` and try to expand it as a macro, the compiler will act as if it's not there and compile it like a function call instead. Setting the attribute to any other non-callable will crash when the compiler tries to call it.
