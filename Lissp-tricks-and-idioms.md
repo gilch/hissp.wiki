@@ -48,25 +48,29 @@ Arbitrary Python code (includes statements at the top level) can be injected wit
 
 It's kind of hard to use a shell without `cd`. Clojurians are used to using `(in-ns)` to change namespaces in the REPL, but most Pythonistas don't know how to do that (although you can).
 
-In the Lissp REPL, you can use `(hissp..interact (vars foo.))` to start a subrepl inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that starting a subrepl does not clobber the module's `_macro_`. If the module doesn't have an appropriate `_macro_`, then unqualified macro names will not be available. You'll have to use the fully-qualified names instead.
+In the Lissp REPL, you can use `hissp..subrepl#foo.` to start a subREPL inside module `foo` without losing the current state of your application. Globals saved in the subrepl will become attributes of that module, and functions defined will use that module's globals. Note that starting a subREPL does not clobber the module's `_macro_`. If the module doesn't have an appropriate `_macro_`, then unqualified macro names will not be available. You'll have to use the fully-qualified names instead.
 
-Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subrepl and get back to `__main__` (or wherever you were before), again without losing the state of your application. You can also start a REPL from the command line in a non-main module via
+Use EOF (<kbd>Ctrl</kbd>+<kbd>D</kbd>, or <kbd>Ctrl</kbd>+<kbd>Z</kbd> <kbd>⏎</kbd> on Windows) to terminate the subREPL and get back to `__main__` (or wherever you were before), again without losing the state of your application. You can also start a REPL from the command line in a non-main module via
 ```sh
-lissp -ic "(hissp..interact (vars foo.))"
+lissp -ic "hissp..subrepl#foo."
 ```
-(The `-i` will let you drop back into `__main__` after quitting the subrepl.)
+(The `-i` will let you drop back into `__main__` after quitting the subREPL.)
 
 The prompt in Clojure's REPL shows the current ns. LisspREPL doesn't, but a long prompt is kind of a pain, especially for multiline entries. Check the `__name__` global if you forget which module you're in, similar to a `pwd` command in shell.
 
 ### reloading modules
 
-Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ 'foo)`. If you're playing with individual forms in your editor, you can usually just paste new versions into the subrepl without recompiling the whole file.
+Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ 'foo)`. The convenience tag `hissp..refresh#foo.` will do both. If you're playing with individual forms in your editor, you can usually just paste new versions into the subREPL without recompiling the whole file. `hissp..refresh#` doesn't work on the main module (which would have side effects, and may not have a corresponding compiled Python file anyway), but in a subREPL, you can use `hissp..refresh#:` as a shorthand to refresh the current module.
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with e.g., `(del foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a following tuple and everything inside it.
 
-The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (eq __name__ '__main__) ...)`. Hissp normally executes each top-level form in turn when compiling a program. This is necessary when a macro is used in the same module it is defined in, because macros run at compile time. Usually top-level forms are only definitions, and this is harmless, however, at least one module (typically `__main__`) must also have top-level instructions in order for the application to do anything. The guard can prevent these effects during compilation, when starting a subrepl in the module, or when importing its definitions in other modules, while still allowing the effects to happen when run as main.
+`deftypeonce` is similar, creating a type (class) only on first import. Methods are typically defined externally in their own top-level `defun` forms. Attaching them after the `deftypeonce` means changes to methods are propagated to live instances on a reload. Were methods defined inside the class definition instead (as is typical in Python code), a reload would have to create a new type object unrelated to any live instances.
 
-If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(hissp.._macro_.define __name__ 'foo)` first.
+Beware that removing a definition doesn't remove it on reload. This is often harmless, but you may want to explicitly delete it in the REPL in some cases.
+
+The Python idiom of `if __name__ == '__main__': ...` has an analogue in Lissp: `(when (eq __name__ '__main__) ...)`. Hissp normally executes each top-level form in turn when compiling a program. This is necessary when a macro is used in the same module it is defined in, because macros run at compile time. Usually top-level forms are only definitions, and this is harmless, however, at least one module (typically `__main__`) must also have top-level instructions in order for the application to do anything. The guard can prevent these effects during compilation, when starting a subREPL in the module, or when importing its definitions in other modules, while still allowing the effects to happen when run as main.
+
+If you do want to clear the current module, you can do that with `(.clear (globals))`. However, you can't reload it until you restore `__name__`, because `reload` needs that, so `(.update (globals) : __name__ 'foo)` first.
 
 If you want to clear some other module `foo.`, you can do that more easily with `(delitem sys..modules 'foo)`. The next usage of `foo.` will import it again.
 
