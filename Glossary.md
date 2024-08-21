@@ -134,7 +134,7 @@ the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" 
 
 <dt>tag</dt>
 <dd>
-<strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (<code>'</code>, <code>`</code>, <code>,</code>, and <code>,@</code>) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
+<strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros <code>'</code>, <code>`</code>, <code>,</code>, and <code>,@</code> act like tags in most respects, and the remaining three (<code>.#</code>, <code>.#</code>, and <code>$#</code>) look like tags as well. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>. Tags are more like Clojure/EDN tags than Common Lisp reader macros in that they get the next parsed object as input, rather than the raw character stream. Unlike Clojure/EDN tags, Lissp tags with additional trailing <code>#</code>s can take a corresponding number of additional parsed objects (without wrapping them in a collection first).
 </dd>
 
 <dt>text macro</dt>
