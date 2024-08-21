@@ -7,7 +7,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>control word</dt>
-<dd> an <strong>atom</strong> of type <code>str</code> that begins with a colon (`:`) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python.
+<dd> an <strong>atom</strong> of type <code>str</code> that begins with a colon (<code>:</code>) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python.
 </dd>
 
 <dt>form</dt>
@@ -19,7 +19,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>fully-qualified symbol</dt>
-<dd> a <strong>fragment</strong> beginning with a <strong>module handle</strong> and accessing a <strong>qualname</strong> in the module. Looks like <code>foo..bar</code> or <code>foo.bar.baz..spam.eggs.bacon`, etc.
+<dd> a <strong>fragment</strong> beginning with a <strong>module handle</strong> and accessing a <strong>qualname</strong> in the module. Looks like <code>foo..bar</code> or <code>foo.bar.baz..spam.eggs.bacon</code>, etc.
 </dd>
 
 <dt>Hissp (code)</dt>
@@ -59,11 +59,11 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>module handle</dt>
-<dd> A special <strong>fragment</strong> that gets preprocessed by the Hissp compiler into an absolute import. Looks like <code>foo.</code> or (with packages) <code>foo.bar.baz.`, etc.
+<dd> A special <strong>fragment</strong> that gets preprocessed by the Hissp compiler into an absolute import. Looks like <code>foo.</code> or (with packages) <code>foo.bar.baz.</code>, etc.
 </dd>
 
 <dt>munge / munging</dt>
-<dd> The process of making a <strong>symbol (token)</strong> a valid Python identifier by replacing invalid characters with "Quotez" words. The reverse is called "demunging". For example, <code>-<>></code> munges as <code>Qz_QzLT_QzGT_QzGT_`. Also <code>hissp.munger.munge</code> (available as <code>hissp.munge`) or related functions that do the munging process.
+<dd> The process of making a <strong>symbol (token)</strong> a valid Python identifier by replacing invalid characters with "Quotez" words. The reverse is called "demunging". For example, <code>-<>></code> munges as <code>Qz_QzLT_QzGT_QzGT_</code>. Also <code>hissp.munger.munge</code> (available as <code>hissp.munge</code>) or related functions that do the munging process.
 </dd>
 
 <dt>qualname</dt>
@@ -107,7 +107,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>tag</dt>
-<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (`'`, <code></code> <code> <code>`, <code>,`, and <code>,@`) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
+<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (<code>'</code>, <code></code> <code> <code></code>, <code>,</code>, and <code>,@</code>) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
 </dd>
 
 <dt>text macro</dt>
