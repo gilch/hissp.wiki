@@ -14,5 +14,5 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **readerless (function)**: the function `hissp.compiler.readerless()` that transpiles Hissp code into Python without evaluating it.
 * **readerless (mode)**: a representation of **Hissp (code)** in the Python Language using mostly literals. May be passed to the **readerless (function)** or directly to an instance of the Hissp compiler.
 * **symbol (atom)** a **fragment** that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a **module handle**, or a literal that evaluates to one of these.
-* **symbol (token)** a type of Lissp token that is subject to **munging** and would normally read as a **symbol (atom)**.
+* **symbol (token)** a type of **Lissp** token that is subject to **munging** and would normally read as a **symbol (atom)**.
 * **tag**: **Lissp** syntax ending in a `#` that can do extra processing at **read time**. The built-in reader macros (`'`, `` ` ``, `,`, and `,@`) act like tags in most respects. Tag names **munge** like **symbol (token)**s do.
