@@ -78,7 +78,7 @@ If you want to clear some other module `foo.`, you can do that more easily with 
 
 Writing
 ```
-(hissp.._macro_.prelude)
+hissp..prelude#:
 ```
 at the top of your Lissp modules will bring the environment up to a basic standard of usability very quickly, and this doesn't require a Hissp installation to run the compiled output. It's great for single-file scripts and implied for `lissp -c` commands. However, it does pollute the module's global namespace with star imports, which is not ideal. A module's interface is not as discoverable (via `dir()`, for instance) if there is more noise to sort through. This can be mitigated somewhat by including a `__all__`, which can be inspected to discover the intended public interface. Some tooling (like IDLE) also respects this (for suggested completions), but it mostly only affects other star imports, which are not best practice in larger projects anyway.
 
@@ -88,9 +88,15 @@ Even without the prelude, it's still possible to use the other bundled macros vi
 
 The qualifiers can be abbreviated using `alias`, e.g., with
 ```
-(hissp.._macro_.alias - hissp.._macro_)
+hissp..alias#-
 ```
 at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-##b|bytes|`, or `(-#define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
+
+You can add aliases for other qualifiers with a second argument
+```
+hissp..alias## np numpy. ; Makes an np# tag.
+```
+
 ### prelude ns
 
 `prelude` operates via an `exec` call and takes an optional `ns` argument, which defaults to the globals, and is passed to `exec`, but could be some other dict. This makes it possible to pick out something without otherwise affecting the current namespace, e.g.,
@@ -122,8 +128,8 @@ The prelude is implied for `lissp -c`, so `lissp -ic ""` will run the prelude, r
 
 ## custom `_macro_` types
 
-The `_macro_` object made by the prelude and by `defmacro` when you don't have one (and thereby `alias` as well) is a `SimpleNamespace` type, but `hissp.._macro_` is a module type and still works. A `_macro_` object is only required to present the macro callables to the compiler as Python attributes. For `defmacro` to work, its attributes must be writable as well. Anything with a `__dict__` should basically work, even a simple `(lambda :)`, although a `SimpleNamespace` will have a somewhat better `repr`.
+The `_macro_` object made by the prelude and by `defmacro` when you don't have one (and thereby `alias` as well) is a `SimpleNamespace` type. A `_macro_` object is only required to present the macro callables to the compiler as Python attributes. For `defmacro` to work, its attributes must be writable as well. Anything with a `__dict__` should basically work, even a simple `(lambda :)`, although a `SimpleNamespace` will have a somewhat better `repr`.
 
 The README demonstrated that in readerless mode, `_macro_` is easy to write using a [class statement](https://github.com/gilch/hissp?tab=readme-ov-file#macros). Other modules could inherit from a macro base class to use it like a common prelude.
 
-A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly, and what names are macros. For example, this could [make Hissp into a Lisp-2](https://github.com/gilch/hissp/pull/254#issuecomment-1909111283).
+A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly, and what names are macros. For example, this could [make Hissp into a Lisp-2](https://github.com/gilch/hissp/pull/254#issuecomment-1909111283), or allow simple syntax (like numbers) embedded in a tag name without using an additional argument.
