@@ -87,6 +87,10 @@ A special <strong>fragment</strong> that gets preprocessed by the Hissp compiler
 The process of making a <strong>symbol (token)</strong> a valid Python identifier by replacing invalid characters with "Quotez" words. The reverse is called "demunging". For example, <code>-<>></code> munges as <code>Qz_QzLT_QzGT_QzGT_</code>. Also <code>hissp.munger.munge</code> (available as <code>hissp.munge</code>) or related functions that do the munging process.
 </dd>
 
+<dt>params (tuple)</dt>
+<dd> The first argument to a <strong>lambda (special form)</strong>, representing the lambda expression's parameters. Usually a tuple, but can be any appropriate iterable. Idiomatically a simple <strong>symbol</strong> when normal parameters would be a single letter, or the empty <strong>control word</strong> for no parameters.
+</dd>
+
 <dt>qualname</dt>
 <dd>
 ("qualified name") a path of attribute access from the object's containing module. Python classes and functions can have a <code>__qualname__</code> attribute containing (a canonical) one. Can be a single segment for the module's globals.
