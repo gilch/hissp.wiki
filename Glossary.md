@@ -3,11 +3,11 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **atom**: objects of **Hissp (code)** that are not tuples. May appear inside tuples. The empty tuple is also considered an atom for most purposes.
 * **control word**: an **atom** of type `str` that begins with a colon (`:`) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python.
 * **fragment**: an **atom** of type `str` that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports.
-* **fully-qualified symbol**: a **fragment** beginning with a **module handle** and accessing a module **qualname**. Looks like `foo..bar` or `foo.bar.baz..spam.eggs.bacon`, etc.
+* **fully-qualified symbol**: a **fragment** beginning with a **module handle** and accessing a **qualname** in the module. Looks like `foo..bar` or `foo.bar.baz..spam.eggs.bacon`, etc.
 * **Hissp (code)**: Python data meant for the Hissp compiler, which transpiles it into Python code. The `tuple` and `str` objects have special evaluation rules, but other object types are allowed.
 * **Lissp**: A text language that reads into memory as **Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
 * **module handle**: A special **fragment** that gets preprocessed by the Hissp compiler into an absolute import. Looks like `foo.` or (with packages) `foo.bar.baz.`, etc.
-* **qualname**: ("qualified name") a path of attribute access from the objects containing module. Python classes and functions can have a `__qualname__` attribute containing a (canonical) one.
+* **qualname**: ("qualified name") a path of attribute access from the objects containing module. Python classes and functions can have a `__qualname__` attribute containing a (canonical) one. Can be a single segment for the module's globals.
 * **reader**: A component used early in the compilation or interpretation of a Lisp, which translates text into data structures representing the abstract syntax trees of the language (such as **Hissp (code)**). **Lissp** and **Hebigo** are examples.
 * **read time**: an early phase in compilation when the reader translates textual code into **Hissp (code)**.
 * **readerless (function)**: the function `hissp.compiler.readerless()` that transpiles Hissp code into Python without evaluating it.
