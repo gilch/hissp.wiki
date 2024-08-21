@@ -1,7 +1,6 @@
 ## docstrings
-* Lambda forms don't have docstrings (because Python lambdas don't either). However, you can `attach` one afterwards as the `.__doc__` attribute.
-This includes lambdas used as methods in a `deftype` or in top-level function definitions.
-* `deftype` has no special casing for docstrings either. Set the `__doc__` attribute if you want one, preferably first.
+* Lambda forms don't have docstrings (because Python lambdas don't either). You'd need to set the `.__doc__` attribute. Use `defun` or (or `fun`) instead.
+* `deftypeonce` has no special case for docstrings. Set the `.__doc__` attribute if you want one. `(define Foo.__doc__ "a docstring")` works, or use something like `X#(attach X : __doc__ "a docstring")` as a decorator.
 * Module-level docstrings work the same as Python: if the first top-level statement is a string literal, it's the module's docstring. Anything that Hissp would compile to that works. Setting the `__doc__` global also works and may be more useful for metaprogramming because it doesn't have to come first in the compiled output, although it's best if the docstring is easy to find in the source code as well.
 
 Hebigo's class and function macros are more advanced. They work more like Python's statements and may include docstrings.
