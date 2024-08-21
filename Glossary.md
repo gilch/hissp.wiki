@@ -24,7 +24,7 @@ A token that reads as a <strong>str atom</strong>.
 
 <dt>fully-qualified symbol</dt>
 <dd>
-a <strong>fragment</strong> beginning with a <strong>module handle</strong> and accessing a <strong>qualname</strong> in the module. Looks like <code>foo..bar</code> or <code>foo.bar.baz..spam.eggs.bacon</code>, etc.
+a <strong>str atom</strong> beginning with a <strong>module handle</strong> and accessing a <strong>qualname</strong> in the module. Looks like <code>foo..bar</code> or <code>foo.bar.baz..spam.eggs.bacon</code>, etc.
 </dd>
 
 <dt>Hissp (code)</dt>
@@ -74,7 +74,7 @@ writing code that writes code. Also <strong>metaprogram</strong>: a program that
 
 <dt>module handle</dt>
 <dd>
-A special <strong>fragment</strong> that gets preprocessed by the Hissp compiler into an absolute import. Looks like <code>foo.</code> or (with packages) <code>foo.bar.baz.</code>, etc.
+A special <strong>str atom</strong> that gets preprocessed by the Hissp compiler into an absolute import. Looks like <code>foo.</code> or (with packages) <code>foo.bar.baz.</code>, etc.
 </dd>
 
 <dt>munge / munging</dt>
@@ -93,7 +93,7 @@ The process of making a <strong>symbol (token)</strong> a valid Python identifie
 
 <dt>quote (special form)</dt>
 <dd>
-A one-argument <strong>special form</strong> that suppresses evaluation of its argument, instead interpreting it as data. A quoted fragment results in a string. Module handles aren't processed. A quoted tuple results in a tuple, not the result of an invocation. This does not suppress <strong>tag</strong>s, because that happens at <strong>read time</strong>, before the compiler gets to it.
+A one-argument <strong>special form</strong> that suppresses evaluation of its argument, instead interpreting it as data. A quoted <strong>str atom</strong> results in a string. Module handles aren't processed. A quoted tuple results in a tuple, not the result of an invocation. This does not suppress <strong>tag</strong>s, because that happens at <strong>read time</strong>, before the compiler gets to it.
 </dd>
 
 <dt>(Lissp) reader</dt>
@@ -128,12 +128,12 @@ An <strong>atom</strong> of type <code>str</code>. These are <strong>control wor
 
 <dt>symbol (atom)</dt>
 <dd>
-a <strong>fragment</strong> that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a <strong>module handle</strong>, or a literal that evaluates to one of these.
+a <strong>str atom</strong> that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a <strong>module handle</strong>, or a literal that evaluates to one of these.
 </dd>
 
 <dt>symbol (token)</dt>
 <dd>
-a type of <strong>Lissp</strong> token that is subject to <strong>munging</strong> and would normally read as a <strong>symbol (atom)</strong>.
+a type of <strong>fragment</strong> token that is subject to <strong>munging</strong> and would normally read as a <strong>symbol (atom)</strong>.
 </dd>
 
 <dt>template quote</dt>
@@ -148,6 +148,6 @@ the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" 
 
 <dt>text macro</dt>
 <dd>
-a <strong>macro (function)</strong> that expands to a <strong>fragment (atom)</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
+a <strong>macro (function)</strong> that expands to a <strong>str atom</strong> (usually not counting <strong>symbol (atom)</strong>s or <strong>str atom</strong>s containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
 
 </dl>
