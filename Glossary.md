@@ -4,12 +4,12 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 
 <dt>atom</dt>
 <dd>
-objects of <strong>Hissp (code)</strong> that are not tuples. May appear inside tuples. The empty tuple is also considered an atom for most purposes.
+Objects of <strong>Hissp (code)</strong> that are not tuples. May appear inside tuples. The empty tuple is also considered an atom for most purposes.
 </dd>
 
 <dt>control word</dt>
 <dd>
-an <strong>atom</strong> of type <code>str</code> that begins with a colon (<code>:</code>) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python. They have special meaning in certain contexts, but otherwise compile to a string literal.
+An <strong>atom</strong> of type <code>str</code> that begins with a colon (<code>:</code>) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python. They have special meaning in certain contexts, but otherwise compile to a string literal.
 </dd>
 
 <dt>form</dt>
@@ -17,14 +17,9 @@ an <strong>atom</strong> of type <code>str</code> that begins with a colon (<cod
 An object meant for evaluation; a Hissp expression.
 </dd>
 
-<dt>fragment (atom)</dt>
+<dt>fragment</dt>
 <dd>
-an <strong>atom</strong> of type <code>str</code> that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Compiled string literals usually also come from fragments, either quoted with <strong>quote (special form)</strong>, or from a fragment containing the string literal.
-</dd>
-
-<dt>fragment (token)</dt>
-<dd>
-One of several token types that read as <code>str</code> <strong>atom</strong>s, resulting in either a <strong>fragment (atom)</strong> (usually) or possibly a <strong>control word</strong> if the first character is a colon.
+A token that reads as a <strong>str atom</strong>.
 </dd>
 
 <dt>fully-qualified symbol</dt>
@@ -124,6 +119,11 @@ a representation of <strong>Hissp (code)</strong> in the Python Language using m
 <dt>special form</dt>
 <dd>
 Any type of <strong>invocation</strong> special cased in a Lisp compiler. Hissp has only two: <strong>quote (special form)</strong> and <strong>lambda (special form)</strong>. They look like function calls, but act more like <strong>macro (form)</strong>s. While <strong>control word</strong>s are <strong>forms</strong> and can have special interpretations in certain contexts (including the two special forms), they are not considered special forms in their own right. <strong>module handles</strong> also have a preprocessing rule in the compiler but aren't considered special forms.
+</dd>
+
+<dt>str atom</dt>
+<dd>
+An <strong>atom</strong> of type <code>str</code>. These are <strong>control words</strong> if they start with a colon. If not, they are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Besides <strong>control words</strong>, other compiled string literals usually also come from str atoms, either quoted with <strong>quote (special form)</strong>, or from a fragment containing the string literal.
 </dd>
 
 <dt>symbol (atom)</dt>
