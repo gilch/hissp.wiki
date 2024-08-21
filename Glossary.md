@@ -9,7 +9,7 @@ objects of <strong>Hissp (code)</strong> that are not tuples. May appear inside 
 
 <dt>control word</dt>
 <dd>
-an <strong>atom</strong> of type <code>str</code> that begins with a colon (<code>:</code>) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python.
+an <strong>atom</strong> of type <code>str</code> that begins with a colon (<code>:</code>) character, or a literal that evaluates to one. Similar to the concept of a "keyword" in other Lisps, but that means something else in Python. They have special meaning in certain contexts, but otherwise compile to a string literal.
 </dd>
 
 <dt>form</dt>
