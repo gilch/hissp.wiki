@@ -7,6 +7,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **fully-qualified symbol**: a **fragment** beginning with a **module handle** and accessing a **qualname** in the module. Looks like `foo..bar` or `foo.bar.baz..spam.eggs.bacon`, etc.
 * **Hissp (code)**: Python data meant for the Hissp compiler, which transpiles it into Python code. The `tuple` and `str` objects have special evaluation rules, but other object types are allowed.
 * **invocation**: A **form** that looks like a function call. May also be a special form or macro form, which have different evaluation rules.
+* **lambda (special form)** a **special form** that represents and compiles to a Python lambda expression.
 * **Lissp**: A text language that reads into memory as **Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
 * **macro (form)** a form that invokes a **macro (function)** at Hissp compile time, expanding to some replacement **form**, called an **expansion**.
 * **macro (function)**: A Hissp **metaprogram** meant to run at Hissp compile time.
