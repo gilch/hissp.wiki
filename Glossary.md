@@ -6,4 +6,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **Hissp (code)**: Python data meant for the Hissp compiler, which transpiles it into Python code. The `tuple` and `str` objects have special evaluation rules, but other object types are allowed.
 * **Lissp**: A text language that reads into memory as **Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
 * **reader**: An early stage in the compilation or interpretation of a Lisp, which translates text into data structures representing the abstract syntax trees of the language (such as **Hissp (code)**). **Lissp** and **Hebigo** are examples.
-* **readerless**: a representation of **Hissp (code)** in the Python Language using mostly literals, or the function `hissp.compiler.readerless()` that transpiles Hissp code into Python without evaluating it.
+* **read time**: an early phase in compilation when the reader translates text into **Hissp (code)**.
+* **readerless (function)**: the function `hissp.compiler.readerless()` that transpiles Hissp code into Python without evaluating it.
+* **readerless (mode)**: a representation of **Hissp (code)** in the Python Language using mostly literals. May be passed to the **readerless (function)** or directly to an instance of the Hissp compiler.
+* **tag**: **Lissp** syntax ending in a `#` that can do extra processing at **read time**. The built-in reader macros `'`, `` ` ``, `,`, and `,@` act like tags in most respects.
