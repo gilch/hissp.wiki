@@ -1,6 +1,6 @@
 This page is for definitions of terms used in Hissp's documentation that are unique to Hissp or that a Python programmer wouldn't necessarily be expected to know.
+
 <dl>
-</dd>
 
 <dt>atom</dt>
 <dd> objects of <strong>Hissp (code)</strong> that are not tuples. May appear inside tuples. The empty tuple is also considered an atom for most purposes.
@@ -15,7 +15,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>fragment</dt>
-<dd> an <strong>atom</strong> of type <code>str</code> that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Compiled string literals usually also come from fragments, either quoted with <strong>quote (special form)**, or from a fragment containing the string literal.
+<dd> an <strong>atom</strong> of type <code>str</code> that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Compiled string literals usually also come from fragments, either quoted with <strong>quote (special form)</strong>, or from a fragment containing the string literal.
 </dd>
 
 <dt>fully-qualified symbol</dt>
@@ -35,11 +35,11 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>Lissp</dt>
-<dd> A text language that reads into memory as <strong>Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
+<dd> A text language that reads into memory as <strong>Hissp (code)</strong>, or the reader which does this. Lissp is one way of representing Hissp code.
 </dd>
 
 <dt>macro (form)</dt>
-<dd> a form that invokes a <strong>macro (function)</strong> at Hissp compile time, expanding to some replacement <strong>form**, called an <strong>expansion**.
+<dd> a form that invokes a <strong>macro (function)</strong> at Hissp compile time, expanding to some replacement <strong>form</strong>, called an <strong>expansion</strong>.
 </dd>
 
 <dt>macro (function)</dt>
@@ -47,15 +47,15 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>(macro) expansion</dt>
-<dd> the form returned by a <strong>macro (function)**, or the process of invoking a <strong>macro (function)**.
+<dd> the form returned by a <strong>macro (function)</strong>, or the process of invoking a <strong>macro (function)</strong>.
 </dd>
 
 <dt>macroexpand</dt>
-<dd> a function <code>hissp.compiler.macroexpand</code> that invokes a <strong>macro (function)**, or one of several related functions.
+<dd> a function <code>hissp.compiler.macroexpand</code> that invokes a <strong>macro (function)</strong>, or one of several related functions.
 </dd>
 
 <dt>metaprogramming</dt>
-<dd> writing code that writes code. Also <strong>metaprogram**: a program that writes code.
+<dd> writing code that writes code. Also <strong>metaprogram</strong>: a program that writes code.
 </dd>
 
 <dt>module handle</dt>
@@ -71,15 +71,15 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>quote (special form)</dt>
-<dd> A one-argument <strong>special form</strong> that suppresses evaluation of its argument, instead interpreting it as data. A quoted fragment results in a string. Module handles aren't processed. A quoted tuple results in a tuple, not the result of an invocation. This does not suppress <strong>tag**s, because that happens at <strong>read time**, before the compiler gets to it.
+<dd> A one-argument <strong>special form</strong> that suppresses evaluation of its argument, instead interpreting it as data. A quoted fragment results in a string. Module handles aren't processed. A quoted tuple results in a tuple, not the result of an invocation. This does not suppress <strong>tag</strong>s, because that happens at <strong>read time</strong>, before the compiler gets to it.
 </dd>
 
 <dt>(Lissp) reader</dt>
-<dd> A component used early in the compilation or interpretation of a Lisp, which translates text into data structures representing the abstract syntax trees of the language (such as <strong>Hissp (code)**). <strong>Lissp</strong> and <strong>Hebigo</strong> are examples.
+<dd> A component used early in the compilation or interpretation of a Lisp, which translates text into data structures representing the abstract syntax trees of the language (such as <strong>Hissp (code)</strong>). <strong>Lissp</strong> and <strong>Hebigo</strong> are examples.
 </dd>
 
 <dt>read time</dt>
-<dd> an early phase in compilation when the reader translates textual code into <strong>Hissp (code)**.
+<dd> an early phase in compilation when the reader translates textual code into <strong>Hissp (code)</strong>.
 </dd>
 
 <dt>readerless (function)</dt>
@@ -91,25 +91,25 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>special form</dt>
-<dd> Any type of <strong>invocation</strong> special cased in a Lisp compiler. Hissp has only two: <strong>quote (special form)</strong> and <strong>lambda (special form)**. They look like function calls, but act more like <strong>macro (form)</strong>s. While <strong>control word**s are <strong>forms</strong> and can have special interpretations in certain contexts (including the two special forms), they are not considered special forms in their own right. <strong>module handles</strong> also have a preprocessing rule in the compiler but aren't considered special forms.
+<dd> Any type of <strong>invocation</strong> special cased in a Lisp compiler. Hissp has only two: <strong>quote (special form)</strong> and <strong>lambda (special form)</strong>. They look like function calls, but act more like <strong>macro (form)</strong>s. While <strong>control word</strong>s are <strong>forms</strong> and can have special interpretations in certain contexts (including the two special forms), they are not considered special forms in their own right. <strong>module handles</strong> also have a preprocessing rule in the compiler but aren't considered special forms.
 </dd>
 
 <dt>symbol (atom)</dt>
-<dd> a <strong>fragment</strong> that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a <strong>module handle**, or a literal that evaluates to one of these.
+<dd> a <strong>fragment</strong> that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a <strong>module handle</strong>, or a literal that evaluates to one of these.
 </dd>
 
 <dt>symbol (token)</dt>
-<dd> a type of <strong>Lissp</strong> token that is subject to <strong>munging</strong> and would normally read as a <strong>symbol (atom)**.
+<dd> a type of <strong>Lissp</strong> token that is subject to <strong>munging</strong> and would normally read as a <strong>symbol (atom)</strong>.
 </dd>
 
 <dt>template quote</dt>
-<dd> the <code></code> <code> <code></code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)**. Usually used by <strong>macro (function)</strong> definitions.
+<dd> the <code></code> <code> <code></code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)</strong>. Usually used by <strong>macro (function)</strong> definitions.
 </dd>
 
 <dt>tag</dt>
-<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time**. The built-in reader macros (`'`, <code></code> <code> <code>`, <code>,`, and <code>,@`) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time**.
+<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (`'`, <code></code> <code> <code>`, <code>,`, and <code>,@`) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
 </dd>
 
 <dt>text macro</dt>
-<dd> a <strong>macro (function)</strong> that expands to a <strong>fragment</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming**, like pre-expanding, code-walking macros.
+<dd> a <strong>macro (function)</strong> that expands to a <strong>fragment</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
 </dl>
