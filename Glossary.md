@@ -19,7 +19,7 @@ An object meant for evaluation; a Hissp expression.
 
 <dt>fragment</dt>
 <dd>
-A token that reads as a <strong>str atom</strong>.
+A token that reads as a <strong>str atom</strong>
 </dd>
 
 <dt>fully-qualified symbol</dt>
@@ -83,7 +83,13 @@ The process of making a <strong>symbol (token)</strong> a valid Python identifie
 </dd>
 
 <dt>params (tuple)</dt>
-<dd> The first argument to a <strong>lambda (special form)</strong>, representing the lambda expression's parameters. Usually a tuple, but can be any appropriate iterable. Idiomatically a simple <strong>symbol</strong> when normal parameters would be a single letter, or the empty <strong>control word</strong> for no parameters.
+<dd>
+The first argument to a <strong>lambda (special form)</strong>, representing the lambda expression's parameters. Usually a tuple, but can be any appropriate iterable. Idiomatically a simple <strong>symbol</strong> when normal parameters would be a single letter, or the empty <strong>control word</strong> for no parameters.
+</dd>
+
+<dt>pipe fragment</dt>
+<dd>
+A type of <strong>fragment</strong> delimited with a beginning and ending <code>|</code>. Does not munge.
 </dd>
 
 <dt>qualname</dt>
