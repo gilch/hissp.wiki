@@ -24,7 +24,7 @@ an <strong>atom</strong> of type <code>str</code> that does not begin with a col
 
 <dt>fragment (token)</dt>
 <dd>
-One of several token types that read as `str` <strong>atom</strong>s, resulting in either a <strong>fragment (atom)</strong> or a <strong>control word</strong>
+One of several token types that read as <code>str</code> <strong>atom</strong>s, resulting in either a <strong>fragment (atom)</strong> (usually) or possibly a <strong>control word</strong> if the first character is a colon.
 </dd>
 
 <dt>fully-qualified symbol</dt>
@@ -144,6 +144,6 @@ the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" 
 
 <dt>text macro</dt>
 <dd>
-a <strong>macro (function)</strong> that expands to a <strong>fragment</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
+a <strong>macro (function)</strong> that expands to a <strong>fragment (atom)</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
 
 </dl>
