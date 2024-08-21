@@ -17,9 +17,14 @@ an <strong>atom</strong> of type <code>str</code> that begins with a colon (<cod
 An object meant for evaluation; a Hissp expression.
 </dd>
 
-<dt>fragment</dt>
+<dt>fragment (atom)</dt>
 <dd>
 an <strong>atom</strong> of type <code>str</code> that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Compiled string literals usually also come from fragments, either quoted with <strong>quote (special form)</strong>, or from a fragment containing the string literal.
+</dd>
+
+<dt>fragment (token)</dt>
+<dd>
+One of several token types that read as `str` <strong>atom</strong>s, resulting in either a <strong>fragment (atom)</strong> or a <strong>control word</strong>
 </dd>
 
 <dt>fully-qualified symbol</dt>
