@@ -123,7 +123,7 @@ Any type of <strong>invocation</strong> special cased in a Lisp compiler. Hissp 
 
 <dt>str atom</dt>
 <dd>
-An <strong>atom</strong> of type <code>str</code>. These are <strong>control words</strong> if they start with a colon. If not, they are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using str atoms. Besides <strong>control words</strong>, other compiled string literals usually also come from str atoms, either quoted with <strong>quote (special form)</strong>, or from a fragment containing the string literal.
+An <strong>atom</strong> of type <code>str</code>. These are <strong>control words</strong> if they start with a colon. If not, they are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using str atoms. Besides <strong>control words</strong>, other compiled string literals usually also come from str atoms, either quoted with <strong>quote (special form)</strong>, or from a str atom containing the string literal.
 </dd>
 
 <dt>symbol (atom)</dt>
