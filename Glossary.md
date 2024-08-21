@@ -103,13 +103,14 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 </dd>
 
 <dt>template quote</dt>
-<dd> the <code></code> <code> <code></code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)</strong>. Usually used by <strong>macro (function)</strong> definitions.
+<dd> the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)</strong>. Usually used by <strong>macro (function)</strong> definitions.
 </dd>
 
 <dt>tag</dt>
-<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (<code>'</code>, <code></code> <code> <code></code>, <code>,</code>, and <code>,@</code>) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
+<dd> <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros (<code>'</code>, <code>`</code>, <code>,</code>, and <code>,@</code>) act like tags in most respects. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>.
 </dd>
 
 <dt>text macro</dt>
 <dd> a <strong>macro (function)</strong> that expands to a <strong>fragment</strong> (usually not counting <strong>symbol (atom)</strong>s or fragments containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
+
 </dl>
