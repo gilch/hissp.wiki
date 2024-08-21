@@ -7,6 +7,7 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **Hissp (code)**: Python data meant for the Hissp compiler, which transpiles it into Python code. The `tuple` and `str` objects have special evaluation rules, but other object types are allowed.
 * **Lissp**: A text language that reads into memory as **Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
 * **module handle**: A special **fragment** that gets preprocessed by the Hissp compiler into an absolute import. Looks like `foo.` or (with packages) `foo.bar.baz.`, etc.
+* **munge**/**munging**: The process making a symbol a valid Python identifier by replacing invalid characters with "Quotez" words. The reverse is called "demunging".
 * **qualname**: ("qualified name") a path of attribute access from the objects containing module. Python classes and functions can have a `__qualname__` attribute containing (a canonical) one. Can be a single segment for the module's globals.
 * **reader**: A component used early in the compilation or interpretation of a Lisp, which translates text into data structures representing the abstract syntax trees of the language (such as **Hissp (code)**). **Lissp** and **Hebigo** are examples.
 * **read time**: an early phase in compilation when the reader translates textual code into **Hissp (code)**.
@@ -14,4 +15,4 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **readerless (mode)**: a representation of **Hissp (code)** in the Python Language using mostly literals. May be passed to the **readerless (function)** or directly to an instance of the Hissp compiler.
 * **symbol (atom)** a **fragment** that would evaluate to a Python identifier, or a chain of attribute access separated by dots and possibly starting with a **module handle**, or a literal that evaluates to one of these.
 * **symbol (token)** a type of Lissp token that is subject to **munging** and would normally read as a **symbol (atom)**.
-* **tag**: **Lissp** syntax ending in a `#` that can do extra processing at **read time**. The built-in reader macros (`'`, `` ` ``, `,`, and `,@`) act like tags in most respects.
+* **tag**: **Lissp** syntax ending in a `#` that can do extra processing at **read time**. The built-in reader macros (`'`, `` ` ``, `,`, and `,@`) act like tags in most respects. Tag names **munge** like symbols do.
