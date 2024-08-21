@@ -6,10 +6,10 @@ This page is for definitions of terms used in Hissp's documentation that are uni
 * **fragment**: an **atom** of type `str` that does not begin with a colon, or a literal that evaluates to one. These are interpreted as Python code in most contexts, with some preprocessing for imports. Imports, identifiers, and their attributes are usually represented using fragments. Compiled string literals usually also come from fragments, either quoted with **quote (special form)**, or from a fragment containing the string literal.
 * **fully-qualified symbol**: a **fragment** beginning with a **module handle** and accessing a **qualname** in the module. Looks like `foo..bar` or `foo.bar.baz..spam.eggs.bacon`, etc.
 * **Hissp (code)**: Python data meant for the Hissp compiler, which transpiles it into Python code. The `tuple` and `str` objects have special evaluation rules, but other object types are allowed.
-* **invocation**:
+* **invocation**: A **form** that looks like a function call. May also be a special form or macro form, which have different evaluation rules.
 * **Lissp**: A text language that reads into memory as **Hissp (code)**, or the reader which does this. Lissp is one way of representing Hissp code.
 * **macro**: A Hissp **metaprogram** that runs at Hissp compile time. A macro **form** expands to some replacement form.
-* **macroexpand**: a function that invokes a **macro**
+* **macroexpand**: a function `hissp.compiler.macroexpand` that invokes a **macro**, or one of several related functions.
 * **expansion**: the form returned by a macro, or the process of invoking a macro.
 * **metaprogramming**: writing code that writes code. Also **metaprogram**: a program that writes code.
 * **module handle**: A special **fragment** that gets preprocessed by the Hissp compiler into an absolute import. Looks like `foo.` or (with packages) `foo.bar.baz.`, etc.
