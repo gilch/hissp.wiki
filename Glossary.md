@@ -142,18 +142,24 @@ a <strong>str atom</strong> that would evaluate to a Python identifier, or a cha
 a type of <strong>fragment</strong> token that is subject to <strong>munging</strong> and would normally read as a <strong>symbol (atom)</strong>.
 </dd>
 
-<dt>template quote</dt>
-<dd>
-the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)</strong>. Usually used by <strong>macro (function)</strong> definitions.
-</dd>
-
 <dt>tag</dt>
 <dd>
 <strong>Lissp</strong> syntax ending in a <code>#</code> that can do extra processing at <strong>read time</strong>. The built-in reader macros <code>'</code>, <code>`</code>, <code>,</code>, and <code>,@</code> act like tags in most respects, and the remaining three (<code>.#</code>, <code>.#</code>, and <code>$#</code>) look like tags as well. Tag names <strong>munge</strong> like <strong>symbol (token)</strong>s do. Reader macros are not the same thing as <strong>macro (function)</strong>s, which run at Hissp compile time rather than <strong>read time</strong>. Tags are more like Clojure/EDN tags than Common Lisp reader macros in that they get the next parsed object as input, rather than the raw character stream. Unlike Clojure/EDN tags, Lissp tags with additional trailing <code>#</code>s can take a corresponding number of additional parsed objects (without wrapping them in a collection first).
 </dd>
 
+<dt>template quote</dt>
+<dd>
+the <code>`</code> built-in reader macro (the equivalent is called "quasiquote" or "syntax quote" in other Lisps) and the <strong>templates</strong> made from them: a <strong>(Lissp) reader</strong> syntax for building <strong>Hissp (code)</strong>. Usually used by <strong>macro (function)</strong> definitions.
+</dd>
+
 <dt>text macro</dt>
 <dd>
 a <strong>macro (function)</strong> that expands to a <strong>str atom</strong> (usually not counting <strong>symbol (atom)</strong>s or <strong>str atom</strong>s containing simple literals) instead of some other form. Effectively, they return Python, rather than Hissp, which makes them opaque to Hissp <strong>metaprogramming</strong>, like pre-expanding, code-walking macros.
+</dd>
+
+<dt>token</dt>
+<dd>
+One of the 12 lexical units of the Lissp reader. 4 are for error cases, 1 is for whitespace, and 2 are for <code>(</code> and <code>)</code>. The remaining five are comment, macro, string, fragment, and atom.
+</dd>
 
 </dl>
