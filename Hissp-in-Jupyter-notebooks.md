@@ -45,7 +45,7 @@ For example, `%%lissp %` would output the value of the `QzPCENT_` global.
 
 If you prefer to have the result of the last top-level form become the cell output,
 which is similar to how the Python cells do it,
-the implementation is not much more difficult.
+the implementation is not much more difficult:
 ```python
 import hissp
 from IPython.core import magic
@@ -63,3 +63,4 @@ This means you can't compile anything to a statement and expect it to work,
 but Hissp mostly compiles to expressions anyway.
 If you need a statement for some reason, you can use a Python cell instead,
 or use `exec()` instead of injecting a statement at the top level.
+If you want to suppress a verbose output, add a `None` as the last form of the cell.
