@@ -31,8 +31,7 @@ you can save any results you want to view and show them using a Python cell.
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
 The following simple upgrade will automatically output the value of a named global,
-which you can set in the Lissp code to give a result to the cell.
-For example, `%%lissp %` would output the value of the `QzPCENT_` global.
+which you can set in the Lissp code to give a result to the cell:
 ```python
 import hissp
 from IPython.core import magic
@@ -42,6 +41,7 @@ def lissp(line, cell):
     hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
     return globals().get(hissp.munge(line))
 ```
+For example, `%%lissp %` would output the value of the `QzPCENT_` global.
 
 If you prefer to have the result of the last top-level form become the cell output,
 which is similar to how the Python cells do it,
