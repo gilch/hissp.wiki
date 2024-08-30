@@ -1,0 +1,68 @@
+## REPL Inputs
+
+IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
+
+The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompt start with a `#`, which is the character for a Python line comment, so those lines will be ignored. That means you can paste your lines of Lissp input plus their following Python compilation sent to the Python interpreter from a Lissp REPL session (including all the prompts) into a notebook cell running the IPython kernel and it should just work. Jupyter can also export such a notebook as a Python module, and that will also work.
+
+## Cell Magic
+
+Simple cell magic is fairly easy to set up in IPython. The minimal implementation would be something like the following:
+```python
+import hissp
+from IPython.core import magic
+
+@magic.register_cell_magic
+def lissp(_line, cell):
+    hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
+```
+Once evaluated in a cell, you can begin any cell with a `%%lisp` line and it will run the rest like a Lissp module.
+The use of the `globals()` namespace means that global definitions are shared between the Lissp and Python cells.
+
+### Getting Results
+
+While it's easy to explicitly print any results you want to see,
+Jupyter notebook cells also have the concept of an output value,
+and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
+
+The above implementation always outputs `None`, which will not be shown.
+However, because global definitions are shared with the Python cells,
+you can save any results you want to view and show them using a Python cell.
+
+IPython cell magic definitions can have a return value,
+which becomes the result of the cell.
+The following simple upgrade will automatically output the value of the `_` global,
+which you can set in the Lissp code to give a result to the cell.
+```python
+import hissp
+from IPython.core import magic
+
+@magic.register_cell_magic
+def lissp(_line, cell):
+    hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
+    return globals().pop('_', None)
+```
+The use of `.pop()` here means the global will be deleted when it is returned,
+so you don't accidentally return the same output from a subsequent `%%lissp` cell.
+The default `None` prevents it from crashing if `_` hasn't been defined.
+(Nothing guarantees the `_` wasn't defined in an earlier Python cell, however.)
+
+If you prefer to have the result of the last top-level form become the cell output,
+which is similar to how the Python cells do it,
+the implementation is not much more difficult.
+```python
+import hissp
+from IPython.core import magic
+
+@magic.register_cell_magic
+def lissp(_line, cell):
+    for form in hissp.reader.Lissp(ns=globals()).reads(cell):
+        last = eval(hissp.compiler.readerless(form, ns=globals()))
+    return last
+```
+Here, we're reading one top-level form at a time into Hissp,
+which we compile and evaluate individually.
+Note the use of `eval()` rather than `exec()`.
+This means you can't compile anything to a statement and expect it to work,
+but Hissp mostly compiles to expressions anyway.
+If you need a statement for some reason, you can use a Python cell instead,
+or use `exec()` instead of injecting a statement at the top level.
