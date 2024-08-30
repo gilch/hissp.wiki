@@ -15,7 +15,7 @@ from IPython.core import magic
 def lissp(_line, cell):
     hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
 ```
-Once evaluated in a cell, you can begin any cell with a `%%lisp` line and it will run the rest like a Lissp module.
+Once evaluated in a cell, you can begin any cell with a `%%lissp` line and it will run the rest like a Lissp module.
 The use of the `globals()` namespace means that global definitions are shared between the Lissp and Python cells.
 
 ### Getting Results
