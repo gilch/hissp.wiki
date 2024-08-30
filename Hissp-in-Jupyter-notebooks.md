@@ -26,7 +26,9 @@ and may have rendering capabilities more advanced than plain text for certain ob
 
 The above implementation always outputs `None`, which will not be shown.
 However, because global definitions are shared with the Python cells,
-you can save any results you want to view and show them using a Python cell.
+you can save any result you want to view in a global and show it using a Python cell.
+
+***
 
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
@@ -42,6 +44,8 @@ def lissp(line, cell):
     return globals().get(hissp.munge(line))
 ```
 For example, `%%lissp %` would output the value of the `QzPCENT_` global.
+
+***
 
 If you prefer to have the result of the last top-level form become the cell output,
 which is similar to how the Python cells do it,
