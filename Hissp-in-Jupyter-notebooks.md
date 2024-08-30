@@ -42,7 +42,7 @@ def lissp(_line, cell):
     return globals().pop('_', None)
 ```
 The use of `.pop()` here means the global will be deleted when it is returned,
-so you don't accidentally return the same output from a subsequent `%%lissp` cell.
+so you don't accidentally return the same output from a different `%%lissp` cell.
 The default `None` prevents it from crashing if `_` hasn't been defined.
 (Nothing guarantees the `_` wasn't defined in an earlier Python cell, however.)
 
