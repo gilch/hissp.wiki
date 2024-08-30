@@ -58,9 +58,11 @@ def lissp(_line, cell):
 ```
 Here, we're reading one top-level form at a time into Hissp,
 which we compile and evaluate individually.
+If you want to suppress a verbose output, add a `None` as the last form of the cell.
+
 Note the use of `eval()` rather than `exec()`.
 This means you can't compile anything to a statement and expect it to work,
-but Hissp mostly compiles to expressions anyway.
-If you need a statement for some reason, you can use a Python cell instead,
-or use `exec()` instead of injecting a statement at the top level.
-If you want to suppress a verbose output, add a `None` as the last form of the cell.
+but Hissp normally compiles to expressions anyway.
+If you need a statement for some reason,
+you can't simply inject one at the top level as usual.
+Instead, use a Python cell or call `exec()` yourself in the Lissp cell.
