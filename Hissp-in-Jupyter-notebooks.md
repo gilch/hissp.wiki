@@ -30,21 +30,18 @@ you can save any results you want to view and show them using a Python cell.
 
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
-The following simple upgrade will automatically output the value of the `_` global,
+The following simple upgrade will automatically output the value of a named global,
 which you can set in the Lissp code to give a result to the cell.
+For example, `%%lissp %` would output the value of the `QzPCENT_` global.
 ```python
 import hissp
 from IPython.core import magic
 
 @magic.register_cell_magic
-def lissp(_line, cell):
+def lissp(line, cell):
     hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
-    return globals().pop('_', None)
+    return globals().get(hissp.munge(line))
 ```
-The use of `.pop()` here means the global will be deleted when it is returned,
-so you don't accidentally return the same output from a different `%%lissp` cell.
-The default `None` prevents it from crashing if `_` hasn't been defined.
-(Nothing guarantees the `_` wasn't defined in an earlier Python cell, however.)
 
 If you prefer to have the result of the last top-level form become the cell output,
 which is similar to how the Python cells do it,
