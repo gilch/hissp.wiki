@@ -6,7 +6,7 @@ The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompt start
 
 ## Cell Magic
 
-Simple cell magic is fairly easy to set up in IPython. The minimal implementation would be something like the following:
+Simple cell magic is fairly easy to set up in IPython. The minimal implementation of a Lissp cell would be something like the following:
 ```python
 import hissp
 from IPython.core import magic
@@ -32,6 +32,8 @@ you can save any result you want to view in a global and show it using a Python 
 
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
+You're free to compute this in any way from the globals or the `line` or `cell` text.
+
 The following simple upgrade will automatically output the value of a named global,
 which you can set in the Lissp code to give a result to the cell:
 ```python
@@ -69,4 +71,4 @@ This means you can't compile anything to a statement and expect it to work,
 but Hissp normally compiles to expressions anyway.
 If you need a statement for some reason,
 you can't simply inject one at the top level as usual.
-Instead, use a Python cell or call `exec()` yourself in the Lissp cell.
+Instead, use a Python cell or call `exec()` yourself in the `%%lissp` cell.
