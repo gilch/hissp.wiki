@@ -13,7 +13,7 @@ Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
 @magic.register_cell_magic  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-def lissp(_,C,n=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(ns=n).reads(C),None)
+def lissp(_,c,n=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(ns=n).reads(c),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
@@ -22,6 +22,17 @@ Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
 
 The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompts start with a `#`, which is the character for a Python line comment, so those lines will be ignored. That means you can paste your lines of Lissp input plus their following Python compilation sent to the Python interpreter from a Lissp REPL session (including all the prompts) into a notebook cell running the IPython kernel and it should just work. Jupyter can also export such a notebook as a Python module, and that will also work.
+
+## Script Magic
+
+You can run a Lissp cell via the `lissp` command-line tool as a subprocess by using the `%%script lissp` cell magic.
+Globals won't be shared this way,
+but you can see the output.
+The typical use case is for scripts that only need to interact with the notebook via the filesystem,
+for example, by recompiling a separate `.lissp` file to `.py` for import.
+
+You can save the output or run the subprocess in the background and get it through a pipe.
+See the [`%%script` documentation](https://ipython.readthedocs.io/en/stable/interactive/magics.html#cellmagic-script) for how.
 
 ## Readerless Mode
 
@@ -93,17 +104,6 @@ hissp.Compiler(ns=globals()).compile(forms)
 ```
 By default, it will evaluate each before compiling the next.
 Notice the `ns` argument.
-
-## Script Magic
-
-You can run a Lissp cell via the `lissp` command-line tool as a subprocess by using the `%%script lissp` cell magic.
-Globals won't be shared this way,
-but you can see the output.
-The typical use case is for scripts that only need to interact with the notebook via the filesystem,
-for example, by recompiling a separate `.lissp` file to `.py` for import.
-
-You can save the output or run the subprocess in the background and get it through a pipe.
-See the [`%%script` documentation](https://ipython.readthedocs.io/en/stable/interactive/magics.html#cellmagic-script) for how.
 
 ## Custom Cell Magic
 
