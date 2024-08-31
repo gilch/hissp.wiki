@@ -6,6 +6,14 @@ IPython automatically strips the `>>>` and `...` prompts produced by the interac
 
 The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompt start with a `#`, which is the character for a Python line comment, so those lines will be ignored. That means you can paste your lines of Lissp input plus their following Python compilation sent to the Python interpreter from a Lissp REPL session (including all the prompts) into a notebook cell running the IPython kernel and it should just work. Jupyter can also export such a notebook as a Python module, and that will also work.
 
+## Readerless Mode
+
+Hissp code is Python data.
+It can be written using Python's literal notation.
+You can use
+`eval(hissp.readerless(form))`
+to evaluate a single Hissp form.
+
 ## Cell Magic
 
 Simple cell magic is fairly easy to set up in IPython. The minimal implementation of a Lissp cell would be something like the following:
