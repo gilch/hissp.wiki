@@ -1,6 +1,10 @@
 Hissp's incremental, REPL-driven approach makes it a good fit for the notebook format.
 
-There are a number of ways to run Hissp in IPython.
+The Hebigo prototype's REPL is implemented as a Jupyter kernel.
+This could work in a notebook as well.
+
+Hissp compiles to Python,
+so there are a number of ways to run Hissp in IPython kernel.
 
 ## REPL Inputs
 
