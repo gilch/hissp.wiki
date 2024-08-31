@@ -135,6 +135,7 @@ from IPython.core import magic
 
 @magic.register_cell_magic
 def lissp(_line, cell):
+    last = None
     for form in hissp.reader.Lissp(ns=globals()).reads(cell):
         last = eval(hissp.readerless(form, ns=globals()), globals())
     return last
@@ -163,9 +164,10 @@ A magic defined outside the notebook can't simply use `globals()`,
 as that refers to the defining module's, not the calling module's.
 
 Do this instead:
-```
+```python
 @magic.needs_local_scope
-def lissp(_line, cell, *, local_ns):
+def lissp(_line, cell, local_ns):
+    last = None
     for form in hissp.reader.Lissp(ns=local_ns).reads(cell):
         last = eval(hissp.readerless(form, ns=local_ns), local_ns)
     return last
