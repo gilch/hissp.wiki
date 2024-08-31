@@ -64,7 +64,7 @@ since the entire form has already been compiled by the time the macro is defined
 
 Calling `readerless()` in a loop works,
 but a compiler instance can already process an iterable of forms.
-```
+```python
 hissp.Compiler(ns=globals()).compile(forms)
 ```
 By default, it will evaluate each before compiling the next.
