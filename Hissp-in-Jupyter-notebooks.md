@@ -51,12 +51,19 @@ For example:
 %%code_wrap hissp
 __code__
 if 'FORM' in globals():
-    print(eval(hissp.readerless(FORM, ns=globals())))
+    display(eval(hissp.readerless(FORM, ns=globals())))
     del FORM
 __ret__
 ```
 This version doesn't do anything if `FORM` isn't set,
 and unsets it after use.
+It also requires the following imports:
+```python
+import hissp
+from IPython.display import display
+```
+These were omitted for simplicity,
+but the `%%code_wrap` cell would be a bit more robust if it didn't assume them.
 
 Usage:
 ```python
@@ -107,34 +114,19 @@ The use of the `globals()` namespace means that global definitions are shared be
 
 ### Getting Results
 
-While it's easy to explicitly print any results you want to see,
+The above implementation always outputs `None`, which will not be shown.
+While it's easy to explicitly `print()` any results you want to see,
 Jupyter notebook cells also have the concept of an output value,
 and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
-
-The above implementation always outputs `None`, which will not be shown.
-However, because global definitions are shared with the Python cells,
-you can save any result you want to view in a global and show it using a Python cell.
+These are called "rich outputs".
+Call `IPython.display.display()` instead of `print()` to display a rich output,
+even if it's not the result of the cell.
 
 ***
 
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
 You're free to compute this in any way from the globals or the `line` or `cell` text.
-
-The following simple upgrade will automatically output the value of a named global,
-which you can set in the Lissp code to give a result to the cell:
-```python
-import hissp
-from IPython.core import magic
-
-@magic.register_cell_magic
-def lissp(line, cell):
-    hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
-    return globals().get(hissp.munge(line))
-```
-For example, `%%lissp %` would output the value of the `QzPCENT_` global.
-
-***
 
 If you prefer to have the result of the last top-level form become the cell output,
 which is similar to how the Python cells do it,
