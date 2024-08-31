@@ -85,6 +85,8 @@ Notice the `ns` argument.
 You can run a Lissp cell via the `lissp` command-line tool as a subprocess by using the `%%script lissp` cell magic.
 Globals won't be shared this way,
 but you can see the output.
+The typical use case is for scripts that only need to interact with the notebook via the filesystem,
+for example, by recompiling a separate `.lissp` file to `.py` for import.
 
 You can save the output or run the subprocess in the background and get it through a pipe.
 See the `%%script` documentation for how.
