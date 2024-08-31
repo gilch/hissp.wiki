@@ -1,3 +1,5 @@
+Hissp's incremental, REPL-driven approach makes it a good fit for the notebook format.
+
 ## REPL Inputs
 
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
