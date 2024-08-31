@@ -96,7 +96,7 @@ The typical use case is for scripts that only need to interact with the notebook
 for example, by recompiling a separate `.lissp` file to `.py` for import.
 
 You can save the output or run the subprocess in the background and get it through a pipe.
-See the `%%script` documentation for how.
+See the [`%%script` documentation](https://ipython.readthedocs.io/en/stable/interactive/magics.html#cellmagic-script) for how.
 
 ## Custom Cell Magic
 
