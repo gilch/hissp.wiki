@@ -36,23 +36,39 @@ hissp.compiler.NS.set(globals())
 
 ### Code Wrap Magic
 
-Once defined, code wrap magic can automatically add code to cell when run.
+Once defined, code wrap magic can automatically add to a cell's code before running it.
 
 You can use this to evaluate readerless-mode code set to a magic global name
-(`form`, in this case)
+(`FORM`, in this case)
 after executing the code in the cell.
 For example:
 ```python
 %%code_wrap hissp
 __code__
-if 'form' in globals():
-    print(eval(hissp.readerless(form, ns=globals())))
-    del form
+if 'FORM' in globals():
+    print(eval(hissp.readerless(FORM, ns=globals())))
+    del FORM
 __ret__
 ```
-This version doesn't do anything if `form` isn't set,
+This version doesn't do anything if `FORM` isn't set,
 and unsets it after use.
 
+### Multiple Readerless Forms
+
+Multiple forms can be wrapped in a `progn`
+(or a `(('lambda',(),...,),)`, its expansion)
+for use as a single top-level form.
+The disadvantage of this approach is that top-level forms are compiled in one shot,
+so any macro defined here won't take effect until the next top-level form,
+since the entire form has already been compiled by the time the macro is defined.
+
+Calling `readerless()` in a loop works,
+but a compiler instance can already process an iterable of forms.
+```
+hissp.Compiler(ns=globals()).compile(forms)
+```
+By default, it will evaluate each before compiling the next.
+Notice the `ns` argument.
 
 ## Script Magic
 
