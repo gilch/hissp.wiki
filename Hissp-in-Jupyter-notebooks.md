@@ -4,7 +4,8 @@ The Hebigo prototype's REPL is implemented as a Jupyter kernel.
 This could work in a notebook as well.
 
 Hissp compiles to Python,
-so there are a number of ways to run Hissp in IPython kernel.
+so there are a number of ways to run Hissp in the IPython kernel,
+which can be mixed with normal Python code.
 
 ## REPL Inputs
 
