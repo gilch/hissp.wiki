@@ -42,7 +42,7 @@ You can use this to evaluate readerless-mode code set to a magic global name
 (`form`, in this case)
 after executing the code in the cell.
 For example:
-```ipython
+```python
 %%code_wrap hissp
 __code__
 if 'form' in globals():
