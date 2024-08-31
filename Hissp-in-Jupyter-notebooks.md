@@ -57,15 +57,12 @@ __ret__
 ```
 This version doesn't do anything if `FORM` isn't set,
 and unsets it after use.
-It also requires the following imports:
+While omitted for simplicity, it also requires the following imports:
 ```python
 import hissp
 from IPython.display import display
 ```
-These were omitted for simplicity,
-but the `%%code_wrap` cell would be a bit more robust if it didn't assume them.
-
-Usage:
+Example usage:
 ```python
 FORM = ('print',('quote','Hello, World!',),)
 ```
