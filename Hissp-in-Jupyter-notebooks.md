@@ -161,9 +161,7 @@ See [Defining custom magics](https://ipython.readthedocs.io/en/stable/config/cus
 Note the recommendation about using `%load_ext` rather than registering magics on import directly with the decorator.
 
 A magic defined outside the notebook can't simply use `globals()`,
-as that refers to the defining module's, not the calling module's.
-
-Do this instead:
+as that refers to the defining module's, not the calling module's. Do this instead:
 ```python
 @magic.needs_local_scope
 def lissp(_line, cell, local_ns):
