@@ -15,7 +15,9 @@ When written mostly using Python's literal notation,
 this is called readerless mode.
 
 You can use
-`eval(hissp.readerless(form, ns=globals()))`
+```python
+eval(hissp.readerless(form, ns=globals()))
+```
 to evaluate a single Hissp form.
 The `ns` argument is optional,
 but setting it to the `globals()` like this allows Python and Hissp to share global definitions.
