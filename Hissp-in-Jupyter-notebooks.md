@@ -1,5 +1,7 @@
 Hissp's incremental, REPL-driven approach makes it a good fit for the notebook format.
 
+There are a number of ways to run Hissp in IPython.
+
 ## REPL Inputs
 
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
@@ -9,12 +11,31 @@ The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompt start
 ## Readerless Mode
 
 Hissp code is Python data.
-It can be written using Python's literal notation.
-You can use
-`eval(hissp.readerless(form))`
-to evaluate a single Hissp form.
+When written mostly using Python's literal notation,
+this is called readerless mode.
 
-## Cell Magic
+You can use
+`eval(hissp.readerless(form, ns=globals()))`
+to evaluate a single Hissp form.
+The `ns` argument is optional,
+but setting it to the `globals()` like this allows Python and Hissp to share global definitions.
+If you don't set a namespace at all,
+`readerless()` will make an empty one every time,
+so Hissp won't be able to use previous global definitions either.
+
+An alternative is to set the compiler's `NS` context variable, like so:
+```python
+import hissp
+
+hissp.compiler.NS.set(globals())
+```
+`readerless()` will use that when it's available and the `ns` isn't specified.
+
+## Script Magic
+
+You can run a Lissp cell via the `lissp` command-line tool as a subprocess by using the `%%script lissp` cell magic.
+
+## Custom Cell Magic
 
 Simple cell magic is fairly easy to set up in IPython. The minimal implementation of a Lissp cell would be something like the following:
 ```python
