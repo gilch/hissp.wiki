@@ -7,6 +7,24 @@ Hissp compiles to Python,
 so there are a number of ways to run Hissp in the IPython kernel,
 which can be mixed with normal Python code.
 
+### TL;DR
+
+Paste the following into an IPython cell (notebook or console):
+```python
+import hissp
+from IPython.core import magic
+
+@magic.register_cell_magic
+def lissp(_line, cell):
+    last = None
+    for form in hissp.reader.Lissp(ns=globals()).reads(cell):
+        last = eval(hissp.readerless(form, ns=globals()), globals())
+    return last
+```
+Put a `%%lissp` line at the top of any cell with Lissp code.
+
+(Obviously, imports need to be installed first to work.)
+
 ## REPL Inputs
 
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
