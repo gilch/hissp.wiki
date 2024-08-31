@@ -24,6 +24,7 @@ but setting it to the `globals()` like this allows Python and Hissp to share glo
 If you don't set a namespace at all,
 `readerless()` will make an empty one every time,
 so Hissp won't be able to use previous global definitions either.
+### Setting NS
 
 An alternative is to set the compiler's `NS` context variable, like so:
 ```python
@@ -32,6 +33,26 @@ import hissp
 hissp.compiler.NS.set(globals())
 ```
 `readerless()` will use that when it's available and the `ns` isn't specified.
+
+### Code Wrap Magic
+
+Once defined, code wrap magic can automatically add code to cell when run.
+
+You can use this to evaluate readerless-mode code set to a magic global name
+(`form`, in this case)
+after executing the code in the cell.
+For example:
+```ipython
+%%code_wrap hissp
+__code__
+if 'form' in globals():
+    print(eval(hissp.readerless(form, ns=globals())))
+    del form
+__ret__
+```
+This version doesn't do anything if `form` isn't set,
+and unsets it after use.
+
 
 ## Script Magic
 
