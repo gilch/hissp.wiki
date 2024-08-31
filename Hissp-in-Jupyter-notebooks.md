@@ -12,7 +12,7 @@ which can be mixed with normal Python code.
 Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
-@magic.register_cell_magic
+@magic.register_cell_magic  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 def lissp(_,C,n=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(ns=n).reads(C),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
