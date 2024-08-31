@@ -53,6 +53,11 @@ __ret__
 This version doesn't do anything if `FORM` isn't set,
 and unsets it after use.
 
+Usage:
+```python
+FORM = ('print',('quote','Hello, World!',),)
+```
+
 ### Multiple Readerless Forms
 
 Multiple forms can be wrapped in a `progn`
@@ -63,7 +68,7 @@ so any macro defined here won't take effect until the next top-level form,
 since the entire form has already been compiled by the time the macro is defined.
 
 Calling `readerless()` in a loop works,
-but a compiler instance can already process an iterable of forms.
+but a compiler instance can already process an iterable of forms:
 ```python
 hissp.Compiler(ns=globals()).compile(forms)
 ```
