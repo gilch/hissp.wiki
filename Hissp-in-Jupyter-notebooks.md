@@ -11,19 +11,11 @@ which can be mixed with normal Python code.
 
 Paste the following into an IPython cell (notebook or console):
 ```python
-import hissp
-from IPython.core import magic
-
+from functools import reduce;import hissp;from IPython.core import magic
 @magic.register_cell_magic
-def lissp(_line, cell):
-    last = None
-    for form in hissp.reader.Lissp(ns=globals()).reads(cell):
-        last = eval(hissp.readerless(form, ns=globals()), globals())
-    return last
+def lissp(_,C,n=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(ns=n).reads(C),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code.
-
-(Obviously, imports need to be installed first to work.)
 
 ## REPL Inputs
 
