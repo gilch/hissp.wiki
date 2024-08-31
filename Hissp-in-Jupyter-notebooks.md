@@ -118,11 +118,9 @@ The above implementation always outputs `None`, which will not be shown.
 While it's easy to explicitly `print()` any results you want to see,
 Jupyter notebook cells also have the concept of an output value,
 and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
-These are called "rich outputs".
+These are called [rich outputs](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#rich-outputs).
 Call `IPython.display.display()` instead of `print()` to display a rich output,
 even if it's not the result of the cell.
-
-***
 
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
@@ -138,7 +136,7 @@ from IPython.core import magic
 @magic.register_cell_magic
 def lissp(_line, cell):
     for form in hissp.reader.Lissp(ns=globals()).reads(cell):
-        last = eval(hissp.compiler.readerless(form, ns=globals()))
+        last = eval(hissp.readerless(form, ns=globals()), globals())
     return last
 ```
 Here, we're reading one top-level form at a time into Hissp,
@@ -151,3 +149,24 @@ but Hissp normally compiles to expressions anyway.
 If you need a statement for some reason,
 you can't simply inject one at the top level as usual.
 Instead, use a Python cell or call `exec()` yourself in the `%%lissp` cell.
+
+Also note that both the reader and compiler need the same `ns` argument.
+`eval` needs it as well, but it defaults to `globals()` if not specified via argument.
+If you need them to use some other namespace, don't omit it.
+
+### Packaging a Custom Magic
+
+See [Defining custom magics](https://ipython.readthedocs.io/en/stable/config/custommagics.html#defining-custom-magics) in the IPython docs.
+Note the recommendation about using `%load_ext` rather than registering magics on import directly with the decorator.
+
+A magic defined outside the notebook can't simply use `globals()`,
+as that refers to the defining module's, not the calling module's.
+
+Do this instead:
+```
+@magic.needs_local_scope
+def lissp(_line, cell, *, local_ns):
+    for form in hissp.reader.Lissp(ns=local_ns).reads(cell):
+        last = eval(hissp.readerless(form, ns=local_ns), local_ns)
+    return last
+```
