@@ -83,6 +83,11 @@ Notice the `ns` argument.
 ## Script Magic
 
 You can run a Lissp cell via the `lissp` command-line tool as a subprocess by using the `%%script lissp` cell magic.
+Globals won't be shared this way,
+but you can see the output.
+
+You can save the output or run the subprocess in the background and get it through a pipe.
+See the `%%script` documentation for how.
 
 ## Custom Cell Magic
 
