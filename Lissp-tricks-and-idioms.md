@@ -16,7 +16,9 @@ not(
 ```
  The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless, these are just `str` atoms.)
 
-This works in the invocation position only, because these are operators, not first-class function objects. You can think of them like special forms instead (although the compiler really isn't treating them specially).  Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`, respectively) in higher-order functions instead.
+This works in the invocation position only, because these are operators, not first-class function objects. You can think of them like special forms instead (although the compiler really isn't treating them specially).
+
+Operators aren't valid as arguments in Python. Use the `operator.` equivalents (`not_`, `pos`, `neg`, and `invert`, respectively) in higher-order functions instead.
 
 You can also make a tuple display (full interpolation) by using `(||`, `||)` brackets. This almost looks like read syntax, but the equivalent readerless using empty `str` atoms works too. 
 ```racket
@@ -32,7 +34,7 @@ You can also make a tuple display (full interpolation) by using `(||`, `||)` bra
   )
 # => (0, 'a', 'b')
 ```
-Again, not a true special form, because Hissp is not treating this specially. It's compiling like a normal function call, but the function's name happens to be empty. In Python, that looks like a tuple. The trailing `||` is compiling like a normal positional argument, which again, happens to be empty. You only need that to add the trailing comma, which Hissp wouldn't bother including otherwise (and the unary operator trick wouldn't work if it did). Python doesn't need the trailing comma either, unless the tuple happens to be made with a single argument. If you forget it, it's not a syntax error, but the result may not be a tuple either (`(|| 1)` is an int, but `(|| 1 ||)` is a tuple).
+Again, not a true special form, because Hissp is not treating this specially. It's compiling like a normal function call, but the function's name happens to be empty. In Python, that looks like a tuple. The trailing `||` is compiling like a normal positional argument, which again, happens to be empty. You only need that to add the trailing comma, which Hissp wouldn't bother including otherwise (and the unary operator trick wouldn't work if it did). Python doesn't need the trailing comma either, unless the tuple happens to be made with a single argument. If you forget it, it's not a syntax error, but the result may not be a tuple either—`(|| 1)` is an int, but `(|| 1 ||)` is a tuple.
 
 This is a bit more of a compiler hack than the unary operators, which are better behaved (and, at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode, so it does have uses.
 
