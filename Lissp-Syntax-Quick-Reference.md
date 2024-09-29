@@ -1,3 +1,5 @@
+TODO: update terminology for new glossary
+***
 This is a condensed quick reference card or "cheat sheet". It's not intended to be an introduction and may not be comprehensible before you've [read one](https://hissp.readthedocs.io/en/latest/primer.html). See the [Lissp Whirlwind Tour](https://hissp.readthedocs.io/en/latest/lissp_whirlwind_tour.html) for more examples.
 
 ## Tuples
