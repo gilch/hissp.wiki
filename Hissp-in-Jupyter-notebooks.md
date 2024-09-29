@@ -13,7 +13,7 @@ Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
 @magic.register_cell_magic  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-def lissp(_,c,n=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(ns=n).reads(c),None)
+def lissp(_,c,d=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,n)),hissp.reader.Lissp(env=d).reads(c),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
@@ -42,23 +42,23 @@ this is called readerless mode.
 
 You can use
 ```python
-eval(hissp.readerless(form, ns=globals()))
+eval(hissp.readerless(form, env=globals()))
 ```
 to evaluate a single Hissp form.
-The `ns` argument is optional,
+The `env` argument is optional,
 but setting it to the `globals()` like this allows Python and Hissp to share global definitions.
 If you don't set a namespace at all,
 `readerless()` will make an empty one every time,
 so Hissp won't be able to use previous global definitions either.
-### Setting NS
+### Setting ENV
 
-An alternative is to set the compiler's `NS` context variable, like so:
+An alternative is to set the compiler's `ENV` context variable, like so:
 ```python
 import hissp
 
-hissp.compiler.NS.set(globals())
+hissp.compiler.ENV.set(globals())
 ```
-`readerless()` will use that when it's available and the `ns` isn't specified.
+`readerless()` will use that when it's available and the `env` isn't specified.
 
 ### Code Wrap Magic
 
@@ -72,7 +72,7 @@ For example:
 %%code_wrap hissp
 __code__
 if 'FORM' in globals():
-    display(eval(hissp.readerless(FORM, ns=globals())))
+    display(eval(hissp.readerless(FORM, env=globals())))
     del FORM
 __ret__
 ```
@@ -100,10 +100,10 @@ since the entire form has already been compiled by the time the macro is defined
 Calling `readerless()` in a loop works,
 but a compiler instance can already process an iterable of forms:
 ```python
-hissp.Compiler(ns=globals()).compile(forms)
+hissp.Compiler(env=globals()).compile(forms)
 ```
 By default, it will evaluate each before compiling the next.
-Notice the `ns` argument.
+Notice the `env` argument.
 
 ## Custom Cell Magic
 
@@ -114,7 +114,7 @@ from IPython.core import magic
 
 @magic.register_cell_magic
 def lissp(_line, cell):
-    hissp.reader.Lissp(ns=globals(), evaluate=True).compile(cell)
+    hissp.reader.Lissp(env=globals(), evaluate=True).compile(cell)
 ```
 Once evaluated in a cell, you can begin any cell with a `%%lissp` line and it will run the rest like a Lissp module.
 The use of the `globals()` namespace means that global definitions are shared between the Lissp and Python cells.
@@ -143,8 +143,8 @@ from IPython.core import magic
 @magic.register_cell_magic
 def lissp(_line, cell):
     last = None
-    for form in hissp.reader.Lissp(ns=globals()).reads(cell):
-        last = eval(hissp.readerless(form, ns=globals()), globals())
+    for form in hissp.reader.Lissp(env=globals()).reads(cell):
+        last = eval(hissp.readerless(form, env=globals()), globals())
     return last
 ```
 Here, we're reading one top-level form at a time into Hissp,
@@ -158,7 +158,7 @@ If you need a statement for some reason,
 you can't simply inject one at the top level as usual.
 Instead, use a Python cell or call `exec()` yourself in the `%%lissp` cell.
 
-Also note that both the reader and compiler need the same `ns` argument.
+Also note that both the reader and compiler need the same `env` argument.
 `eval` needs it as well, but it defaults to `globals()` if not specified via argument.
 If you need them to use some other namespace, don't omit it.
 
@@ -171,9 +171,9 @@ A magic defined outside the notebook can't simply use `globals()`,
 as that refers to the defining module's, not the calling module's. Do this instead:
 ```python
 @magic.needs_local_scope
-def lissp(_line, cell, local_ns):
+def lissp(_line, cell, local_env):
     last = None
-    for form in hissp.reader.Lissp(ns=local_ns).reads(cell):
-        last = eval(hissp.readerless(form, ns=local_ns), local_ns)
+    for form in hissp.reader.Lissp(env=local_env).reads(cell):
+        last = eval(hissp.readerless(form, env=local_env), local_env)
     return last
 ```
