@@ -216,10 +216,9 @@ shows its compilation without evaluating it.
 If you find yourself doing this often enough,
 it might be worth another cell magic:
 ```python
-import sys
-
 @magic.register_cell_magic
 def lisspy(_line, cell):
+    import sys
     last = None
     for form in hissp.reader.Lissp(env=globals()).reads(cell):
         python = hissp.readerless(form)
