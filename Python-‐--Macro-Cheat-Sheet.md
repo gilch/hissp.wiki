@@ -10,7 +10,7 @@ Python Statement | Alternatives
 `return` | Not required. Rewrite to tail position.
 `raise` | `throw`
 `from` (in `raise`) | `throw-from`
-`break` (in `for`) | truthy in `any-map` or `any*map`
+`break` (in `for`) | truthy tail in `any-map` or `any*map` (rewrite to tail position)
 `break` (in `while`) | predicate in `takewhile`, don't continue in `recur-from` or `Ensue`
 `continue` | Not required. Rewrite to tail position.
 `import foo` | `.#"import foo"` (at top level), `foo.` (module handle)
