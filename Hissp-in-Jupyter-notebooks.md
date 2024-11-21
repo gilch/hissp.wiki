@@ -222,8 +222,9 @@ import sys
 def lisspy(_line, cell):
     last = None
     for form in hissp.reader.Lissp(env=globals()).reads(cell):
-        print(hissp.readerless(form), file=sys.stderr)
-        last = hissp.evaluate(form)
+        python = hissp.readerless(form)
+        print(python, file=sys.stderr)
+        last = eval(python)
     return last
 ```
 Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Python compilation as well.
