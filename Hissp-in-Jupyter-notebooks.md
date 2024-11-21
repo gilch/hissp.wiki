@@ -17,7 +17,8 @@ def lissp(_,c,d=globals()):return reduce(lambda _,x:hissp.evaluate(x,d),hissp.re
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
-You might want to start with
+If you don't have a better idea,
+start with the prelude:
 ```
 %%lissp
 hissp..prelude#:
