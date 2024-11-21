@@ -2,7 +2,7 @@ This page collects tricks and idioms learned from experience that may not be obv
 
 ## libraries
 
-Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a more powerful macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring `let`.
+Hissp is designed to be standalone, requiring only Python itself and its standard library to run its compiled output. If you don't need this feature, it can be really helpful to install a few functional libraries like [`toolz`](https://github.com/pytoolz/toolz/) and [`pyrsistent`](https://pypi.org/project/pyrsistent/) for a more Clojure-like experience. [Hebigo](https://github.com/gilch/hebigo) also has a macro suite, which is compatible with Lissp. It implements equivalents of most Python statements and a Clojure-style destructuring `let`.
 
 ## pseudo special forms
 
@@ -62,7 +62,7 @@ The prompt in Clojure's REPL shows the current ns. LisspREPL doesn't, but a long
 
 ### reloading modules
 
-Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ 'foo)`. The convenience tag `hissp..refresh#foo.` will do both. If you're playing with individual forms in your editor, you can usually just paste new versions into the subREPL without recompiling the whole file. `hissp..refresh#` doesn't work on the main module (which would have side effects, and may not have a corresponding compiled Python file anyway), but in a subREPL, you can use `hissp..refresh#:` as a shorthand to refresh the current module.
+Reload a module using `(importlib..reload foo.)`. If it's a Lissp module you've been editing, you'll probably want to recompile it first, so `(hissp..transpile __package__ 'foo)`. The convenience tag `hissp..refresh#'foo` will do both. If you're playing with individual forms in your editor, you can usually just paste new versions into the subREPL without recompiling the whole file. `hissp..refresh#` doesn't work on the main module (which would have side effects, and may not have a corresponding compiled Python file anyway), but in a subREPL, you can use `hissp..refresh#:` as a shorthand to refresh the current module.
 
 Reloading runs the module code again, but it doesn't clear the module dict first (and doesn't replace it either). `defonce` is made to take advantage of this. Resources you don't want reloaded can be preserved until you explicitly delete them with e.g., `(del foo)`. You can also keep utility code in a `_#` comment so it won't load with the module and then paste into the REPL as needed. The `_#` can be on its own line, and it can discard a following tuple and everything inside it.
 
@@ -90,22 +90,17 @@ Even without the prelude, it's still possible to use the other bundled macros vi
 
 The qualifiers can be abbreviated using `alias`, e.g., with
 ```
-hissp..alias#-
+hissp..alias#H hissp.
 ```
-at the top of your Lissp module, you can use any of the bundled macros with a `-#`. Reader macros are also available by passing extras to the alias, so examples might look like `-##b|bytes|`, or `(-#define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
-
-You can add aliases for other qualifiers with a second argument
-```
-hissp..alias## np numpy. ; Makes an np# tag.
-```
+at the top of your Lissp module, you can use any of the bundled macros with an `H#:`. With the `:`, an alias tag looks the name up in the module's `_macro_` namespace. Reader macros are also available by passing additional arguments to the alias tag, so examples might look like `H##:b"bytes"`, or `(H#:define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
 
 ### prelude ns
 
 `prelude` operates via an `exec` call and takes an optional `ns` argument, which defaults to the globals, and is passed to `exec`, but could be some other dict. This makes it possible to pick out something without otherwise affecting the current namespace, e.g.,
 ```
-(-#let (ns (dict)
-        ks '(engarde enter Ensue))
-  (-#prelude ns)
+(H#:let (ns (dict)
+         ks '(engarde enter Ensue))
+  H##prelude ns
   (.update (globals) (zip ks (map ns.get ks))))
 ```
 Alternatively, a project with multiple modules need only expand it in one and the others can import things from there.
@@ -114,7 +109,7 @@ Alternatively, a project with multiple modules need only expand it in one and th
 
 The bundled `O#` `X#` `XY#` `XYZ#` and `XYZW#` are shorthand for making lambdas with 0-4 positional arguments, which are very common.
 These are often combined with a `||` injection to make a function from a Python expression.
-`en#X#` makes a variadic lambda.
+`en#X#` makes a variadic lambda. `&#` makes a `functools.partial`.
 
 The `lambda` special form is often written with a symbol in place of a parameter tuple. This is like using the individual characters as positional arguments. Beware of munging; a single character can expand to a much longer munged name. A single colon (the empty control word) can also be used in place of an empty tuple, which is equivalent to `(:)`. `O#` is commonly used instead when available, unless it would be used on a `progn` form.
 
@@ -122,7 +117,7 @@ The `lambda` special form is often written with a symbol in place of a parameter
 
 The `python` command has many more options than `lissp`. You can still use these by running `python -m hissp` instead of `lissp`.
 
-For example, `python -O -m hissp -c "(assure 0 bool)"` wouldn't raise an `AssertionError`, but `lissp -c "(assure 0 bool)"` would.
+For example, `python -O -m hissp -c "(assure 0 truth)"` wouldn't raise an `AssertionError`, but `lissp -c "(assure 0 truth)"` would.
 
 ### starting the REPL with the prelude
 
