@@ -17,6 +17,12 @@ def lissp(_,c,d=globals()):return reduce(lambda _,x:hissp.evaluate(x,d),hissp.re
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
+You might want to start with
+```
+%%lissp
+hissp..prelude#:
+```
+
 ## REPL Inputs
 
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
@@ -159,4 +165,32 @@ def lissp(_line, cell, local_env):
     for form in hissp.reader.Lissp(env=local_env).reads(cell):
         last = hissp.evaluate(form, local_env)
     return last
+```
+
+### Getting the Bundled Goodies
+Two main options:
+```
+%%lissp
+hissp..prelude#:
+```
+or
+```
+%%lissp
+hissp..alias##H hissp.
+```
+The prelude will dump a lot of things into the global environment.
+The alias is a bit cleaner but lacks the `en`- helpers and the `H#` tag.
+
+You can still dump the helpers somewhere else after aliasing:
+```
+%%lissp
+(H#:define helpers (dict))
+H##prelude helpers
+```
+
+An intermediate option (the REPL's default for `__main__`)
+is to only copy the `_macro_` namespace:
+```
+%%lissp
+(.update (globals) : _macro_ (copy..copy hissp.._macro_))
 ```
