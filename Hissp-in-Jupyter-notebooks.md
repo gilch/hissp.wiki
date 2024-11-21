@@ -180,7 +180,11 @@ or
 hissp..alias##H hissp.
 ```
 The prelude will dump a lot of things into the global environment.
-The alias is a bit cleaner but lacks the `en`- helpers and the `H#` tag.
+This is not usually a concern in a notebook environment,
+which is typically not meant to be a module imported elsewhere.
+IPython itself adds various things.
+
+The alias approach is a bit cleaner but lacks the `en`- helpers and the `H#` tag.
 
 You can still dump the helpers somewhere else after aliasing:
 ```
@@ -195,3 +199,5 @@ is to only copy the `_macro_` namespace:
 %%lissp
 (.update (globals) : _macro_ (copy..copy hissp.._macro_))
 ```
+This won't add anything to the global namespace besides `_macro_`,
+but still allows the use of the bundled macros unqualified.
