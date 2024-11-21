@@ -1,9 +1,9 @@
 ## docstrings
-* Lambda forms don't have docstrings (because Python lambdas don't either). You'd need to set the `.__doc__` attribute. Use `defun` or (or `fun`) instead.
+* Lambda forms don't have docstrings (because Python lambdas don't either). You'd need to set the `.__doc__` attribute. Use `defun` (or `fun`) instead.
 * `deftypeonce` has no special case for docstrings. Set the `.__doc__` attribute if you want one. `(define Foo.__doc__ "a docstring")` works, or use something like `X#(attach X : __doc__ "a docstring")` as a decorator.
 * Module-level docstrings work the same as Python: if the first top-level statement is a string literal, it's the module's docstring. Anything that Hissp would compile to that works. Setting the `__doc__` global also works and may be more useful for metaprogramming because it doesn't have to come first in the compiled output, although it's best if the docstring is easy to find in the source code as well.
 
-Hebigo's class and function macros are more advanced. They work more like Python's statements and may include docstrings.
+Hebigo's class and function macros are designed to work more like Python's statements and may include docstrings.
 
 ## munging
 Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can use a `||` token or inject (`.#`) any read-time string expression.
@@ -21,19 +21,27 @@ This is surprising if you expect Lissp `""` tokens to represent themselves like 
 Control word tokens read as `str` atoms that happen to begin with `:`, which can be meaningful at the Hissp level in certain contexts. If you're used to keywords in Common Lisp, you might expect something like `:|foo bar|` to work, since the `||` just `\`-escape characters in a range. But in Lissp, `||` are delimiters, like `""`, so the whole fragment must begin and end with them. Therefore, correct equivalent spellings in Lissp would be `|:foo bar|` or `:foo\ bar`, which would each read as a `':foo bar'` `str` atom.
 
 ## subscription tag
-The `[#` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` atom to do it. This makes it a poor choice for expressions containing Python string literals or munged symbols.
+The `[##` reader macro is optimized for numeric indexing and slicing. It works well. Although it's possible to write any Python code that begins with that prefix, it has to demunge a single `str` atom to do it. This makes it a poor choice for expressions containing Python string literals or munged symbols.
 
-E.g., `[#'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. Correct spellings include `[#\'foo']` or `[#|'foo']|`, which tokenize properly. While acceptable style, a `get#"foo"` may be more natural in this case.
+E.g., `[##'foo']` seems natural, but tokenizes as the macro `[#`, the macro `'`, and an atom `foo']`. Correct spellings include `[##\'foo']` or `[##|'foo']|`, which tokenize properly. While acceptable style, a `!##"foo"` may be more natural in this case.
 
-Similarly, most Python identifiers work, but something like `[#+]` would result in invalid Python, even if `+` is defined in scope. You'd instead have to use the munged name, like `[#QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#QzPLUSQzLOWxLINE_]`. The `QzPLUS` isn't recognized as a munged name, the `QzLOWxLINE_` demunges to `_`, and demunging is not recursive, so this results in the desired `QzPLUS_` identifier.
+Similarly, most Python identifiers work, but something like `[##+]` would result in invalid Python, even if `+` is defined in scope. You'd instead have to use the munged name, like `[##QzPLUS_]`, but even that doesn't work because there's a demunging step, which takes us back to where we started. Instead, a correct spelling double-munges, like `[#QzPLUSQzLOWxLINE_]`. The `QzPLUS` isn't recognized as a munged name, the `QzLOWxLINE_` demunges to `_`, and demunging is not recursive, so this results in the desired `QzPLUS_` identifier.
 
-Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `get#+` instead. You can also use the `slice` builtin and `->` if you need chained lookups.
+Don't do this. You almost never have to write munged names yourself, and certainly writing a double-munged name is a bad sign. They're meant to be human-readable, but aren't intended to be human-written. Use something like `!##+` instead. You can also use the `slice` builtin and `->` if you need chained lookups.
 
-## -> get#
-A `->` is smart enough to wrap non-tuple arguments in a tuple. However, a common need is something like `get#foo`. While this doesn't look like a tuple, at macro expansion time, it is, because it's reader shorthand for `(operator..itemgetter foo)`, which is what the `->` macro sees. You need to double wrap it: `(-> spam (get#foo))`, or it will expand to `(operator..itemgetter spam foo)` instead, which means something else.
+## lookup tags in `-<>>` 
+The single-argument forms of `!#`, `@#`, and `[#` were designed to write incomplete code that works in `->`, not a `-<>>`.
+In a `-<>>` context, use the normal two-argument form with an explicit `:<>` argument instead.
+
+Similarly, nesting a `-<>>` inside `->` to move the thread point for one step just works,
+but to do the reverse,
+you'd need to use an explicit `:<>` as the first argument to `->`.
+Although this kind of thing could happen in macro expansions,
+it usually doesn't make sense to write it this way yourself for only one step,
+because we could use `:<>` directly instead.
 
 ## pickles
-Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macroexpansion.
+Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macro expansion.
 
 If your use case allows adding dependencies and you need Hissp to be able to pickle more types, consider adding [Dill](https://pypi.org/project/dill/). You can use
 ```racket
@@ -41,7 +49,7 @@ If your use case allows adding dependencies and you need Hissp to be able to pic
 ```
 or (in Python)
 ```python
-import dill, hissp.compiler; hissp.compiler.pickle = dill
+import dill, hissp; hissp.compiler.pickle = dill
 ```
 to enable Dill in the compiler.
 
@@ -65,17 +73,17 @@ You'll lose the standalone property, meaning Hissp must be installed to run the 
 Use `prelude` or `alias` instead. They don't have these problems. If you take care to copy the contents of `_macro_`, rather than the object itself, you keep modularity. The prelude does this. If you avoid crashing when `hissp` isn't installed, then you keep the standalone property. The prelude also does this. So a proper full `_macro_` import might look something like,
 ```racket
 (hissp.._macro_.when (importlib.util..find_spec 'hissp)
-  (.update (globals) : _macro_ (types..SimpleNamespace : :** (vars hissp.._macro_))))
+  (.update (globals) : _macro_ (copy..copy hissp.._macro_)))
 ```
 The above is only for illustration. You wouldn't write it this way yourself (although you might write a custom prelude that expands to something like it). A more idiomatic approach would be to inject, which simplifies things.
 ```racket
-.#(.update (globals) : _macro_ (types..SimpleNamespace : :** (vars hissp.._macro_)))
+.#(.update (globals) : _macro_ (copy..copy hissp.._macro_))
 ```
 Beware of side effects in injections, but this would at least be idempotent. `.update` always returns `None`, so nothing gets compiled in and nothing happens at run time, but the macros do get added as a side effect of the form being read, making them available during compilation.
 
 For sharing macros among your own modules in a larger project, you probably just want `alias`, but it is possible to use the fully-qualified names to pick out individual macro functions and `attach` them to your module's `_macro_` object.
 
-## reader macro tags _end_ in `#`
+## reader tags _end_ in `#`
 
 E.g. `_#` discards in Lissp, but `#_` discards in EDN and Clojure.
 
@@ -85,7 +93,7 @@ Typically, in other Lisps, reader macros use a leading dispatch character, (e.g.
 
 These are unlikely to cause problems but should be noted somewhere.
 
-The `_macro_` namespace should only contain the callable objects used in macroexpansion. If you set an attribute of `_macro_` to `None` and try to expand it as a macro, the compiler will act as if it's not there and compile it like a function call instead. Setting the attribute to any other non-callable will crash when the compiler tries to call it.
+The `_macro_` namespace should only contain the callable objects used in macro expansion. If you set an attribute of `_macro_` to `None` and try to expand it as a macro, the compiler will act as if it's not there and compile it like a function call instead. Setting the attribute to any other non-callable will crash when the compiler tries to call it.
 
 Most namespace types you'd make a `_macro_` with aren't clean to start with, including the `types.SimpleNamespace` used by `prelude` and `defmacro`. They have dunder names like `__doc__` or `__class__`, etc. If you attempt to call any of these names, even if there's a callable local in scope, macro invocations take precedence, and the compiler will try to call these objects when compiling your code. Fortunately, this means the mistake would be caught early in most cases, because calling a non-callable would immediately crash.
 
