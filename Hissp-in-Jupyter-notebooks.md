@@ -138,7 +138,7 @@ def lissp(_line, cell):
     return last
 ```
 Here, we're reading one top-level form at a time into Hissp,
-which we compile and evaluate individually.
+which we evaluate individually.
 If you want to suppress a verbose output, add a `None` as the last form of the cell.
 
 Note the use of `hissp.evaluate()` rather than `hissp.execute()`.
