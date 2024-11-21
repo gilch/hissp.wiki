@@ -13,7 +13,7 @@ Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
 @magic.register_cell_magic  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-def lissp(_,c,d=globals()):return reduce(lambda _,x:eval(hissp.compiler.readerless(x,d)),hissp.reader.Lissp(env=d).reads(c),None)
+def lissp(_,c,d=globals()):return reduce(lambda _,x:hissp.evaluate(x,d),hissp.reader.Lissp(env=d).reads(c),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
@@ -38,33 +38,26 @@ See the [`%%script` documentation](https://ipython.readthedocs.io/en/stable/inte
 
 Hissp code is Python data.
 When written mostly using Python's literal notation,
-this is called readerless mode.
+this is called _readerless mode_.
 
-You can use
-```python
-eval(hissp.readerless(form, env=globals()))
-```
-to evaluate a single Hissp form.
-The `env` argument is optional,
-but setting it to the `globals()` like this allows Python and Hissp to share global definitions.
-If you don't set a namespace at all,
-`readerless()` will make an empty one every time,
-so Hissp won't be able to use previous global definitions either.
-### Setting ENV
+You can use `hissp.execute()` to run Hissp forms in sequence.
 
-An alternative is to set the compiler's `ENV` context variable, like so:
-```python
-import hissp
+This also returns their Python compilation as a string.
+You can suppress a return value in IPython by appending a semicolon,
+or by using some other final statement (like `None`) in the same cell.
 
-hissp.compiler.ENV.set(globals())
-```
-`readerless()` will use that when it's available and the `env` isn't specified.
+While it's easy to explicitly `print()` any results you want to see,
+Jupyter notebook cells also have the concept of an output value,
+and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
+These are called [rich outputs](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#rich-outputs).
+Call `IPython.display.display()` instead of `print()` to display a rich output,
+even if it's not the result of the cell.
 
 ### Code Wrap Magic
 
 Once defined, code wrap magic can automatically add to a cell's code before running it.
 
-You can use this to evaluate readerless-mode code set to a magic global name
+You can use this to evaluate a readerless-mode form set to a magic global name
 (`FORM`, in this case)
 after executing the code in the cell.
 For example:
@@ -72,20 +65,24 @@ For example:
 %%code_wrap hissp
 __code__
 if 'FORM' in globals():
-    display(eval(hissp.readerless(FORM, env=globals())))
+    display(hissp.evaluate(FORM))  # from IPython.display
     del FORM
 __ret__
 ```
 This version doesn't do anything if `FORM` isn't set,
 and unsets it after use.
-While omitted for simplicity, it also requires the following imports:
-```python
-import hissp
-from IPython.display import display
-```
+Unlike `hissp.execute()`,
+`hissp.evaluate()` can only evaluate a single form,
+but its return value will be the result of evaluating the form,
+rather than the compilation of the forms,
+so we can `display()` it.
+
 Example usage:
 ```python
-FORM = ('print',('quote','Hello, World!',),)
+FORM = ('operator..add',1,2,)
+```
+```
+3
 ```
 
 ### Multiple Readerless Forms
@@ -97,13 +94,7 @@ The disadvantage of this approach is that top-level forms are compiled in one sh
 so any macro defined here won't take effect until the next top-level form,
 since the entire form has already been compiled by the time the macro is defined.
 
-Calling `readerless()` in a loop works,
-but a compiler instance can already process an iterable of forms:
-```python
-hissp.Compiler(env=globals()).compile(forms)
-```
-By default, it will evaluate each before compiling the next.
-Notice the `env` argument.
+But one can use multiple cells if that matters.
 
 ## Custom Cell Magic
 
@@ -121,14 +112,6 @@ The use of the `globals()` namespace means that global definitions are shared be
 
 ### Getting Results
 
-The above implementation always outputs `None`, which will not be shown.
-While it's easy to explicitly `print()` any results you want to see,
-Jupyter notebook cells also have the concept of an output value,
-and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
-These are called [rich outputs](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#rich-outputs).
-Call `IPython.display.display()` instead of `print()` to display a rich output,
-even if it's not the result of the cell.
-
 IPython cell magic definitions can have a return value,
 which becomes the result of the cell.
 You're free to compute this in any way from the globals or the `line` or `cell` text.
@@ -144,22 +127,22 @@ from IPython.core import magic
 def lissp(_line, cell):
     last = None
     for form in hissp.reader.Lissp(env=globals()).reads(cell):
-        last = eval(hissp.readerless(form, env=globals()), globals())
+        last = hissp.evaluate(form)
     return last
 ```
 Here, we're reading one top-level form at a time into Hissp,
 which we compile and evaluate individually.
 If you want to suppress a verbose output, add a `None` as the last form of the cell.
 
-Note the use of `eval()` rather than `exec()`.
+Note the use of `hissp.evaluate()` rather than `hissp.execute()`.
 This means you can't compile anything to a statement and expect it to work,
 but Hissp normally compiles to expressions anyway.
 If you need a statement for some reason,
 you can't simply inject one at the top level as usual.
 Instead, use a Python cell or call `exec()` yourself in the `%%lissp` cell.
 
-Also note that both the reader and compiler need the same `env` argument.
-`eval` needs it as well, but it defaults to `globals()` if not specified via argument.
+Also note that the reader needs the `env` argument.
+`hissp.evaluate()` has it as well, but it defaults to `globals()` if not specified via argument.
 If you need them to use some other namespace, don't omit it.
 
 ### Packaging a Custom Magic
@@ -174,6 +157,6 @@ as that refers to the defining module's, not the calling module's. Do this inste
 def lissp(_line, cell, local_env):
     last = None
     for form in hissp.reader.Lissp(env=local_env).reads(cell):
-        last = eval(hissp.readerless(form, env=local_env), local_env)
+        last = hissp.evaluate(form, local_env)
     return last
 ```
