@@ -7,6 +7,7 @@ Python Statement | Alternatives
 `+=`, etc. (augmented assignments) | `zap!`, `zap@`
 `pass` | Not required. `None`, `()`, empty body.
 `del` | `del` (at top level), `delitem`, `delattr`
+`return` | Not required. Rewrite to tail position.
 `raise` | `throw`
 `from` (in `raise`) | `throw-from`
 `break` (in `for`) | truthy in `any-map` or `any*map`
