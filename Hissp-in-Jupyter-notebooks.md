@@ -169,6 +169,7 @@ def lissp(_line, cell, local_env):
 ```
 
 ### Getting the Bundled Goodies
+
 Two main options:
 ```
 %%lissp
@@ -201,3 +202,28 @@ is to only copy the `_macro_` namespace:
 ```
 This won't add anything to the global namespace besides `_macro_`,
 but still allows the use of the bundled macros unqualified.
+
+### Debugging Compilation
+
+Unlike the REPL, this cell magic doesn't show the Python compilation,
+although it may show up in tracebacks when an exception is raised.
+
+You can display the Hissp form resulting from a Lissp expression by quoting it.
+Applying `pprint..pp` to a complex form can make it easier to read.
+Applying `hissp..readerless` to the form (the quoted Lissp expression)
+shows its compilation without evaluating it.
+
+If you find yourself doing this often enough,
+it might be worth another cell magic:
+```python
+import sys
+
+@magic.register_cell_magic
+def lisspy(_line, cell):
+    last = None
+    for form in hissp.reader.Lissp(env=globals()).reads(cell):
+        print(hissp.readerless(form), file=sys.stderr)
+        last = hissp.evaluate(form)
+    return last
+```
+Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Python compilation as well.
