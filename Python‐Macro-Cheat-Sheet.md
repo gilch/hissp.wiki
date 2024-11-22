@@ -2,7 +2,7 @@ Python Statement | Alternatives
 --|--
 (expression statements) | `progn`, many macros with a `body` arg
 `=` (simple assignments) | `let` (locals), `define`
-`foo = bar =` (chained assignments) | `set@`, `set!`
+`foo = bar =` (chained assigns) | `set@`, `set!`
 `foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
 `+=`, etc. (augmented assignments) | `zap!`, `zap@`
 `pass` | Not required. `None`, `()`, empty body.
