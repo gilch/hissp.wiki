@@ -3,8 +3,7 @@ Clojure Special Forms | Alternatives
 `def` | `define`
 `if` | `if-else`/`when`
 `do` | `progn`
-`let*` | `let`
-`let` | `let*from` (simple destructuring and self-shadowing), `destruct->` (full destructuring)
+`let*` | `let*from` (does simple destructuring and self-shadowing), 
 `letfn` | `my#`. Maybe `type`.
 `quote` | Same: `quote`/`'`.
 `var` | `proxy#`, See also: `defvar`, `contextvars`.
@@ -37,4 +36,8 @@ Clojure Macros | Alternatives
 `definline` | ??? ("Experimental" in Clojure?)
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
-`defmethod`/`defmulti` | ... TODO: finish table.
+`defmethod`/`defmulti` | 
+
+`let` | `destruct->` (full destructuring)
+
+TODO: finish table.
