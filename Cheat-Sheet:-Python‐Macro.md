@@ -1,4 +1,4 @@
-This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs. Not all alternatives are macros. Not all macros are listed, only those that correspond to Python language features.
+This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Python. Not all alternatives are macros. Not all macros are listed, only those that correspond to Python language features.
 
 Python Statement | Alternatives
 --|--
