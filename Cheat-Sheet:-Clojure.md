@@ -10,7 +10,7 @@ Clojure Special Forms | Alternatives
 `let*` | `let*from` (does simple destructuring and self-shadowing), 
 `letfn` | `my#`. Maybe `type`.
 `quote` | Same: `quote`/`'`.
-`var` | `proxy#`, See also: `defvar`, `contextvars`.
+`var` | `proxy#`. See also: `defvar`, `contextvars`.
 `fn` | `lambda`, `fun`
 `loop`/`recur` | `loop-from`/`recur-from`
 `set!` | `set!` (items), `set@` (attributes)
@@ -114,7 +114,7 @@ Clojure Special Reader Syntax | Alternatives
 `^` | `__annotations__` (for functions). `attach` (only compatible types). `weakref..WeakKeyDictionary` (only compatible types). Maybe `mk#Mock`.
 `#{`-`}` | `(#`-`)`
 `#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` allows strings arguments and caches their patterns automatically.
-`#'` | `proxy#`, See also: `defvar`, `contextvars`.
+`#'` | `proxy#`. See also: `defvar`, `contextvars`.
 `#(`-`)` | `%#` or `Xᵢ#` from the macro tutorial. See also, `O#`, `X#`, `XY#`, `XYZ#`, `XYZW#`, `en#X#`/`!##`.
 `#_` | `_#`
 ``` ` ``` | ``` ` ```
