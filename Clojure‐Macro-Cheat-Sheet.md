@@ -49,7 +49,7 @@ Clojure Macros | Alternatives
 `dosync` | No STM in Python (ClojureScript either, really). Maybe in-memory `sqlite3.`
 `dotimes` | `any-map` on a `range`
 `doto` | `doto`
-`extend-protocol` | Not applicable. Python's duck typed.
+`extend-protocol` | Not applicable, duck typing.
 `extend-type` | Maybe `register` (if using `@singledispatch`). Python classes are mutable.
 `for` | `Ensue`, probably. Also the iterator builtins and itertools (`i#`). Maybe with `my#`. Maybe `mix` on a Python comprehension.
 `future` | `concurrent.futures.`
@@ -58,7 +58,7 @@ Clojure Macros | Alternatives
 `if-let` | `my#` on `if-else` or `when`
 `if-not` | `unless`
 `if-some` | `my#` on `if-else` or `when`, with an `is not` `None` check or something.
-`import` | `define` on a module handle.
+`import` | `define` on a fully qualified name. Prefer aliases.
 `io!` | Not applicable. No STM, but see `sqlite3`.
 `lazy-cat` | `chain`, `chain#`.
 `lazy-seq` | `Ensue` (`prelude`). See also: `tee`.
@@ -67,6 +67,19 @@ Clojure Macros | Alternatives
 `memfn` | No need. Python's not Java.
 `ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
 `or` | `ors`. Python's truthiness is different from Clojure's.
-`proxy`, `proxy-super` | Not applicable. (ClojureScript either.)
-
-TODO: finish table.
+`proxy`, `proxy-super` | `type`, probably. Usually not required due to duck typing (ClojureScript either).
+`pvalues` | `concurrent.futures..map`
+`refer` | `define` on a fully qualified name. E.g., `(define _macro_.foo bar.._macro_.foo)`
+`refer-clojure` | `prelude`, or custom variants.
+`reify` | `type`, probably. Usually not required due to duck typing.
+`require` | `importlib.`, module handles, `define`, `alias`.
+`some->`/`some->>` | ???
+`sync` | No STM, but see `sqlite3.`
+`time` | `time#`, `timeit..timeit`
+`vswap!` | Not applicable. (Everything's on the heap in Python.)
+`when` | `when`
+`when-first` | Wouldn't work in Python. Iterators are mutable. Empty collections are already falsey.
+`when-let` | `my#` on `when`
+`when-not` | `unless`
+`when-some` | `my#` on `when`, with an `is not` `None` check or something.
+`while` | `takewhile`, `dropwhile`, `loop-from`, `Ensue` (`prelude`).
