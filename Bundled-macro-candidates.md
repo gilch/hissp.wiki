@@ -1,4 +1,6 @@
-See https://github.com/gilch/hissp/issues/154 for criteria. This page is mostly notes for that issue and may be out of date.
+See https://github.com/gilch/hissp/issues/154 for criteria. This page is mostly notes for that issue and is out of date.
+
+See the Cheat Sheet pages first, they're current as of Hissp v0.5.0.
 ***
 This (in-progress) page enumerates candidates for the bundled macros, and justifications for their inclusion (or exclusion).
 
