@@ -36,3 +36,26 @@ Python Statement | Alternatives
 `nonlocal` | Not applicable (locals are single assignment in standard Hissp). Use `my#` attributes instead.
 `async`/`await` | `types.coroutine` with `Ensue`
 `match` | `destruct->`, sort of. Combine with `cond`, etc. or polymorphism (e.g. `@singledispatch`).
+
+Python Expression | Alternatives
+--|--
+(literals) | Mostly the same.
+-`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@##'`, `let`, `X#X.foo`
+`b"bytes"` | `|b"bytes"|`, `b#"bytes"`, `B#|bytes|`
+`(1, 2, 3)` (simple tuples) | `'(1 2 3)`
+`('a', 'b')` (string tuples) | `'(a b)` (identifiers only), `'(|a| |b|)`
+`(x, y)` (interpolated tuples) | ``` `(,x ,y) ```, (en#tuple x y)`, `(|| x y ||)`
+`{'k': v}` (dicts) | `(dict : k v)`, `(% 'k v)`, ```(dict `((,k ,v)))```
+`[a, b, c]` (lists) | `(en#list a b c)`, `(@ a b c)`, ```(list `(,a ,b ,c))```
+`{a, b, c}` (sets) | `(en#set a b c)`, `(# a b c)`, ```(set `(,a ,b ,c))```
+`(*foo, 2)` (tuple unpacking) | ``` `(,@foo 2)```, `(en#tuple : :* foo  :? 2)`, `(|| : :* foo  :? 2  :? ||)`
+`[*foo, 2]` (list unpacking) | `(list (,@foo 2))`, `(@ :* foo 2)`
+`{*foo, 2}` (set unpacking) | `(set (,@foo 2))`, `(# :* foo 2)`
+`{**foo, 'a': 2}` (dict unpacking) | `(dict foo : a 2)` (identifier key), ```(dict `(,@(.items foo) (a 2)))```, `(% :** foo  'a 2)`
+`(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `|`...`|`/`mix` if you're desperate. `recur-from` or `Ensue` if it's too complicated.
+`yield` | `Ensue`
+`f"string{s}"` | `.format`, `|f"string{s}"|` (but expressions are in Python), `(define enjoin en#X#(.join "" (map str X)))` (`(enjoin "string"s)`), `(mix |f"string{|s|"|)`.
+(operators) | `operator.` (module handle), `op#` (alias), `prelude` (star imports). `let`, `mix`, `XY#|X*Y|`, `|X*Y|`.
+`not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
+`and`/`or` | `ands`/`ors`
+`:=` (walrus/assignment expression) | `my#`, `let`
