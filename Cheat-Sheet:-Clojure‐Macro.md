@@ -83,3 +83,13 @@ Clojure Macros | Alternatives
 `when-not` | `unless`
 `when-some` | `my#` on `when`, with an `is not` `None` check or something.
 `while` | `takewhile`, `dropwhile`, `loop-from`, `Ensue` (`prelude`).
+
+Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
+---|---
+`with-bindings` | `contextvars..copy_context.run`
+`with-in-str` | with `mk#patch` on `sys.stdin`, replaced with an `io..StringIO`.
+`with-local-vars` | `my#`
+`with-open` | with `contextlib..closing`
+`with-out-str` | with `contextlib..redirect_stdout`
+`with-precision` | with `decimal..localcontext`
+`with-redefs` | with `mk#patch`
