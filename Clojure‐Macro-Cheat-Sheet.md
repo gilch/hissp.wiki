@@ -15,7 +15,7 @@ Clojure Special Forms | Alternatives
 `try` | `engarde` (`prelude`)
 `monitor-enter`/`monitor-exit` | Maybe `enter` (`prelude`) combined with the `threading` module and locks. Not really used in "user"-level Clojure.
 
-Clojure Special Forms | Alternatives
+Clojure Macros | Alternatives
 ---|---
 `->`/`->>` | `->`/`-<>>`
 `.` | `(.bar self ...)` (methods), `foo.bar` (attribute from identifier), `@##'` (attribute lookup tag), `getattr` (builtin function)
