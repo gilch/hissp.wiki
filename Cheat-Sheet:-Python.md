@@ -67,3 +67,5 @@ Python Expression | Alternatives
 `not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
 `and`/`or` | `ands`/`ors`
 `:=` (walrus/assignment expression) | `my#`, `let`
+
+Remember, almost any Python works in `|`-`|`, even one-line statements at the top level. Double the `|` to escape. `.#` can also work on a computed Python string. There's always `exec` if you really need it, and there are appropriate (and inappropriate) uses.
