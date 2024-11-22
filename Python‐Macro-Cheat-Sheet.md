@@ -5,6 +5,8 @@ Python Statement | Alternatives
 `foo = bar =` (chained assigns) | `set@`, `set!`
 `foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
 `+=`, etc. (augmented assigns) | `zap!`, `zap@`
+`@` (decorators) | `:@##` on a `def`- macro, `zap@` afterward
+(annotations) | Mutate `__annotations__` as needed.
 `pass` | Not required. `None`, `()`, empty body.
 `del` | `del` (at top level), `delitem`, `delattr`
 `return` | Not required. Rewrite to tail position.
@@ -26,8 +28,6 @@ Python Statement | Alternatives
 `except` | `Ensue` `X` attribute, `engarde`
 `else` (in `try`) | `engarde` result as `when` or `unless` condition
 `def` | `defun`
-`@` (decorators) | `:@##` on a `def`- macro, `zap@` afterward
-(annotations) | Mutate `__annotations__` as needed.
 `class` | `type`, `types..new_class`, `deftypeonce`/`defun`/`define`, etc.
 `assert` | `assure` (also consider `avow`)
 `yield` | `Ensue` `Y` attribute
@@ -39,6 +39,7 @@ Python Statement | Alternatives
 
 Python Expression | Alternatives
 --|--
+(operators) | `operator.` (module handle), `op#` (alias), `prelude` (star imports). `let`, `mix`, `XY#\|X*Y\|`, `\|X*Y\|`.
 (literals) | Mostly the same.
 `b"bytes"` | `\|b"bytes"\|`, `b#"bytes"`, `B#\|bytes\|`
 `foo(a, b)` (calls) | `(foo a b)`
@@ -58,7 +59,6 @@ Python Expression | Alternatives
 `(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`...`\|`/`mix` if you're desperate. `recur-from` or `Ensue` if it's too complicated.
 `yield` | `Ensue`
 `f"string{s}"` | `.format`, `\|f"string{s}"\|` (but expressions are in Python), `(define enjoin en#X#(.join "" (map str X)))` (`(enjoin "string"s)`), `(mix \|f"string{\|s\|"\|)`.
-(operators) | `operator.` (module handle), `op#` (alias), `prelude` (star imports). `let`, `mix`, `XY#\|X*Y\|`, `\|X*Y\|`.
 `not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
 `and`/`or` | `ands`/`ors`
 `:=` (walrus/assignment expression) | `my#`, `let`
