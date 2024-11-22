@@ -1,3 +1,5 @@
+This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs. Not all alternatives are macros. Not all macros are listed, only those that correspond to Python language features.
+
 Python Statement | Alternatives
 --|--
 (expression statements) | `progn`, many macros with a `body` arg
@@ -5,6 +7,8 @@ Python Statement | Alternatives
 `foo = bar =` (chained assigns) | `set@`, `set!`
 `foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
 `+=`, etc. (augmented assigns) | `zap!`, `zap@`
+`foo[bar] =` (item assigns) | `set!`, `setitem`
+`foo.bar =` (attr assigns) | `set@`, `setattr`, `attach`
 `@` (decorators) | `:@##` on a `def`- macro, `zap@` afterward
 (annotations) | Mutate `__annotations__` as needed.
 `pass` | Not required. `None`, `()`, empty body.
@@ -41,6 +45,7 @@ Python Expression | Alternatives
 --|--
 (operators) | `operator.` (module handle), `op#` (alias), `prelude` (star imports). `let`, `mix`, `XY#\|X*Y\|`, `\|X*Y\|`.
 (literals) | Mostly the same.
+`foo[bar]` (subscription lookups) | `getitem`, `slice`, `!##`, `[##`
 `b"bytes"` | `\|b"bytes"\|`, `b#"bytes"`, `B#\|bytes\|`
 `foo(a, b)` (calls) | `(foo a b)`
 `foo.bar(a, b)` (method calls) | `(.bar foo a b)`
