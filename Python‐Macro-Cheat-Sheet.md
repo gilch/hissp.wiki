@@ -4,7 +4,7 @@ Python Statement | Alternatives
 `=` (simple assignments) | `let` (locals), `define`
 `foo = bar =` (chained assigns) | `set@`, `set!`
 `foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
-`+=`, etc. (augmented assignments) | `zap!`, `zap@`
+`+=`, etc. (augmented assigns) | `zap!`, `zap@`
 `pass` | Not required. `None`, `()`, empty body.
 `del` | `del` (at top level), `delitem`, `delattr`
 `return` | Not required. Rewrite to tail position.
