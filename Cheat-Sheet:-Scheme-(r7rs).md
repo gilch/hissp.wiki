@@ -39,4 +39,4 @@ Other Constructs | Alternatives
 
 Templates are pretty similar to Scheme's quasiquotation: ``` ` ```, `,`, `,@`. Beware that Lissp automatically qualifies symbols (like Clojure). We can still interpolate unqualified symbols though. `$#` does gensyms. Scheme's hygienic macros are not implemented, but we do have `defmacro`.
 
-We don't have `delay`, `force`, or `delay-force` either. Python 3 uses lazy mutable iterators pervasively. They can be split with `tee`, but the results are still mutable iterators. `functools..cache` applied to an `O#` expression might be similar to a `delay`, which we can force by calling it. We needn't bother with the cache bit when the expression is pure (and fast).
+We don't have `delay`, `force`, or `delay-force` either. Python 3 uses lazy mutable iterators pervasively. They can be split with `tee`, but the results are still mutable iterators. `ft#cache` applied to an `O#` expression might be similar to a `delay`, which we can force by calling it. We needn't bother with the cache bit when the expression is pure (and fast).
