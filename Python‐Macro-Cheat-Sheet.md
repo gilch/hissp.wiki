@@ -40,8 +40,11 @@ Python Statement | Alternatives
 Python Expression | Alternatives
 --|--
 (literals) | Mostly the same.
--`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@##'`, `let`, `X#X.foo`
 `b"bytes"` | `|b"bytes"|`, `b#"bytes"`, `B#|bytes|`
+`foo(a, b)` (calls) | `(foo a b)`
+`foo.bar(a, b)` (method calls) | `(.bar foo a b)`
+-`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@##'`, `let`, `X#X.foo`
+`lambda` | `lambda` (special form)
 `(1, 2, 3)` (simple tuples) | `'(1 2 3)`
 `('a', 'b')` (string tuples) | `'(a b)` (identifiers only), `'(|a| |b|)`
 `(x, y)` (interpolated tuples) | ``` `(,x ,y) ```, (en#tuple x y)`, `(|| x y ||)`
