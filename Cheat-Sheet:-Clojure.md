@@ -1,6 +1,6 @@
 This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Clojure. Not all alternatives are macros. Not all macros are listed, only those that correspond to Clojure features.
 
-For a more Clojure-like experience, also check out `toolz`, `pyrsistent`, and Garden of EDN.
+For a more Clojure-like experience, also check out `toolz` (core functions), `pyrsistent` (persistent data structures), and Garden of EDN.
 
 Clojure Special Forms | Alternatives
 ---|---
