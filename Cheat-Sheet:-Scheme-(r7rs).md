@@ -1,3 +1,5 @@
+This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Scheme. Not all alternatives are macros. Not all macros are listed, only those that correspond to selected Scheme features.
+
 Scheme Primitive | Alternatives
 --- | ---
 `lambda` | `lambda`
