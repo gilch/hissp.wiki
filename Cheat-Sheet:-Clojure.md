@@ -111,7 +111,7 @@ Clojure Special Reader Syntax | Alternatives
 `\space` | `"\N{space}"` (Any Unicode name, not case sensitive.)
 `;` | `;` Beware these can be arguments for tags.
 `@` | `(.get`-`)` for context vars. No STM types.
-`^` | `__annotations__` (for functions). `attach` (only compatible types). `weakref..WeakKeyDictionary` (only compatible types). Maybe `mk#Mock`.
+`^` | `__annotations__` (for classes and functions, maybe with `typing..Annotated`). `attach` (only namespace types). `weakref..WeakKeyDictionary` (Only weakref hashable types. Try Pyrsistent for more hashable collections.)
 `#{`-`}` | `(#`-`)`
 `#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` allows strings arguments and caches their patterns automatically.
 `#'` | `proxy#`. See also: `defvar`, `contextvars`.
