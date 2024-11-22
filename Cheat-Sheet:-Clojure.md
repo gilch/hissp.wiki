@@ -120,4 +120,4 @@ Clojure Special Reader Syntax | Alternatives
 ``` ` ``` | ``` ` ```
 `~` | `,` (Use an extra space or comment for grouping instead.)
 `~@` | `,@`
-`foo#` (automatic gensym) | `$#foo`. Unlike Clojure, these also work in an unquote context.
+`foo#` (auto gensym) | `$#foo`. Unlike Clojure, these also work in an unquote context.
