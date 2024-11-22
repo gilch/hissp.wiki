@@ -21,7 +21,7 @@ Clojure Macros | Alternatives
 `..` | `foo.bar.baz` (from identifier) or `->` with `@#'`, like `(-> foo @#'bar.baz)`
 `alias` | `alias`
 `amap` | `map` and `array.`
-`and` | `ands`
+`and` | `ands`. Python's truthiness is different from Clojure's.
 `areduce` | `/#`, `/XY#`, `functools..reduce`
 `as->` | `-<>>` with `:<>`. Maybe combined with `my#` or `X#` for repeats.
 `assert` | `assure`. See also: `avow`.
@@ -36,8 +36,37 @@ Clojure Macros | Alternatives
 `definline` | ??? ("Experimental" in Clojure?)
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
-`defmethod`/`defmulti` | 
-
-`let` | `destruct->` (full destructuring)
+`defmethod`/`defmulti` | `deftypeonce`/`defun`, probably. Maybe `:@##functools..singledispatch`. Not properly reloadable (but neither are Clojure multimethods).
+`defn` | `defun`
+`defn-` | `defun` and prepend an underscore to the name. Python mostly doesn't enforce privacy, but this is the convention.
+`defonce` | `defonce`
+`defprotocol` | `abc.`, probably. Python's not Java.
+`defrecord` | `deftupleonce`
+`deftype` | `deftypeonce`
+`delay` | Probably `Ensue` (`prelude`).
+`deref` | `(.get foo)`, if `foo` is a context variable.
+`doseq` | `any-map`
+`dosync` | No STM in Python (ClojureScript either, really). Maybe in-memory `sqlite3.`
+`dotimes` | `any-map` on a `range`
+`doto` | `doto`
+`extend-protocol` | Not applicable. Python's duck typed.
+`extend-type` | Maybe `register` (if using `@singledispatch`). Python classes are mutable.
+`for` | `Ensue`, probably. Also the iterator builtins and itertools (`i#`). Maybe with `my#`. Maybe `mix` on a Python comprehension.
+`future` | `concurrent.futures.`
+`gen-class` | `types..new_class`. (See also: `exec`, `type`, `deftypeonce`, `@dataclass`.)
+`gen-interface` | `abc.`, probably. Python's not Java.
+`if-let` | `my#` on `if-else` or `when`
+`if-not` | `unless`
+`if-some` | `my#` on `if-else` or `when`, with an `is not` `None` check or something.
+`import` | `define` on a module handle.
+`io!` | Not applicable. No STM, but see `sqlite3`.
+`lazy-cat` | `chain`, `chain#`.
+`lazy-seq` | `Ensue` (`prelude`). See also: `tee`.
+`let` | `destruct->`. Yes, this is a macro in Clojure. You can macroexpand it to `let*`. See also: `let`.
+`locking` | `enter` (`prelude`) with `threading.` locks.
+`memfn` | No need. Python's not Java.
+`ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
+`or` | `ors`. Python's truthiness is different from Clojure's.
+`proxy`, `proxy-super` | Not applicable. (ClojureScript either.)
 
 TODO: finish table.
