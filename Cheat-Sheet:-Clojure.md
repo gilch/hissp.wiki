@@ -16,7 +16,7 @@ Clojure Special Forms | Alternatives
 `set!` | `set!` (items), `set@` (attributes)
 `throw` | `throw`. See also: `throw-from`.
 `try` | `engarde` (`prelude`)
-`monitor-enter` `monitor-exit` | Maybe `enter` (`prelude`) combined with the `threading` module and locks. Not really used in "user"-level Clojure.
+`monitor‑enter` `monitor‑exit` | Maybe `enter` (`prelude`) combined with the `threading` module and locks. Not really used in "user"-level Clojure.
 
 Clojure Macros | Alternatives
 ---|---
