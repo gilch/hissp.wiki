@@ -32,12 +32,12 @@ Clojure Macros | Alternatives
 `binding` | `binding` (see `defvar`, `contextvars`). Maybe `unittest.mock.patch` (like `with-redefs`).
 `bound-fn`/`bound-fn*` | ???
 `case` | `case`
-`comment` | Useless? Try `()_#(`-`)` or similar. Trivial to implement yourself.
+`comment` | Useless. Try `()_#(`-`)` or similar. Trivial to implement yourself.
 `cond` | `cond`
 `cond->`/`cond->>` | ???
 `condp` | ??? (maybe just use `cond`?)
 `declare` | `(define foo None)`, probably. Python mostly doesn't need it, but it affects template quotes, which mostly work anyway.
-`definline` | ??? ("Experimental" in Clojure?)
+`definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
 `defmethod`/`defmulti` | `deftypeonce`/`defun`, probably. Maybe `:@##functools..singledispatch`. Not properly reloadable (but neither are Clojure multimethods).
@@ -55,7 +55,7 @@ Clojure Macros | Alternatives
 `doto` | `doto`
 `extend-protocol` | Not applicable, duck typing.
 `extend-type` | Maybe `register` (if using `@singledispatch`). Python classes are mutable.
-`for` | `Ensue`, probably. Also the iterator builtins and itertools (`i#`). Maybe with `my#`. Maybe `mix` on a Python comprehension.
+`for` | `Ensue`, probably. Also the iterator builtins and itertools (and `chain#`). Maybe with `my#`. Maybe `mix` on a Python comprehension.
 `future` | `concurrent.futures.`
 `gen-class` | `types..new_class`. (See also: `exec`, `type`, `deftypeonce`, `@dataclass`.)
 `gen-interface` | `abc.`, probably. Python's not Java.
