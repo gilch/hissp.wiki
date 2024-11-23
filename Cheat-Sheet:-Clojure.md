@@ -47,7 +47,7 @@ Clojure Macros | Alternatives
 `defprotocol` | `abc.`, probably. Python's not Java.
 `defrecord` | `deftupleonce`
 `deftype` | `deftypeonce`
-`delay` | Probably `Ensue` (`prelude`).
+`delay` | `(ft#cache O#`-`)`. (Call it to `force`/`deref`/`@`.)
 `deref` | `(.get *foo*)`, if `*foo*` is a context variable.
 `doseq` | `any-map`
 `dosync` | No STM in Python (ClojureScript either, really). Maybe in-memory `sqlite3.`
