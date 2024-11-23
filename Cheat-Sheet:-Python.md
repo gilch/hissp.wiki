@@ -62,7 +62,7 @@ Python Expression | Alternatives
 `{*foo, 2}` (set unpacking) | `(set (,@foo 2))`, `(# :* foo 2)`
 `{**foo, 'a': 2}` (dict unpacking) | `(dict foo : a 2)` (identifier key), ```(dict `(,@(.items foo) (a 2)))```, `(% :** foo  'a 2)`
 `(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`...`\|`/`mix` if you're desperate. `recur-from` or `Ensue` if it's too complicated.
-`yield` | `Ensue`
+`yield` | `Ensue`'s `.Y`
 `f"string{s}"` | `.format`, `\|f"string{s}"\|` (but expressions are in Python), `(define enjoin en#X#(.join "" (map str X)))` (`(enjoin "string"s)`), `(mix \|f"string{\|s\|"\|)`.
 `not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
 `and`/`or` | `ands`/`ors`
