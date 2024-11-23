@@ -2,7 +2,7 @@ This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help
 
 Python Statement | Alternatives
 --|--
-(expression statements) | `progn`, many macros with a `body` arg
+(expression statements) | `progn`, many macros with a `*body` arg
 `=` (simple assignments) | `let` (locals), `define`
 `foo = bar =` (chained assigns) | `set@`, `set!`
 `foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
