@@ -9,7 +9,7 @@ Clojure Special Forms | Alternatives
 `do` | `progn`
 `let*` | `let*from` (does simple destructuring and self-shadowing), 
 `letfn` | `my#`. Maybe `type`.
-`quote` | Same: `quote`/`'`.
+`quote` | `quote`
 `var` | `proxy#`. See also: `defvar`, `contextvars`.
 `fn` | `lambda`, `fun`
 `loop`/`recur` | `loop-from`/`recur-from`
