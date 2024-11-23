@@ -113,7 +113,7 @@ Clojure Special Reader Syntax | Alternatives
 `@` | `(.get`-`)` for context vars. No STM types.
 `^` | `__annotations__` (for classes and functions, maybe with `typing..Annotated`). `attach` (only namespace types). `weakref..WeakKeyDictionary` (Only weakref hashable types. Try Pyrsistent for more hashable collections.)
 `#{`-`}` | `(#`-`)`
-`#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` allows strings arguments and caches their patterns automatically.
+`#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` allows string arguments and caches their patterns automatically.
 `#'` | `proxy#`. See also: `defvar`, `contextvars`.
 `#(`-`)` | `%#` or `Xᵢ#` from the macro tutorial. See also, `O#`, `X#`, `XY#`, `XYZ#`, `XYZW#`, `en#X#`/`!##`.
 `#_` | `_#`
