@@ -31,7 +31,7 @@ Don't do this. You almost never have to write munged names yourself, and certain
 
 ## lookup tags in `-<>>` 
 The single-argument forms of `!#`, `@#`, and `[#` were designed to write incomplete code that works in `->`, not a `-<>>`.
-In a `-<>>` context, use the normal two-argument form with an explicit `:<>` argument instead.
+In a `‑<>>` context, use the normal two-argument form with an explicit `:<>` argument instead.
 
 Similarly, nesting a `-<>>` inside `->` to move the thread point for one step just works,
 but to do the reverse,
