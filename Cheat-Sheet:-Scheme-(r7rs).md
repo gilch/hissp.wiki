@@ -15,7 +15,7 @@ Scheme Derived Conditional | Alternatives
 `or` | `ors`
 `when` | `when`
 `unless` | `unless`
-`cond-expand` | Maybe `.#(cond`- ?
+`cond-expand` | `.#(cond`-, probably with information from `sys.` or `os.`
 
 Scheme Derived Binding | Alternatives
 --- | ---
@@ -39,4 +39,11 @@ Other Constructs | Alternatives
 
 Templates are pretty similar to Scheme's quasiquotation: ``` ` ```, `,`, `,@`. Beware that Lissp automatically qualifies symbols (like Clojure). We can still interpolate unqualified symbols though. `$#` does gensyms. Scheme's hygienic macros are not implemented, but we do have `defmacro`.
 
+What looks like linked-list notation in Lissp makes tuples instead, so many linked-list operations are not applicable. (Tuples are more like vectors, but immutable.)
+
+Python has no dedicated character type and instead uses length-1 strings.
+
 We don't have `delay`, `force`, or `delay-force` either. Python 3 uses lazy mutable iterators pervasively. They can be split with `tee`, but the results are still mutable iterators. `ft#cache` applied to an `O#` expression might be similar to a `delay`, which we can force by calling it. We needn't bother with the cache bit when the expression is pure (and fast).
+
+Even for the R7RS-small base library, there are too many procedures to list for a cheat sheet. The `hissp` package bundles some metaprograms, but has no standard library of functions (or classes) and instead relies on Python's. For operator functions, see the `operator` module (these are all imported by the `prelude`. It also imports `itertools`.). For the rest, you need a Python reference.
+
