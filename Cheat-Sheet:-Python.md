@@ -32,7 +32,7 @@ Python Statement | Alternatives
 `except` | `Ensue` `X` attribute, `engarde`
 `else` (in `try`) | `engarde` result as `when` or `unless` condition
 `def` | `defun`
-`class` | `type`, `types..new_class`, `deftypeonce`/`defun`/`define`, etc.
+`class` | `type`, `types..new_class`, `deftypeonce` (with `defun`/`define`, etc.)
 `assert` | `assure` (also consider `avow`)
 `yield` | `Ensue` `Y` attribute
 `yield from` | `Ensue` `Y` & `F` attributes.
