@@ -30,12 +30,12 @@ Clojure Macros | Alternatives
 `as->` | `-<>>` with `:<>`. Maybe combined with `my#` or `X#` for repeats.
 `assert` | `assure`. See also: `avow`.
 `binding` | `binding` (see `defvar`, `contextvars`). Maybe `unittest.mock.patch` (like `with-redefs`).
-`bound-fn`/`bound-fn*` | ???
+`bound-fn`/`bound-fn*` | Probably `(.run (cxv#copy_context)`-.
 `case` | `case`
 `comment` | Useless. Try `()_#(`-`)` or similar. Trivial to implement yourself.
 `cond` | `cond`
-`cond->`/`cond->>` | ???
-`condp` | ??? (maybe just use `cond`?)
+`cond->`/`cond->>` | Maybe `my#(progn`- with `when`s (imperative style).
+`condp` | `my#` on a `cond`
 `declare` | `(define foo None)`, probably. Python mostly doesn't need it, but it affects template quotes, which mostly work anyway.
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
 `definterface` | `abc.`, probably. Python is not Java.
@@ -48,7 +48,7 @@ Clojure Macros | Alternatives
 `defrecord` | `deftupleonce`
 `deftype` | `deftypeonce`
 `delay` | Probably `Ensue` (`prelude`).
-`deref` | `(.get foo)`, if `foo` is a context variable.
+`deref` | `(.get *foo*)`, if `*foo*` is a context variable.
 `doseq` | `any-map`
 `dosync` | No STM in Python (ClojureScript either, really). Maybe in-memory `sqlite3.`
 `dotimes` | `any-map` on a `range`
@@ -77,7 +77,7 @@ Clojure Macros | Alternatives
 `refer-clojure` | `prelude`, or custom variants.
 `reify` | `type`, probably. Usually not required due to duck typing.
 `require` | `importlib.`, module handles, `define`, `alias`.
-`some->`/`some->>` | ???
+`some->`/`some->>` | `my#` on `ands`
 `sync` | No STM, but see `sqlite3.`
 `time` | `time#`, `timeit..timeit`
 `vswap!` | Not applicable. (Everything's on the heap in Python.)
