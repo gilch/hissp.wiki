@@ -43,7 +43,9 @@ What looks like linked-list notation in Lissp makes tuples instead, so many link
 
 Python has no dedicated character type and instead uses length-1 strings.
 
+Python doesn't have the tail recursion optimization. You can use `loop-from`/`recur-from` for direct recursion without using up the call stack. Python can do coroutines via two-way generators. We have `Ensue` (from the `prelude`) for that.
+
 We don't have `delay`, `force`, or `delay-force` either. Python 3 uses lazy mutable iterators pervasively. They can be split with `tee`, but the results are still mutable iterators. `ft#cache` applied to an `O#` expression might be similar to a `delay`, which we can force by calling it. We needn't bother with the cache bit when the expression is pure (and fast).
 
-Even for the R7RS-small base library, there are too many procedures to list for a cheat sheet. The `hissp` package bundles some metaprograms, but has no standard library of functions (or classes) and instead relies on Python's. For operator functions, see the `operator` module (these are all imported by the `prelude`. It also imports `itertools`.) For the rest, you need a Python reference.
+Even for the R7RS-small base library, there are too many procedures to list for a cheat sheet. The `hissp` package bundles some metaprograms, but has no standard library of functions (or classes) and instead relies on Python's. For operator functions, see the `operator` module (these are all imported by the `prelude`. It also imports `itertools`.) `/#` makes a binary operator variadic via a reduce (E.g., `(/#add 1 2 3) ; 6`). For the rest, you need a Python reference.
 
