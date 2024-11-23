@@ -66,7 +66,7 @@ Clojure Macros | Alternatives
 `io!` | Not applicable. No STM, but see `sqlite3`.
 `lazy-cat` | `chain`, `chain#`.
 `lazy-seq` | `Ensue` (`prelude`). See also: `tee`.
-`let` | `destruct->`. Yes, this is a macro in Clojure. You can macroexpand it to `let*`. See also: `let`.
+`let` | `destruct->`.  See also: `let`. (Yes, `let` is a macro in Clojure. It macroexpands in terms of `let*`.)
 `locking` | `enter` (`prelude`) with `threading.` locks.
 `memfn` | No need. Python's not Java.
 `ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
