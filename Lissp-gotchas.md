@@ -54,7 +54,7 @@ import dill, hissp; hissp.compiler.pickle = dill
 to enable Dill in the compiler.
 
 ## comments
-Comments are not simply ignored by the reader. They're parsed objects of a type that gets dropped by the reader by default. But they can still be arguments for reader macros before that happens. If you put a reader tag on its own line, take care not to accidentally add a line comment after it.
+Comments are not simply ignored by the reader. They're parsed objects of a type that gets dropped by the reader by default. But they can still be arguments for tagging tokens before that happens. If you put a reader tag on its own line, take care not to accidentally add a line comment after it.
 
 ## prelude
 The prelude will replace your `_macro_` object if you had one.
