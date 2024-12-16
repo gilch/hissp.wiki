@@ -9,7 +9,7 @@ Python Statement | Alternatives
 `+=`, etc. (augmented assigns) | `zap!` (items), `zap@` (attributes)
 `foo[bar] =` (item assigns) | `set!`, `setitem`
 `foo.bar =` (attr assigns) | `set@`, `setattr`, `attach`
-`@` (decorators) | `:@##` on a `def`- macro, `zap@` afterward
+`@` (decorators) | `:@##` on a `def`- macro, or `zap@` afterward
 (annotations) | Mutate `__annotations__` as needed.
 `pass` | Not required. `None`, `()`, empty body.
 `del` | `del` (at top level), `delitem`, `delattr`
