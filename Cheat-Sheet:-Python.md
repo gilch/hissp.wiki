@@ -17,7 +17,7 @@ Python Statement | Alternatives
 `raise` | `throw`
 `from` (of `raise`) | `throw-from`
 `break` (in `for`) | truthy tail in `any-map` or `any*map` (rewrite to tail position)
-`break` (in `while`) | predicate in `takewhile`, don't continue in `recur-from` or `Ensue`
+`break` (in `while`) | predicate in `takewhile`, don't continue in `recur-from` or `Ensue` (`prelude`)
 `continue` | Not required. Rewrite to tail position.
 `import foo` | `.#"import foo"` (at top level), `foo.` (module handle)
 `import foobar as fb` | `.#"import foobar as fb"` (at top level), `(define fb foobar.)`, `(alias fb foobar.)`
@@ -27,18 +27,18 @@ Python Statement | Alternatives
 `elif` | `cond`
 `else` (of `for`) | `any-map`/`any*map` as `unless` condition
 `else` (of `while`) | `loop-from` result as `when` or `unless` condition
-`try` | `engarde`
-`finally` | context manager decorators. `engarde`
-`except` | `Ensue` `X` attribute, `engarde`
-`else` (of `try`) | `engarde` result as `when` or `unless` condition
+`try` | `engarde` (`prelude`)
+`finally` | context manager decorators. `engarde` (`prelude`)
+`except` | `Ensue` `X` attribute, `engarde` (`prelude`)
+`else` (of `try`) | `engarde` (`prelude`) result as `when` or `unless` condition
 `def` | `defun`
 `class` | `type`, `types..new_class`, `deftypeonce` (with `defun`/`define`, etc.)
 `assert` | `assure` (also consider `avow`)
-`yield` | `Ensue` `Y` attribute
-`yield from` | `Ensue` `Y` & `F` attributes.
-`with` | `ContextDecorator`, `enter`
+`yield` | `Ensue` (`prelude`) `Y` attribute
+`yield from` | `Ensue` (`prelude`) `Y` & `F` attributes.
+`with` | `ContextDecorator`, `enter` (`prelude`)
 `nonlocal` | Not applicable (locals are single assignment in standard Hissp). Use `my#` attributes instead.
-`async`/`await` | `types.coroutine` with `Ensue`
+`async`/`await` | `types.coroutine` with `Ensue` (`prelude`)
 `match` | `destruct->`, sort of. Combine with `cond`, etc. or polymorphism (e.g. `@singledispatch`).
 
 Python Expression | Alternatives
@@ -61,8 +61,8 @@ Python Expression | Alternatives
 `[*foo, 2]` (list unpacking) | `(list (,@foo 2))`, `(@ :* foo 2)`
 `{*foo, 2}` (set unpacking) | `(set (,@foo 2))`, `(# :* foo 2)`
 `{**foo, 'a': 2}` (dict unpacking) | `(dict foo : a 2)` (identifier key), ```(dict `(,@(.items foo) (a 2)))```, `(% :** foo  'a 2)`
-`(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`...`\|`/`mix` if you're desperate. `recur-from` or `Ensue` if it's too complicated.
-`yield` | `Ensue`'s `.Y`
+`(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`...`\|`/`mix` if you're desperate. `recur-from` or `Ensue` (`prelude`) if it's too complicated.
+`yield` | `Ensue`'s `.Y` (`prelude`)
 `f"string{s}"` | `.format`, `\|f"string{s}"\|` (but expressions are in Python), `(define enjoin en#X#(.join "" (map str X)))` (`(enjoin "string"s)`), `(mix \|f"string{\|s\|"\|)`.
 `not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
 `and`/`or` | `ands`/`ors`
