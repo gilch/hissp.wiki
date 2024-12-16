@@ -58,8 +58,8 @@ Python Expression | Alternatives
 `[a, b, c]` (lists) | `(en#list a b c)`, `(@ a b c)`, ```(list `(,a ,b ,c))```
 `{a, b, c}` (sets) | `(en#set a b c)`, `(# a b c)`, ```(set `(,a ,b ,c))```
 `(*foo, 2)` (tuple unpacking) | ``` `(,@foo 2)```, `(en#tuple : :* foo  :? 2)`, `(\|\| : :* foo  :? 2  :? \|\|)`
-`[*foo, 2]` (list unpacking) | `(list (,@foo 2))`, `(@ :* foo 2)`
-`{*foo, 2}` (set unpacking) | `(set (,@foo 2))`, `(# :* foo 2)`
+`[*foo, 2]` (list unpacking) | ```(list `(,@foo 2))```, `(@ :* foo 2)`
+`{*foo, 2}` (set unpacking) | ```(set `(,@foo 2))```, `(# :* foo 2)`
 `{**foo, 'a': 2}` (dict unpacking) | `(dict foo : a 2)` (identifier key), ```(dict `(,@(.items foo) (a 2)))```, `(% :** foo  'a 2)`
 `(<> for <> in <> if <> ...)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`...`\|`/`mix` if you're desperate. `recur-from` or `Ensue` (`prelude`) if it's too complicated.
 `yield` | `Ensue`'s `.Y` (`prelude`)
