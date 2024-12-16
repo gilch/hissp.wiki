@@ -15,7 +15,7 @@ Python Statement | Alternatives
 `del` | `del` (at top level), `delitem`, `delattr`
 `return` | Not required. Rewrite to tail position.
 `raise` | `throw`
-`from` (in `raise`) | `throw-from`
+`from` (of `raise`) | `throw-from`
 `break` (in `for`) | truthy tail in `any-map` or `any*map` (rewrite to tail position)
 `break` (in `while`) | predicate in `takewhile`, don't continue in `recur-from` or `Ensue`
 `continue` | Not required. Rewrite to tail position.
@@ -23,14 +23,14 @@ Python Statement | Alternatives
 `import foobar as fb` | `.#"import foobar as fb"` (at top level), `(define fb foobar.)`, `(alias fb foobar.)`
 `global` | `define`
 `if` | `when`
-`else` (in `if`) | `if-else`
+`else` (of `if`) | `if-else`
 `elif` | `cond`
-`else` (in `for`) | `any-map`/`any*map` as `unless` condition
-`else` (in `while`) | `loop-from` result as `when` or `unless` condition
+`else` (of `for`) | `any-map`/`any*map` as `unless` condition
+`else` (of `while`) | `loop-from` result as `when` or `unless` condition
 `try` | `engarde`
 `finally` | context manager decorators. `engarde`
 `except` | `Ensue` `X` attribute, `engarde`
-`else` (in `try`) | `engarde` result as `when` or `unless` condition
+`else` (of `try`) | `engarde` result as `when` or `unless` condition
 `def` | `defun`
 `class` | `type`, `types..new_class`, `deftypeonce` (with `defun`/`define`, etc.)
 `assert` | `assure` (also consider `avow`)
