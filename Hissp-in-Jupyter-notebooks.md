@@ -95,7 +95,7 @@ FORM = ('operator..add',1,2,)
 ### Multiple Readerless Forms
 
 Multiple forms can be wrapped in a `progn`
-(or a `(('lambda',(),...,),)`, its expansion)
+(or a `(('lambda',(),`...`,),)`, its expansion)
 for use as a single top-level form.
 The disadvantage of this approach is that top-level forms are compiled in one shot,
 so any macro defined here won't take effect until the next top-level form,
