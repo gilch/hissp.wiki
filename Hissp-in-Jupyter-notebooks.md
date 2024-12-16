@@ -185,7 +185,7 @@ This is not usually a concern in a notebook environment,
 which is typically not meant to be a module imported elsewhere.
 IPython itself adds various things.
 
-The alias approach is a bit cleaner but lacks the `en`- helpers and the `H#` tag.
+The alias approach is a bit cleaner but lacks the `en`- helpers and requires use of the `H#` tag.
 
 You can still dump the helpers somewhere else after aliasing:
 ```
