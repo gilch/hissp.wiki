@@ -40,7 +40,7 @@ This is a bit more of a compiler hack than the unary operators, which are better
 
 You can do unpacking the same way as you would in `en#tuple` (or any other function call), but then the trailing `||` needs to be paired (with `:?`), which kind of destroys the illusion that it's part of a special bracket. `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error. A `:* ""` pair would also work but might add a little run time overhead. If you know you're going to unpack a single argument (not always the case when metaprogramming), then you're better off using the builtin, like `(tuple "abc")`. If you know you're going to have at least two arguments, then you don't need the trailing `||` at all.
 
-### progn optimization
+### the `progn` optimization
 
 The compiler replaces a zero-argument lambda that is called immediately, like `((lambda ()`-`))`, with its body. The `progn` macro expands to this type of form, as do many macros with a `body` star arg. Unless you're doing something weird like introspecting stack frames or locals, this has the same behavior with less overhead. This can be thought of as a special case of handling the `lambda` special form, but it is arguably a hidden third special form in its own right, because the compiler has to handle it one live higher in the syntax tree: it's looking for a `(lambda ()`-`)` rather than a `lambda`.
 
