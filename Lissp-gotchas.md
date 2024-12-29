@@ -89,6 +89,27 @@ E.g. `_#` discards in Lissp, but `#_` discards in EDN and Clojure.
 
 Typically, in other Lisps, reader macros use a leading dispatch character, (e.g. `'`) with `#` used to expand the repertoire without wasting another character by dispatching on the next one, making it used in the majority of the cases. Lissp is tokenized by a backtracking regex and instead has the reader tag tokens _end_ in a `#`. This is a bit more compatible with generic Lisp editors which often don't know what to do reader macro syntax or do the wrong thing. They assume the Lissp tags are normal symbols, which is pretty much the correct behavior, although this can still confuse structural editing or automatic indents when in the function position. Lissp tags process the next parsed object (like EDN tags), not the raw character stream like Common Lisp reader macros. They can also often be applied to their argument without separating whitespace.
 
+## the `progn` optimization
+
+A zero-argument lambda called immediately is replaced with its body. If you're expecting a new stack frame or new local scope in this situation, you'll be confused. Python is able to introspect the call stack, but this isn't often done. Standard Hissp only introduces new locals via the lambda form, and the optimization only kicks in if there aren't any, so it doesn't usually cause problems. However, non-standard assignments could be made with the walrus (`:=`) operator. This isn't recommended in Hissp code because many macros are defined in terms of `lambda`, which can make the scope confusing.
+
+It is possible to work around the optimization if you absolutely need a new empty scope, by assigning the lambda and calling by name, or by defining the params in a way the compiler wouldn't recognize, for example, 
+
+```
+#> ((lambda () 1 2 3)) ; Optimized.
+>>> ((1),
+...  (2),
+...  (3))  [-1]
+3
+#> ((lambda | | 1 2 3)) ; Not recognized. Note the space.
+>>> (lambda  :
+...    ((1),
+...     (2),
+...     (3))  [-1]
+... )()
+3
+```
+
 ## useless quirks
 
 These are unlikely to cause problems but should be noted somewhere.
