@@ -42,7 +42,7 @@ You can do unpacking the same way as you would in `en#tuple` (or any other funct
 
 ### the `progn` optimization
 
-The compiler replaces a zero-argument lambda that is called immediately, like `((lambda ()`-`))`, with its body. The `progn` macro expands to this type of form, as do many macros with a `body` star arg. Unless you're doing something weird like introspecting stack frames or locals, this has the same behavior with less overhead. This can be thought of as a special case of handling the `lambda` special form, but it is arguably a hidden third special form in its own right, because the compiler has to handle it one live higher in the syntax tree: it's looking for a `(lambda ()`-`)` rather than a `lambda`.
+The compiler replaces a zero-argument lambda that is called immediately, like `((lambda ()`-`))`, with its body. The `progn` macro expands to this type of form, as do many macros with a `body` star arg. Unless you're doing something weird like introspecting stack frames or locals, this has the same behavior with less overhead. This can be thought of as a special case of handling the `lambda` special form, but it is arguably a hidden third special form in its own right, because the compiler has to handle it one level higher in the syntax tree: it's looking for a `(lambda ()`-`)` rather than a `lambda`.
 
 ## statements work at the top level
 
