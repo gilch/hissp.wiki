@@ -121,3 +121,5 @@ Clojure Special Reader Syntax | Alternatives
 `~` | `,` (Use an extra space or comment for grouping instead.)
 `~@` | `,@`
 `foo#` (auto gensym) | `$#foo`. Unlike Clojure, these also work in an unquote context.
+
+For alternatives to Clojure *functions*, you need the `toolz` library and/or a Python standard library reference.
