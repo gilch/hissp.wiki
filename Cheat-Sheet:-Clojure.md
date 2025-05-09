@@ -21,7 +21,7 @@ Clojure Special Forms | Alternatives
 Clojure Macros | Alternatives
 ---|---
 `->`/`->>` | `->`/`-<>>`
-`.` | `(.bar self ...)` (methods), `foo.bar` (attribute from identifier), `@##'` (attribute lookup tag), `getattr` (builtin function)
+`.` | `(.bar self`...`)` (methods), `foo.bar` (attribute from identifier), `@##'` (attribute lookup tag), `getattr` (builtin function)
 `..` | `foo.bar.baz` (from identifier) or `->` with `@#'`, like `(-> foo @#'bar.baz)`
 `alias` | `alias`
 `amap` | `map` and `array.`
