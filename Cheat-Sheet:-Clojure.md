@@ -40,7 +40,7 @@ Clojure Macros | Alternatives
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
-`defmethod`/`defmulti` | `deftypeonce`/`defun`, probably. Maybe `:@##functools..singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
+`defmulti`/`defmethod`s | `deftypeonce`/`defun`s, probably. Maybe `:@##functools..singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
 `defn` | `defun`
 `defn-` | `defun` and prepend an underscore to the name. Python mostly doesn't enforce privacy, but this is the convention.
 `defonce` | `defonce`
