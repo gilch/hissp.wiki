@@ -53,7 +53,7 @@ Clojure Macros | Alternatives
 `dosync` | No STM in Python (ClojureScript either, really). Maybe in-memory `sqlite3.`
 `dotimes` | `any-map` on a `range`
 `doto` | `doto`
-`extend-protocol` | Not applicable, duck typing.
+`extend-protocol` | Not applicable; duck typing.
 `extend-type` | Maybe `register` (if using `@singledispatch`). Python classes are mutable.
 `for` | `Ensue`, probably. Also the iterator builtins and itertools (and `chain#`). Maybe with `my#`. Maybe `mix` on a Python comprehension.
 `future` | `concurrent.futures.`
