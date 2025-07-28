@@ -19,7 +19,7 @@ Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
 If you don't have a better idea,
 start with the prelude:
-```
+```lisp
 %%lissp
 hissp..prelude#:
 ```
@@ -171,12 +171,12 @@ def lissp(_line, cell, local_env):
 ### Getting the Bundled Goodies
 
 Two main options:
-```
+```lisp
 %%lissp
 hissp..prelude#:
 ```
 or
-```
+```lisp
 %%lissp
 hissp..alias##H hissp.
 ```
@@ -187,18 +187,18 @@ IPython itself adds various things.
 
 The alias approach is a bit cleaner but lacks the `en`- helpers and requires use of the `H#` tag.
 
-You can still dump the helpers somewhere else after aliasing:
-```
+You can still dump the prelude namespace somewhere else after aliasing:
+```lisp
 %%lissp
-(H#:define helpers (dict))
-H##prelude helpers
+(H#:define prelude H##:my my)
+H##prelude prelude
 ```
 
 An intermediate option (the REPL's default for `__main__`)
 is to only copy the `_macro_` namespace:
-```
-%%lissp
-(.update (globals) : _macro_ (copy..copy hissp.._macro_))
+```python
+import copy
+_macro_ = copy.copy(hissp._macro_)
 ```
 This won't add anything to the global namespace besides `_macro_`,
 but still allows the use of the bundled macros unqualified.
