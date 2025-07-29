@@ -195,12 +195,13 @@ IPython itself adds various things.
 
 The alias approach is a bit cleaner but lacks the `en`- helpers and requires use of the `H#` tag.
 
-You can still dump the prelude namespace somewhere else after aliasing:
+You can still dump the prelude into some other namespace after aliasing:
 ```lisp
 %%lissp
 (H#:define prelude H##:my my)
-H##prelude prelude
+H##prelude (vars prelude)
 ```
+Pick a shorter name if you prefer.
 
 An intermediate option (the REPL's default for `__main__`)
 is to only copy the `_macro_` namespace:
