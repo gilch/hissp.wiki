@@ -70,7 +70,7 @@ Let's see why:
 ...     'X.__class__.__name__',),))
 ('lambda', 'spam', 'X', 'X.__class__.__name__')
 ```
-Make sense? Clojure has basically the same problem with `->` and its function literals (`#(`-`)`), although it doesn't allow a single symbol for parameters like Hissp does, attempting to thread a vector into a function literal can silently do something weird in an analogous way. The solution in both cases is to wrap the lambda in `()`, so the insertion becomes the argument instead of the parameters.
+Make sense? Clojure has basically the same problem with `->` and its `#(`-`)` (function literal syntax). Although it doesn't allow a single symbol for parameters like Hissp does, attempting to thread a vector into a function literal can silently do something weird in an analogous way. The solution in both cases is to wrap the lambda in `()`, so the insertion becomes the argument instead of the parameters.
 
 For attr lookups with `->`, consider using something like `@#'__class__.__name__'` instead. The unary forms of `@#`, `!#`, and `[#` were designed to work correctly inside of `->` without the extra `()`.
 
