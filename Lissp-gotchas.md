@@ -6,7 +6,7 @@
 Hebigo's class and function macros are designed to work more like Python's statements and may include docstrings.
 
 ## munging
-Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can use a `||` token or inject (`.#`) any read-time string expression.
+Targets are not evaluated in the `case` macro, similar to a `quote` form. If you need a `str` target, you can use a symbol if it's an identifier. If it's not, you can use a `|`-`|` token or inject (`.#`) any read-time string expression.
 
 It's idiomatic to use a symbol in place of a lambda's parameter tuple when only single-character positional parameters are desired. This works because symbols happen to compile to `str`s which are also iterables of (character) `str`s. But if anything munges, you'll get more parameters than you asked for. Using `||` tokens instead wouldn't help, since without munging, special characters are not valid identifiers in Python.
 
