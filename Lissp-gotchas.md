@@ -40,6 +40,40 @@ Although this kind of thing could happen in macro expansions,
 it usually doesn't make sense to write it this way yourself for only one step,
 because we could use `:<>` directly instead.
 
+## lambdas in `->`
+
+The threading macros rewrite forms at compile time; they don't call function objects at run time. Something like
+```lisp
+(-> spam X#X.__class__.__name__)
+```
+seems like it should result in the name of `spam`'s type, but instead results in something like
+```python
+lambda s, p, a, m: (X, X.__class__.__name__)[-1]
+```
+This is a pretty confusing result. No error message. It just silently does something insane.
+
+Let's see why:
+```python
+#> '(-> spam X#X.__class__.__name__)
+>>> ('QzH_QzGT_',
+...  'spam',
+...  ('lambda',
+...   'X',
+...   'X.__class__.__name__',),)
+('QzH_QzGT_', 'spam', ('lambda', 'X', 'X.__class__.__name__'))
+#> (H#macroexpand1 '(-> spam X#X.__class__.__name__))
+>>> __import__('hissp').macroexpand1(
+...   ('QzH_QzGT_',
+...    'spam',
+...    ('lambda',
+...     'X',
+...     'X.__class__.__name__',),))
+('lambda', 'spam', 'X', 'X.__class__.__name__')
+```
+Make sense? Clojure has basically the same problem with `->` and its function literals (`#(`-`)`), although it doesn't allow a single symbol for parameters like Hissp does, attempting to thread a vector into a function literal can silently do something weird in an analogous way. The solution in both cases is to wrap the lambda in `()`, so the insertion becomes the argument instead of the parameters.
+
+For attr lookups with `->`, consider using something like `@#'__class__.__name__'` instead. The unary forms of `@#`, `!#`, and `[#` were designed to work correctly inside of `->` without the extra `()`.
+
 ## pickles
 Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macro expansion.
 
