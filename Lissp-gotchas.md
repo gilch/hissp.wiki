@@ -72,7 +72,7 @@ Let's see why:
 ```
 Make sense? Clojure has basically the same problem with `->` and its `#(`-`)` function literal syntax. Although it doesn't allow a single symbol for parameters like Hissp does, attempting to thread a vector into a function literal can silently do something weird in an analogous way. The solution in both cases is to wrap the lambda in `()`, so the insertion becomes the argument instead of the parameters.
 
-For attr lookups with `->`, consider using something like `@#'__class__.__name__'` instead. The unary forms of `@#`, `!#`, and `[#` were designed to work correctly inside of `->` without the extra `()`.
+For attr lookups with `->`, consider using something like `@#'__class__.__name__` instead. The unary forms of `@#`, `!#`, and `[#` were designed to work correctly inside of `->` without the extra `()`.
 
 ## pickles
 Using types literally that have no literal representation in Python will result in a pickle expression. Unpicklable types will fail to compile at all. This doesn't usually happen accidentally. Types with no representation are usually compiled to the code to construct them, rather than the objects themselves. However, they can appear in the Hissp directly in two ways, either as the result of an injection, or as the result of a macro expansion.
