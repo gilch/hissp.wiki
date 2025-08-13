@@ -248,3 +248,13 @@ def lisspy(_line, cell):
     return last
 ```
 Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Python compilation as well.
+
+## Lissp Notebooks
+
+Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a function to run the compiler to one of IPython's preprocessing hooks:
+```
+def lissp_to_python(lines):
+    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
+    return code.splitlines(keepends=True)
+get_ipython().input_transformers_cleanup.append(lissp_to_python)
+```
