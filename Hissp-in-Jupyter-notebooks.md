@@ -279,7 +279,7 @@ Or you can use a single cell like this to toggle:
 ```
 This is valid in both languages, but what it does depends on which. It also conveniently prints out which language is current.
 
-Beware that switching back to Python with this code just pops off the last transformer without checking. If you need to add another one, you can safely append it from IPython mode, but you need to insert it before the last from Lissp mode for the toggle cell to continue working correctly.
+Beware that switching back to Python with this code just pops off the last transformer without checking. If you need to add another one, you can safely append it from IPython mode, but you need to insert it before the last from Lissp mode for the toggle cell to continue working correctly. If it really needs to come after for some reason, you'll have to modify the toggle code to fit your use case.
 
 ### Using Magics
 
