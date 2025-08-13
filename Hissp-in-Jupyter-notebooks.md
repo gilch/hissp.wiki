@@ -299,6 +299,8 @@ def transform_lissp_to_python(lines):
 ```
 The first `if` adds an `%%IPython` pseudo-cell magic to return the remainder of the cell's lines, which are processed as a normal IPython cell. It could also be followed by a normal cell magic on the next line, but the second `if` skips processing if the first line starts with `%%`, so this isn't required. You could write a version using either. If you only use the second (for cell magics), you could instead define a cell magic as normal to no-op for a normal IPython cell, or just use injections from Lissp when you need some Python.
 
+Injected line magics should normally be written entirely in `|`-`|`. If you need to compile Lissp as an input for some reason, you could try using the `mix` macro.
+
 ### Debugging Compilation
 
 A particularly useful magic is
