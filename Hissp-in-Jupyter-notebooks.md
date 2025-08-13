@@ -40,9 +40,9 @@ hissp..prelude#:
 
 Paste the following into an IPython cell:
 ```python
-0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""#"
+0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""
 |get_ipython().input_transformers_cleanup.pop()|'IPython
-;;""";'Lissp'#" https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
+;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
 Run it to toggle the notebook language between IPython and Lissp. Switching back to Python just pops off the last transformer without checking. If you need to add another one, you can safely do it from IPython mode.
 
@@ -273,9 +273,9 @@ to remove the `transform_lissp_to_python()` function from the list of input tran
 
 Or you can use a single cell like this to toggle:
 ```python
-0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""#"
+0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""
 |get_ipython().input_transformers_cleanup.pop()|'IPython
-;;""";'Lissp'#" https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
+;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
 This is valid in both languages, but what it does depends on which. It also conveniently prints out which language is current.
 
