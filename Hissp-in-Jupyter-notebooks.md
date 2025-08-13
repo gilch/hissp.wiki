@@ -44,7 +44,7 @@ Paste the following into an IPython cell:
 |get_ipython().input_transformers_cleanup.pop()|'IPython
 ;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
-Run it to toggle the notebook language between IPython and Lissp. Switching back to Python just pops off the last transformer without checking. If you need to add another one, you can safely do it from IPython mode.
+Run it to toggle the notebook language between IPython and Lissp.
 
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
@@ -278,6 +278,8 @@ Or you can use a single cell like this to toggle:
 ;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
 This is valid in both languages, but what it does depends on which. It also conveniently prints out which language is current.
+
+Beware that switching back to Python with this code just pops off the last transformer without checking. If you need to add another one, you can safely append it from IPython mode, but you need to insert it before the last from Lissp mode for the toggle cell to continue working correctly.
 
 ### Using Magics
 
