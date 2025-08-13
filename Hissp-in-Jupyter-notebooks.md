@@ -17,6 +17,8 @@ await micropip.install('hissp')
 
 ### TL;DR
 
+#### For `%%lissp` magic only
+
 Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
@@ -31,6 +33,16 @@ start with the prelude:
 %%lissp
 hissp..prelude#:
 ```
+
+#### For Lissp Notebooks
+
+Paste the following into an IPython cell:
+```python
+import hissp  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
+get_ipython().input_transformers_cleanup.append(lambda c,d=globals():
+ hissp.reader.Lissp(env=d).compile(''.join(c)).splitlines(keepends=1))
+```
+Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
 ## REPL Inputs
 
