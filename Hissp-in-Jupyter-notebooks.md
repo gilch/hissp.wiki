@@ -286,7 +286,7 @@ IPython magics are a shorthand for `get_ipython().run_cell_magic()` or `get_ipyt
 Lissp can pass any lines through unmodified by wrapping them in `|`-`|` and it doesn't necessarily have to be valid Python. (Internal `|` should be escaped by doubling them.) A `.lissp` file can use this trick to compile to a `.py` file with a shebang line, for example. This can also be used to pass magics through to the cell text passed on to the IPython kernel, but they don't always work.
 
 A slightly modified transformer could avoid preprocessing when there's a cell magic:
-```
+```python
 def transform_lissp_to_python(lines):
     if lines[0] == '%%IPython\n':
         return lines[1:]
@@ -295,7 +295,7 @@ def transform_lissp_to_python(lines):
     code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
     return code.splitlines(keepends=True)
 ```
-The first `if` adds an `%%IPython` pseudo-cell magic to return the remainder of the cell's lines, which are processed as a normal IPython cell. It could also be followed by a normal cell magic on the next line, but the second `if` skips processing if the first line starts with `%%`, so this isn't required. You could write a version using either. If you only use the second, you could instead define a cell magic as normal to no-op for a normal IPython cell, or just use injections from Lissp.
+The first `if` adds an `%%IPython` pseudo-cell magic to return the remainder of the cell's lines, which are processed as a normal IPython cell. It could also be followed by a normal cell magic on the next line, but the second `if` skips processing if the first line starts with `%%`, so this isn't required. You could write a version using either. If you only use the second (for cell magics), you could instead define a cell magic as normal to no-op for a normal IPython cell, or just use injections from Lissp when you need some Python.
 
 ### Debugging Compilation
 
