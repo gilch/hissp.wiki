@@ -17,6 +17,8 @@ await micropip.install('hissp')
 
 ### TL;DR
 
+Hissp must (of course) be installed for the following to work.
+
 #### For `%%lissp` magic only
 
 Paste the following into an IPython cell (notebook or console):
@@ -38,10 +40,12 @@ hissp..prelude#:
 
 Paste the following into an IPython cell:
 ```python
-import hissp  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-get_ipython().input_transformers_cleanup.append(lambda c,d=globals():
- hissp.reader.Lissp(env=d).compile(''.join(c)).splitlines(keepends=1))
+0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""#"
+|get_ipython().input_transformers_cleanup.pop()|'IPython
+;;""";'Lissp'#" https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
+Run it to toggle the notebook language between IPython and Lissp.
+
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
 ## REPL Inputs
@@ -251,14 +255,53 @@ Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Py
 
 ## Lissp Notebooks
 
-Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a function to run the compiler to one of IPython's preprocessing hooks:
+Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a transformation function to run the compiler to IPython's preprocessing hooks:
 ```python
-def lissp_to_python(lines):
+def transform_lissp_to_python(lines):
     code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
     return code.splitlines(keepends=True)
-get_ipython().input_transformers_cleanup.append(lissp_to_python)
+
+get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
+Any cells run after this executes must be written in Lissp.
+
+You can switch back to Python using
+```lisp
+|get_ipython().input_transformers_cleanup.pop()|
+```
+to remove the `transform_lissp_to_python()` function from the list of input transformers.
+
+Or you can use a single cell like this to toggle:
+```python
+0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""#"
+|get_ipython().input_transformers_cleanup.pop()|'IPython
+;;""";'Lissp'#" https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
+```
+This is valid in both languages, but what it does depends on which. It also conveniently prints out which language is current.
 
 ### Using Magics
 
 IPython magics are a shorthand for `get_ipython().run_cell_magic()` or `get_ipython().run_line_magic()`. You can call these directly in Lissp, or write your own shorthand metaprograms using Lissp tags or Hissp macros, and they can expand to one of those form to use existing IPython magics.
+
+Lissp can pass any lines through unmodified by wrapping them in `|`-`|` and it doesn't necessarily have to be valid Python. (Internal `|` should be escaped by doubling them.) A `.lissp` file can use this trick to compile to a `.py` file with a shebang line, for example. This can also be used to pass magics through to the cell text passed on to the IPython kernel, but they don't always work.
+
+A slightly modified transformer could avoid preprocessing when there's a cell magic:
+```
+def transform_lissp_to_python(lines):
+    if lines[0] == '%%IPython\n':
+        return lines[1:]
+    if lines[0].startswith('%%'):
+        return lines
+    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
+    return code.splitlines(keepends=True)
+```
+The first `if` adds an `%%IPython` pseudo-cell magic to return the remainder of the cell's lines, which are processed as a normal IPython cell. It could also be followed by a normal cell magic on the next line, but the second `if` skips processing if the first line starts with `%%`, so this isn't required. You could write a version using either. If you only use the second, you could instead define a cell magic as normal to no-op for a normal IPython cell, or just use injections from Lissp.
+
+### Debugging Compilation
+
+A particularly useful magic is
+```
+%history -t
+```
+The `-t` is short for "transformed".
+This shows a history of the fully expanded magics as well as the Python compilation when using `transform_lissp_to_python()`.
