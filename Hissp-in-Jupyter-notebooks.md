@@ -14,6 +14,7 @@ you can install the stable version of Hissp from PyPI via `micropip`:
 import micropip
 await micropip.install('hissp')
 ```
+You can try this in your browser *right now*. Click the Jupyterlite link above, paste in the code to install Hissp, and try one of the quick solutions below to start writing Lissp.
 
 ### TL;DR
 
