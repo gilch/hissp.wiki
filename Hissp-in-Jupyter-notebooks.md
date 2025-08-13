@@ -44,7 +44,7 @@ Paste the following into an IPython cell:
 |get_ipython().input_transformers_cleanup.pop()|'IPython
 ;;""";'Lissp'#" https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
-Run it to toggle the notebook language between IPython and Lissp.
+Run it to toggle the notebook language between IPython and Lissp. Switching back to Python just pops off the last transformer without checking. If you need to add another one, you can safely do it from IPython mode.
 
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
