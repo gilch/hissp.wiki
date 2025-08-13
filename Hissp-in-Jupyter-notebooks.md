@@ -252,9 +252,13 @@ Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Py
 ## Lissp Notebooks
 
 Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a function to run the compiler to one of IPython's preprocessing hooks:
-```
+```python
 def lissp_to_python(lines):
     code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
     return code.splitlines(keepends=True)
 get_ipython().input_transformers_cleanup.append(lissp_to_python)
 ```
+
+### Using Magics
+
+IPython magics are a shorthand for `get_ipython().run_cell_magic()` or `get_ipython().run_line_magic()`. You can call these directly in Lissp, or write your own shorthand metaprograms using Lissp tags or Hissp macros, and they can expand to one of those form to use existing IPython magics.
