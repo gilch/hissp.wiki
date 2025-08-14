@@ -310,3 +310,35 @@ A particularly useful magic is
 ```
 The `-t` is short for "transformed".
 This shows a history of the fully expanded magics as well as the Python compilation when using `transform_lissp_to_python()`.
+
+#### Side Effects on Compilation
+
+IPython may execute the input transformers multiple times. Exactly how many times appears to be an implementation detail. This can result in compilation happening more than once. This is usually not a problem. Most Lissp tags are pure or at least idempotent, and this is recommended even without IPython. Hissp macros typically are as well, but there are occasionally legitimate uses for side effects in macros. If this is a problem in your notebook, you can suppress the side effects by using a cache:
+
+```python
+import functools as ft, hissp
+
+@lambda f: ft.update_wrapper(lambda lines: f(tuple(lines)), f)
+@ft.lru_cache(maxsize=1)
+def transform_lissp_to_python(lines):
+    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
+    return code.splitlines(keepends=True)
+```
+The cache need only have size 1 to deal with the problem case of multiple compilations of the same input in a row. IPython passes in a list, which isn't hashable, so we need to transform it into a tuple before caching. That's what the extra decorator is for.
+
+Beware that this will suppress the compile-time side effects even if you *manually* run the same cell twice in a row, which may be undesirable. But because the maximum cache size is 1, you can clear the cached code simply by compiling something else, either another cell or the same cell with any modification.
+
+Caching like this opens another way of debugging compilation: by using a side effect.
+```python
+import sys, functools as ft, hissp
+
+@lambda f: ft.update_wrapper(lambda lines: f(tuple(lines)), f)
+@ft.lru_cache(maxsize=1)
+def transform_lissp_to_python(lines):
+    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
+    print(code, file=sys.stderr)
+    return code.splitlines(keepends=True)
+```
+This version will print the Python compilation to `stderr` for every cell by default, like the `LisspREPL`. Running the cell again will hide it (because it will use the cached value instead of running the function again).
+
+While this all works in a notebook, using this approach in the IPython command-line REPL is not recommended. (Use the `LisspREPL` instead and edit code in your editor.) IPython will run the input transformers again for each line, which can result in a `SoftSyntaxError` from the Lissp reader. You could catch this in the transformation function. IPython will also avoid calling it for partial cells if you set the transformer's `has_side_effects` attribute to `True`, but IPython may not be able to tell when a Lissp cell is complete. The `has_side_effects` attribute seems to have no effect in notebooks.
