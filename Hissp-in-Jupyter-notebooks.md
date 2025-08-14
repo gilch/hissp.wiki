@@ -7,7 +7,7 @@ Hissp compiles to Python,
 so there are a number of ways to run Hissp in the IPython kernel,
 which can be mixed with normal Python code.
 
-If you're using [Jupyterlite](https://jupyter.org/try-jupyter/lab/)
+If you're using [Jupyterlite](https://github.com/jupyterlite/jupyterlite)
 and a Pyodide kernel,
 you can install the stable version of Hissp from PyPI via `micropip`:
 ```python
@@ -19,7 +19,7 @@ await micropip.install('hissp')
 
 Hissp must (of course) be installed for the following to work.
 
-#### For `%%lissp` magic only
+#### `%%lissp` magic
 
 Paste the following into an IPython cell (notebook or console):
 ```python
@@ -38,7 +38,7 @@ hissp..prelude#:
 
 [Click to try the `%%lissp` magic now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&execute=0&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Afrom%20functools%20import%20reduce%3Bimport%20hissp%3Bfrom%20IPython.core%20import%20magic%0A%40magic.register_cell_magic%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0Adef%20lissp%28_%2Cc%2Cd%3Dglobals%28%29%29%3Areturn%20reduce%28lambda%20_%2Cx%3Ahissp.evaluate%28x%2Cd%29%2Chissp.reader.Lissp%28env%3Dd%29.reads%28c%29%2CNone%29)
 
-#### For Lissp Notebooks
+#### Lissp/Python Language Toggle
 
 Paste the following into an IPython cell:
 ```python
@@ -46,11 +46,13 @@ Paste the following into an IPython cell:
 |get_ipython().input_transformers_cleanup.pop()|'IPython
 ;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
 ```
-Run it to toggle the notebook language between IPython and Lissp.
+Run it to toggle the IPython kernel language between Python and Lissp.
 
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
-[Click to try Lissp now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20c%3A__import__%28%27hissp%27%29.reader.Lissp%28env%3Dglobals%28%29%29.compile%28%27%27.join%28c%29%29.splitlines%28keepends%3D1%29%29)
+[Click to try Lissp on Pyodide now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20c%3A__import__%28%27hissp%27%29.reader.Lissp%28env%3Dglobals%28%29%29.compile%28%27%27.join%28c%29%29.splitlines%28keepends%3D1%29%29)
+
+[Or click to open a Jupyterlite lab environment](https://jupyter.org/try-jupyter/lab/) and paste the toggle code above into a Pyodide notebook or console.
 
 ## REPL Inputs
 
