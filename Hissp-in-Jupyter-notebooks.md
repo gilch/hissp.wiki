@@ -14,7 +14,6 @@ you can install the stable version of Hissp from PyPI via `micropip`:
 import micropip
 await micropip.install('hissp')
 ```
-You can try this in your browser *right now*. Click the Jupyterlite link above, paste in the code to install Hissp, and try one of the quick solutions below to start writing Lissp.
 
 ### TL;DR
 
@@ -37,6 +36,8 @@ start with the prelude:
 hissp..prelude#:
 ```
 
+[Click to try the `%%lissp` magic now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&execute=0&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Afrom%20functools%20import%20reduce%3Bimport%20hissp%3Bfrom%20IPython.core%20import%20magic%0A%40magic.register_cell_magic%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0Adef%20lissp%28_%2Cc%2Cd%3Dglobals%28%29%29%3Areturn%20reduce%28lambda%20_%2Cx%3Ahissp.evaluate%28x%2Cd%29%2Chissp.reader.Lissp%28env%3Dd%29.reads%28c%29%2CNone%29)
+
 #### For Lissp Notebooks
 
 Paste the following into an IPython cell:
@@ -48,6 +49,8 @@ Paste the following into an IPython cell:
 Run it to toggle the notebook language between IPython and Lissp.
 
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
+
+[Click to try Lissp now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20c%3A__import__%28%27hissp%27%29.reader.Lissp%28env%3Dglobals%28%29%29.compile%28%27%27.join%28c%29%29.splitlines%28keepends%3D1%29%29)
 
 ## REPL Inputs
 
