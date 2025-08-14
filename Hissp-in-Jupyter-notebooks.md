@@ -330,7 +330,7 @@ Beware that this will suppress the compile-time side effects even if you *manual
 
 Caching like this opens another way of debugging compilation: by using a side effect.
 ```python
-import sys, functools as ft, hissp
+import functools as ft, sys, hissp
 
 @lambda f: ft.update_wrapper(lambda lines: f(tuple(lines)), f)
 @ft.lru_cache(maxsize=1)
