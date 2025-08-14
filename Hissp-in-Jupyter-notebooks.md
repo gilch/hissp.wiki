@@ -52,7 +52,7 @@ Beware that the compilation unit is the whole cell, not the individual top-level
 
 [Click to try Lissp on Pyodide now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20c%3A__import__%28%27hissp%27%29.reader.Lissp%28env%3Dglobals%28%29%29.compile%28%27%27.join%28c%29%29.splitlines%28keepends%3D1%29%29)
 
-[Or click to open a Jupyterlite lab environment](https://jupyter.org/try-jupyter/lab/) and paste the toggle code above into a Pyodide notebook or console.
+[Or click to open a Jupyterlite lab environment](https://jupyter.org/try-jupyter/lab/) and paste the micropip install and Lissp/Python toggle code above into a Pyodide notebook.
 
 ## REPL Inputs
 
