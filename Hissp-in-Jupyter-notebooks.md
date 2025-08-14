@@ -8,7 +8,7 @@ so there are a number of ways to run Hissp in the IPython kernel,
 which can be mixed with normal Python code.
 
 If you're using [Jupyterlite](https://github.com/jupyterlite/jupyterlite)
-and a Pyodide kernel,
+and a [Pyodide](https://pyodide.org/en/stable/) kernel,
 you can install the stable version of Hissp from PyPI via `micropip`:
 ```python
 import micropip
