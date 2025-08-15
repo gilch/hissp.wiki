@@ -193,12 +193,14 @@ A magic defined outside the notebook can't simply use `globals()`,
 as that refers to the defining module's, not the calling module's. Do this instead:
 ```python
 @magic.needs_local_scope
-def lissp(_line, cell, local_env):
+def lissp(_line, cell, local_env, _reader=hissp.reader.Lissp()):
+    _reader.env = local_env
     last = None
-    for form in hissp.reader.Lissp(env=local_env).reads(cell):
+    for form in _reader.reads(cell):
         last = hissp.evaluate(form, local_env)
     return last
 ```
+We don't have the `env` at definition time to put in the `_reader` default, but `Lissp` has an `env` property you can set later.
 
 ### Getting the Bundled Goodies
 
