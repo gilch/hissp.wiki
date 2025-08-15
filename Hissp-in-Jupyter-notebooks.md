@@ -141,11 +141,13 @@ import hissp
 from IPython.core import magic
 
 @magic.register_cell_magic
-def lissp(_line, cell):
-    hissp.reader.Lissp(env=globals(), evaluate=True).compile(cell)
+def lissp(_line, cell, _reader=hissp.reader.Lissp(env=globals(), evaluate=True)):
+    _reader.compile(cell)
 ```
 Once evaluated in a cell, you can begin any cell with a `%%lissp` line and it will run the rest like a Lissp module.
 The use of the `globals()` namespace means that global definitions are shared between the Lissp and Python cells.
+
+The `_reader` is a mutable default argument on purpose. A `Lissp` object is supposed to count how many templates it's seen so it can give each gensym a unique hash, even if the code happens to be identical. It makes sense to reset this when compiling whole files for reproducible builds (each invocation of `hissp.transpile()` will create a new reader), but in a REPL or notebook environment, we should keep using the same one for the whole session. A global would also work here, but it pollutes the namespace and the magic would break if it's ever accidentally deleted. The magic function is the only thing using it, so it makes the most sense for it to live there.
 
 ### Getting Results
 
@@ -161,9 +163,9 @@ import hissp
 from IPython.core import magic
 
 @magic.register_cell_magic
-def lissp(_line, cell):
+def lissp(_line, cell, _reader=hissp.reader.Lissp(env=globals())):
     last = None
-    for form in hissp.reader.Lissp(env=globals()).reads(cell):
+    for form in _reader.reads(cell):
         last = hissp.evaluate(form)
     return last
 ```
