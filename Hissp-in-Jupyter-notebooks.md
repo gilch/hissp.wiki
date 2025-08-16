@@ -58,7 +58,7 @@ Beware that the compilation unit is the whole cell, not the individual top-level
 
 IPython automatically strips the `>>>` and `...` prompts produced by the interactive Python interpreter, meaning you can paste input lines from a session into notebook cells and they will still work.
 
-The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompts start with a `#`, which is the character for a Python line comment, so those lines will be ignored. That means you can paste your lines of Lissp input plus their following Python compilation sent to the Python interpreter from a Lissp REPL session (including all the prompts) into a notebook cell running the IPython kernel and it should just work. Jupyter can also export such a notebook as a Python module, and that will also work.
+The Lissp REPL also uses this format, and the Lissp `#> ` and `#..` prompts start with a `#`, which is the character for a Python line comment, so those lines will be ignored. That means you can paste your lines of Lissp input plus their following Python compilation sent to the Python interpreter from a `LisspREPL` session (including all the prompts) into a notebook cell running the IPython kernel and it should just work. Jupyter can also export such a notebook as a Python module, and that will also work.
 
 ## Script Magic
 
