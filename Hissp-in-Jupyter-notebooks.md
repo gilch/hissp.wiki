@@ -251,19 +251,20 @@ Applying `hissp..readerless` to the form (the quoted Lissp expression)
 shows its compilation without evaluating it.
 
 If you find yourself doing this often enough,
-it might be worth another cell magic:
+it might be worth modifying the cell magic:
 ```python
 @magic.register_cell_magic
-def lisspy(_line, cell):
+def lissp(line, cell, _reader=hissp.reader.Lissp(env=globals())):
     import sys
     last = None
-    for form in hissp.reader.Lissp(env=globals()).reads(cell):
+    for form in _reader.reads(cell):
         python = hissp.readerless(form)
-        print(python, file=sys.stderr)
+        if line:
+            print(python, file=sys.stderr)
         last = eval(python)
     return last
 ```
-Now you can append a `y` to the `%%lissp` and re-evaluate the cell to see its Python compilation as well.
+Now you can add any line argument, like `%%lissp ?` and re-evaluate the cell to see its Python compilation as well.
 
 ## Lissp Notebooks
 
