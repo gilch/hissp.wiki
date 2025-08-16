@@ -272,6 +272,8 @@ Now you can add any line argument, like `%%lissp ?` and re-evaluate the cell to 
 
 Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a transformation function to run the compiler to IPython's preprocessing hooks:
 ```python
+import hissp
+
 def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
     return _reader.compile(''.join(lines)).splitlines(keepends=True)
 
@@ -294,12 +296,16 @@ Lissp can pass any lines through unmodified by wrapping them in `|`-`|` and it d
 
 A slightly modified transformer could avoid preprocessing when there's a cell magic:
 ```python
+import hissp
+
 def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
     if lines[0] == '%%IPython\n':
         return lines[1:]
     if lines[0].startswith('%%'):
         return lines
     return _reader.compile(''.join(lines)).splitlines(keepends=True)
+
+get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
 The first `if` adds an `%%IPython` pseudo-cell magic to return the remainder of the cell's lines, which are processed as a normal IPython cell. It could also be followed by a normal cell magic on the next line, but the second `if` skips processing if the first line starts with `%%`, so this isn't required. You could write a version using either. If you only use the second (for cell magics), you could instead define a cell magic as normal to no-op for a normal IPython cell, or just use injections from Lissp when you need some Python.
 
@@ -325,6 +331,8 @@ import functools as ft, hissp
 @ft.lru_cache(maxsize=1)
 def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
     return _reader.compile(''.join(lines)).splitlines(keepends=True)
+
+get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
 The cache need only have size 1 to deal with the problem case of multiple compilations of the same input in a row. IPython passes in a list, which isn't hashable, so we need to transform it into a tuple before caching. That's what the extra decorator is for.
 
@@ -339,6 +347,8 @@ import functools as ft, sys, hissp
 def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
     print(code:=_reader.compile(''.join(lines)), file=sys.stderr)
     return code.splitlines(keepends=True)
+
+get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
 This version will print the Python compilation to `stderr` for every cell by default, like the `LisspREPL`. Running the cell again will hide it (because it will use the cached value instead of running the function again).
 
