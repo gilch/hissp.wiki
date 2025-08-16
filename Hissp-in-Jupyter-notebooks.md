@@ -279,21 +279,12 @@ get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
 Any cells run after this executes must be written in Lissp.
 
-You can switch back to Python using
+You can undo this and switch back to Python using
 ```lisp
 |get_ipython().input_transformers_cleanup.pop()|
 ```
 to remove the `transform_lissp_to_python()` function from the list of input transformers.
-
-Or you can use a single cell like this to toggle:
-```python
-0;get_ipython().input_transformers_cleanup.append(lambda c:__import__('hissp').reader.Lissp(env=globals()).compile(''.join(c)).splitlines(keepends=1));"""
-|get_ipython().input_transformers_cleanup.pop()|'IPython
-;;""";'Lissp'  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-```
-This is valid in both languages, but what it does depends on which. It also conveniently prints out which language is current.
-
-Beware that switching back to Python with this code just pops off the last transformer without checking. If you need to add another one, you can safely append it from IPython mode, but you need to insert it before the last from Lissp mode for the toggle cell to continue working correctly. If it really needs to come after for some reason, you'll have to modify the toggle code to fit your use case.
+Remember that you can inject Python in Lissp.
 
 ### Using Magics
 
