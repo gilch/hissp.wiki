@@ -90,7 +90,7 @@ Jupyter notebook cells also have the concept of an output value,
 and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
 These are called [rich outputs](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#rich-outputs).
 Call `IPython.display.display()` instead of `print()` to display a rich output in the Hissp code,
-even if it's not the result of the cell. (This is normally already imported for you by IPython.)
+even if it's not the result of the cell. (This is normally added to the builtins for you by IPython.)
 
 ### Code Wrap Magic
 
@@ -104,7 +104,7 @@ For example:
 %%code_wrap hissp
 __code__
 if 'FORM' in globals():
-    display(hissp.evaluate(FORM))  # from IPython.display
+    display(hissp.evaluate(FORM))
     del FORM
 __ret__
 ```
