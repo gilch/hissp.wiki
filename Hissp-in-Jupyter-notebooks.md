@@ -71,6 +71,8 @@ for example, by recompiling a separate `.lissp` file to `.py` for import.
 You can save the output or run the subprocess in the background and get it through a pipe.
 See the [`%%script` documentation](https://ipython.readthedocs.io/en/stable/interactive/magics.html#cellmagic-script) for how.
 
+Hissp need not even be installed in the notebook's environment for this to work. The `%%script python -m hissp` form can use Python's other command-line options and could be an absolute path to a venv where the `hissp` package is installed. If you use this to invoke the transpiler and haven't broken Hissp's standalone property in your code, you should be able to import the resulting `.py` files even without a local `hissp` package install.
+
 ## Readerless Mode
 
 Hissp code is Python data.
