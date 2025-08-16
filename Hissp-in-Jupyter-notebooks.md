@@ -274,9 +274,8 @@ Now you can add any line argument, like `%%lissp ?` and re-evaluate the cell to 
 
 Lissp compiles to Python, so an IPython notebook's default code cell language can be switched to Lissp by adding a transformation function to run the compiler to IPython's preprocessing hooks:
 ```python
-def transform_lissp_to_python(lines):
-    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
-    return code.splitlines(keepends=True)
+def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
+    return _reader.compile(''.join(lines)).splitlines(keepends=True)
 
 get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
