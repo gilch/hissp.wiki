@@ -25,7 +25,7 @@ Paste the following into an IPython cell (notebook or console):
 ```python
 from functools import reduce;import hissp;from IPython.core import magic
 @magic.register_cell_magic  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-def lissp(_,c,r=hissp.reader.Lissp(env=globals())):return reduce(lambda _,x:hissp.evaluate(x),r.reads(c),None)
+def lissp(_,c,r=hissp.reader.Lissp(env=vars())):return reduce(lambda _,x:hissp.evaluate(x),r.reads(c),None)
 ```
 Put a `%%lissp` line at the top of any cell with Lissp code in the same session.
 
@@ -36,7 +36,7 @@ start with the prelude:
 hissp..prelude#:
 ```
 
-[Click to try the `%%lissp` magic now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&execute=0&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Afrom%20functools%20import%20reduce%3Bimport%20hissp%3Bfrom%20IPython.core%20import%20magic%0A%40magic.register_cell_magic%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0Adef%20lissp%28_%2Cc%2Cr%3Dhissp.reader.Lissp%28env%3Dglobals%28%29%29%29%3Areturn%20reduce%28lambda%20_%2Cx%3Ahissp.evaluate%28x%29%2Cr.reads%28c%29%2CNone%29)
+[Click to try the `%%lissp` magic now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&execute=0&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Afrom%20functools%20import%20reduce%3Bimport%20hissp%3Bfrom%20IPython.core%20import%20magic%0A%40magic.register_cell_magic%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0Adef%20lissp%28_%2Cc%2Cr%3Dhissp.reader.Lissp%28env%3Dvars%28%29%29%29%3Areturn%20reduce%28lambda%20_%2Cx%3Ahissp.evaluate%28x%29%2Cr.reads%28c%29%2CNone%29)
 
 #### Lissp Transformation
 
@@ -44,13 +44,13 @@ Paste the following into an IPython cell:
 ```python
 get_ipython().input_transformers_cleanup.append(lambda L,r=__import__
 ('hissp')  # https://github.com/gilch/hissp/wiki/Hissp-in-Jupyter-notebooks
-.reader.Lissp(env=globals()):r.compile(''.join(L)).splitlines(keepends=1))
+.reader.Lissp(env=vars()):r.compile(''.join(L)).splitlines(keepends=1))
 ```
 Run it to make the Notebook language Lissp. Remember, you can still inject Python.
 
 Beware that the compilation unit is the whole cell, not the individual top-level forms as in a `.lissp` file.
 
-[Click to try Lissp on Pyodide now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20L%2Cr%3D__import__%0A%28%27hissp%27%29%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0A.reader.Lissp%28env%3Dglobals%28%29%29%3Ar.compile%28%27%27.join%28L%29%29.splitlines%28keepends%3D1%29%29)
+[Click to try Lissp on Pyodide now.](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&promptCellPosition=left&code=import%20micropip%3Bawait%20micropip.install%28%27hissp%27%29%0Aget_ipython%28%29.input_transformers_cleanup.append%28lambda%20L%2Cr%3D__import__%0A%28%27hissp%27%29%20%20%23%20https%3A%2F%2Fgithub.com%2Fgilch%2Fhissp%2Fwiki%2FHissp-in-Jupyter-notebooks%0A.reader.Lissp%28env%3Dvars%28%29%29%3Ar.compile%28%27%27.join%28L%29%29.splitlines%28keepends%3D1%29%29)
 
 ## REPL Inputs
 
