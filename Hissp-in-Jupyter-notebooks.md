@@ -323,9 +323,8 @@ import functools as ft, hissp
 
 @lambda f: ft.update_wrapper(lambda lines: f(tuple(lines)), f)
 @ft.lru_cache(maxsize=1)
-def transform_lissp_to_python(lines):
-    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
-    return code.splitlines(keepends=True)
+def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
+    return _reader.compile(''.join(lines)).splitlines(keepends=True)
 ```
 The cache need only have size 1 to deal with the problem case of multiple compilations of the same input in a row. IPython passes in a list, which isn't hashable, so we need to transform it into a tuple before caching. That's what the extra decorator is for.
 
@@ -337,9 +336,8 @@ import functools as ft, sys, hissp
 
 @lambda f: ft.update_wrapper(lambda lines: f(tuple(lines)), f)
 @ft.lru_cache(maxsize=1)
-def transform_lissp_to_python(lines):
-    code = hissp.reader.Lissp(env=globals()).compile(''.join(lines))
-    print(code, file=sys.stderr)
+def transform_lissp_to_python(lines, _reader=hissp.reader.Lissp(env=globals())):
+    print(code:=_reader.compile(''.join(lines)), file=sys.stderr)
     return code.splitlines(keepends=True)
 ```
 This version will print the Python compilation to `stderr` for every cell by default, like the `LisspREPL`. Running the cell again will hide it (because it will use the cached value instead of running the function again).
