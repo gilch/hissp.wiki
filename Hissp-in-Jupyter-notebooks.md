@@ -91,8 +91,8 @@ While it's easy to explicitly `print()` any results you want to see,
 Jupyter notebook cells also have the concept of an output value,
 and may have rendering capabilities more advanced than plain text for certain object types (e.g., Pandas frames).
 These are called [rich outputs](https://ipython.readthedocs.io/en/stable/interactive/plotting.html#rich-outputs).
-Call `IPython.display.display()` instead of `print()` to display a rich output,
-even if it's not the result of the cell.
+Call `IPython.display.display()` instead of `print()` to display a rich output in the Hissp code,
+even if it's not the result of the cell. (This is normally already imported for you by IPython.)
 
 ### Code Wrap Magic
 
