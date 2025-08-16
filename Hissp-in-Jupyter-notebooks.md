@@ -194,6 +194,9 @@ Note the recommendation about using `%load_ext` rather than registering magics o
 A magic defined outside the notebook can't simply use `globals()`,
 as that refers to the defining module's, not the calling module's. Do this instead:
 ```python
+import hissp
+from IPython.core import magic
+
 _reader=hissp.reader.Lissp()
 
 @magic.needs_local_scope
@@ -255,6 +258,9 @@ shows its compilation without evaluating it.
 If you find yourself doing this often enough,
 it might be worth modifying the cell magic:
 ```python
+import hissp
+from IPython.core import magic
+
 @magic.register_cell_magic
 def lissp(line, cell, _reader=hissp.reader.Lissp(env=globals())):
     import sys
