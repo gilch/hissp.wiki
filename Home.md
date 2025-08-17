@@ -216,6 +216,7 @@ But there are other styles that do, for example,
 while the Lissp prompts look like Python comments.
 IPython strips Python prompts by default,
 so you can paste the prompt lines of a `LisspREPL` session into a notebook cell and it should just work.
+You may want to collapse these cells for better presentation.
 
 ### Readerless Mode Workflow
 
@@ -224,7 +225,7 @@ Hissp doesn't need to generate `.py` files to work. It does need to generate Pyt
 But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`, although even that [doesn't *need* it](https://github.com/python/cpython/issues/48224)). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
 
 Hissp provides three readerless-mode convenience functions:
-`hissp.readerless()`, which returns the Python compilation of a single Hissp without executing it;
+`hissp.readerless()`, which returns the Python compilation of a single Hissp form without executing it;
 `hissp.evaluate()`, which evaluates a single Hissp form and returns its result;
 and `hissp.execute()`, which executes any number of Hissp forms (effectively, entire embedded modules) and returns their Python compilation.
 More advanced usage might require instantiating or even subclassing the Hissp compiler.
@@ -239,3 +240,5 @@ although it's just being used as a function namespace, so they're not technicall
 Some cases might add imports in the class body or subclass other `_macro_` classes to inherit a basic set.
 Advanced `_macro_` objects may be instances of a class that overrides `__getattr__` (or even `__getattribute__`) for dynamic macro names.
 In this case, because `_macro_` is an instance, `@staticmethod` may be required for the non-dynamic names.
+
+When debugging dynamically generated Hissp, try running it through `pprint.pp()` to make it more readable. You can also inspect the Python compilation.
