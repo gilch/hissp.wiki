@@ -90,28 +90,29 @@ If you forget which module you're working in, try
 #> __name__
 ```
 
-Note that refreshing is a convenience command for a two-part process.
-It first transpiles the file from `.lissp` to `.py` (which compiles and executes each top-level form in turn),
-and then reloads the resulting `.py` module.
-Any import-time side effects will happen for each of these steps.
-The top-level forms of Lissp modules should be idempotent definition forms.
-If you still need side effects, guard them using the
-```lisp
-(when (eq __name__ '__main__)
-  (main))
-```
-pattern (where `main` is whatever effects).
-<details><summary>(without the prelude...)</summary>
-
-In standard Hissp:
-```lisp
-((.get (dict : __main__ main) __name__ (lambda :)))
-```
-Or, more compactly, via a Python injection:
-```lisp
-|if __name__=='__main__':main()|
-```
-</details>
+> [!NOTE]
+> Refreshing is a convenience command for a two-part process.
+> It first transpiles the file from `.lissp` to `.py` (which compiles and executes each top-level form in turn),
+> and then reloads the resulting `.py` module.
+> Any import-time side effects will happen for both of these steps.
+> The top-level forms of Lissp modules should be idempotent definition forms.
+> If you still need side effects, guard them using the
+> ```lisp
+> (when (eq __name__ '__main__)
+>   (main))
+> ```
+> pattern (where `main` is whatever effects).
+> <details><summary>(without the prelude...)</summary>
+> 
+> In standard Hissp:
+> ```lisp
+> ((.get (dict : __main__ main) __name__ (lambda :)))
+> ```
+> Or, more compactly, via a Python injection:
+> ```lisp
+> |if __name__=='__main__':main()|
+> ```
+> </details>
 
 ### The Refresh Cycle
 Add or update definitions in your editor, make sure it saved the file, and use
