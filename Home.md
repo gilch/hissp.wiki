@@ -77,3 +77,49 @@ If you remove or rename a definition, remember it will persist in the namespace 
 See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
 
 You can enter small amounts of Lissp code directly in the REPL, but more complicated tests or things more than a few lines should be composed in the editor and then sent to the REPL. Your editor is for editing. The REPL isn't good at that; it only has basic line entry. You can hide experimental module code from a refresh by using the discard tag (`_#`), which can drop any expression (although it still gets *read*, which runs tags), even a tuple and its contents. Rather than throwing away these manual tests, once they're working, upgrade them to top-level `assure` forms, copy REPL snippets into `doctest`s to document usage, or rewrite them as full `unittest`s.
+
+### Script Workflow
+
+The `lissp` (or `python -m hissp`) command can run a `.lissp` file as the main module without generating a `.py` file for it. It will also ignore a shebang line, which can be an absolute path to the `lissp` command in a venv. Use the same workflow you'd use in Python, except the language is Lissp.
+
+### Package Workflow
+
+The REPL-driven module workflow also works for modules in packages.
+However, especially in larger projects, or projects that are mainly Python,
+you may want to trigger transpilation automatically on package import.
+
+Add
+```
+import hissp
+
+hissp.transpile(__name__, 'foo', 'bar')
+```
+to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the other modules in the package. There should be a corresponding `foo.lissp`, `bar.lissp`, etc. file for this to work, which `transpile` will generate corresponding `.py` files for. Add/remove/rename the listed names whenever you add/remove/rename the `.lissp` files, or if you want to stop compiling one for some reason.
+
+This form violates Hissp's standalone property. This is fine if Hissp is a dependency,
+but you could also disable this code in various ways. For example,
+```
+try:
+   import hissp
+except ModuleNotFoundError:
+    pass
+else:
+    hissp.transpile(__name__, 'foo', 'bar')
+```
+or, more compactly,
+```
+with __import__('contextlib').suppress(ModuleNotFoundError):
+    __import__('hissp').transpile(__name__, 'foo', 'bar')
+```
+or, more explicitly
+```
+import os
+
+if os.getenv('COMPILE_HISSP'):
+    import hissp
+    hissp.transpile(__name__, 'foo', 'bar')
+```
+or cherry pick alternate __init__.py files on a deployment branch, etc.
+
+You can also call `hissp.transpile()` from the main module for the same package-style transpilation of non-packaged modules.
+
