@@ -12,11 +12,11 @@ Welcome to the Hissp wiki!
 
 Try Lissp on Pyodide [directly in your browser](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&code=i=__import__;await+i("micropip").install("hissp");get_ipython().input_transformers_cleanup.insert(0,(lambda+f:lambda+L:f(tuple(L)))(i("functools").lru_cache(maxsize=1)(lambda+L,i=i,r=i("hissp").reader.Lissp(env=vars()):L+if+L[0].startswith(">>>")else(c:=r.compile("".join(L)),print(c,file=i("sys").stderr))[0].splitlines(keepends=1))));_macro_=i("copy").copy(i("hissp")._macro_);del+i) with the [Hissp Primer](https://hissp.readthedocs.io/en/stable/primer.html) or the [Lissp Whirlwind Tour](https://hissp.readthedocs.io/en/stable/lissp_whirlwind_tour.html). Include the Python prompt (`>>> `) to enter any Python code, but enter the Lissp directly.
 
-See the other wiki pages for how to set up Emacs or a Jupyter notebook for Hissp development, and for cheat sheets for those familiar with certain other languages.
+See the other wiki pages for how to set up a development environment, and for cheat sheets for those familiar with certain other languages.
 
 ## Lissp Module Development Workflow
 
-The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
+The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files, and can at least help balance parentheses with Ctrl+0). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
 
 Create a Lissp file, like `foo.lissp` in your editor. You probably want a prelude, but this is optional. Hissp bundles a small one. Add it to your Lissp file in the editor:
 ```lisp
@@ -76,4 +76,4 @@ If you remove or rename a definition, remember it will persist in the namespace 
 ```
 See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
 
-You can enter small amounts of Lissp code directly in the REPL, but more complicated tests or things more than a few lines should be composed in the editor and then sent to the REPL. Your editor is for editing. The REPL isn't good at that; it only has basic line entry. You can hide experimental module code from a refresh by using the discard tag (`_#`), which can drop any expression (although it still gets *read*, which runs tags), even a tuple and its contents. Rather than throwing away these manual tests, once they're working, upgrade them to top-level `assure` forms, copy them into `doctest`s to document usage, or rewrite them as full `unittest`s.
+You can enter small amounts of Lissp code directly in the REPL, but more complicated tests or things more than a few lines should be composed in the editor and then sent to the REPL. Your editor is for editing. The REPL isn't good at that; it only has basic line entry. You can hide experimental module code from a refresh by using the discard tag (`_#`), which can drop any expression (although it still gets *read*, which runs tags), even a tuple and its contents. Rather than throwing away these manual tests, once they're working, upgrade them to top-level `assure` forms, copy REPL snippets into `doctest`s to document usage, or rewrite them as full `unittest`s.
