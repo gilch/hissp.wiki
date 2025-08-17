@@ -14,7 +14,12 @@ Try Lissp on Pyodide [directly in your browser](https://jupyterlite.github.io/de
 
 See the other wiki pages for how to set up a development environment, and for cheat sheets for those familiar with certain other languages.
 
-## Lissp Module Development Workflow
+## Development Workflows
+
+Lisp traditionally has a more interactive development workflow than you may be used to.
+But Hissp was designed to fit into Python projects and can approximate either style.
+
+### Lissp Module Workflow
 
 The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files, and can at least help balance parentheses with Ctrl+0). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
 
@@ -111,7 +116,7 @@ If you forget which module you're working in, try
 > > ```
 > </details>
 
-### The Refresh Cycle
+#### The Refresh Cycle
 Add or update definitions in your editor, make sure it saved the file, and use
 ```
 #> H##refresh :
@@ -142,6 +147,8 @@ You can enter small amounts of Lissp code directly in the REPL, but more complic
 
 The `lissp` (or `python -m hissp`) command can run a `.lissp` file as the main module without generating a `.py` file for it. It will also ignore a shebang line, which can be an absolute path to the `lissp` command in a venv. Use the same workflow you'd use in Python, except the language is Lissp.
 
+The module workflow with the aforementioned "name equals main" guard for side effects can also work.
+
 ### Package Workflow
 
 The REPL-driven module workflow also works for modules in packages.
@@ -154,34 +161,35 @@ import hissp
 
 hissp.transpile(__name__, 'foo', 'bar')
 ```
-to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the other modules in the package. There should be a corresponding `foo.lissp`, `bar.lissp`, etc. file for this to work, which `transpile` will generate corresponding `.py` files for. Add/remove/rename the listed names whenever you add/remove/rename the `.lissp` files, or if you want to stop compiling one for some reason.
+to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the other modules in the package. There should be a corresponding `foo.lissp`, `bar.lissp`, etc. file for this to work, which `transpile` will generate corresponding `.py` files for. Add/remove/rename the listed names whenever you add/remove/rename the `.lissp` files, or if you want to stop compiling one for some reason. You can also call `hissp.transpile()` from the main module for the same package-style transpilation of non-packaged modules.
 
-This form violates Hissp's standalone property. This is fine if Hissp is a dependency,
-but you could also disable this code in various ways. For example,
-```python
-try:
-   import hissp
-except ModuleNotFoundError:
-    pass
-else:
-    hissp.transpile(__name__, 'foo', 'bar')
-```
-or, more compactly,
-```python
-with __import__('contextlib').suppress(ModuleNotFoundError):
-    __import__('hissp').transpile(__name__, 'foo', 'bar')
-```
-or, more explicitly,
-```python
-import os
-
-if os.getenv('TRANSPILING_LISSP'):
-    import hissp
-    hissp.transpile(__name__, 'foo', 'bar')
-```
-or cherry pick alternate `__init__.py` files on a deployment branch, etc.
-
-You can also call `hissp.transpile()` from the main module for the same package-style transpilation of non-packaged modules.
+> [!Note]
+> This form violates Hissp's standalone property. This is fine if Hissp is a dependency, but 
+> <details> <summary>you could also disable this code in various ways...</summary>
+>
+> > ```python
+> > try:
+> >    import hissp
+> > except ModuleNotFoundError:
+> >     pass
+> > else:
+> >     hissp.transpile(__name__, 'foo', 'bar')
+> > ```
+> > or, more compactly,
+> > ```python
+> > with __import__('contextlib').suppress(ModuleNotFoundError):
+> >     __import__('hissp').transpile(__name__, 'foo', 'bar')
+> > ```
+> > or, more explicitly,
+> > ```python
+> > import os
+> >
+> > if os.getenv('TRANSPILING_LISSP'):
+> >     import hissp
+> >     hissp.transpile(__name__, 'foo', 'bar')
+> > ```
+> > or cherry pick alternate `__init__.py` files on a deployment branch, etc.
+> </details>
 
 ### Notebook Workflow
 
