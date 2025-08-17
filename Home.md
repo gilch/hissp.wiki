@@ -20,29 +20,45 @@ The usual workflow for developing a Lissp module is REPL-driven. At minimum, you
 
 Create a Lissp file, like `foo.lissp` in your editor. You probably want a prelude, but this is optional. Hissp bundles a small one. Add it to your Lissp file in the editor:
 ```lisp
+;; file foo.lissp
 hissp..prelude#:
 ```
-Activate your venv if you're using one, and change to your project source directory. Start the REPL in your terminal with
+Activate your venv (if you're using one) and change to your project source directory. Start the REPL in your terminal with
 ```console
 $ lissp
 ```
-or
+<details> <summary>(additional options...)</summary>
+
+You can start the LisspREPL with
 ```console
 $ python -m hissp
 ```
-or, if starting from a Python REPL (e.g., in IDLE),
-you need to make sure your working directory is your project source directory.
+This form allows additional Python options, like
+```
+$ python -Om hissp
+```
+to disable `__debug__`/assertions.
+***
+</details>
+
+<details> <summary>(or, if starting from a Python REPL...)</summary>
+
+(For example, in IDLE.)
+You need to make sure your working directory is your project source directory.
 ```pycon
 >>> import os; os.getcwd()
 ```
-Fix that if it isn't (e.g., start IDLE using `python -m idlelib` from the directory).
+Fix that if it isn't (e.g., start IDLE using `python -m idlelib` from the directory, or use `os.chdir()`).
 Then start the Lissp REPL:
 ```pycon
 >>> import hissp; hissp.interact()
 ```
+***
+</details>
+
 Compile and load your Lissp module with the Lissp REPL:
 ```lisp
-#> hissp..refresh# 'foo
+#> hissp..refresh#'foo
 ```
 This generates a corresponding `foo.py` file.
 
@@ -50,6 +66,21 @@ Then launch a subREPL in the new module it returned:
 ```
 #> hissp..subrepl#_
 ```
+
+<details><summary>(alternatively...)</summary>
+
+You can do this in one line if you like:
+```
+#> hissp..subrepl#hissp..refresh#'foo
+```
+or later via any expression evaluating to the module,
+like a module handle:
+```
+#> hissp..subrepl#foo.
+```
+***
+</details>
+
 You can quit a subREPL with EOF (Usually Ctrl+D, but may be Ctrl-Z in some Windows terminals.),
 and start a subREPL in some other module (even pure Python modules).
 As long as you don't end the Python session, the module state is preserved,
@@ -58,6 +89,30 @@ If you forget which module you're working in, try
 ```
 #> __name__
 ```
+
+Note that refreshing is a convenience command for a two-part process.
+It first transpiles the file from `.lissp` to `.py` (which compiles and executes each top-level form in turn),
+and then reloads the resulting `.py` module.
+Any import-time side effects will happen for each of these steps.
+The top-level forms of Lissp modules should be idempotent definition forms.
+If you still need side effects, guard them using the
+```lisp
+(when (eq __name__ '__main__)
+  (main))
+```
+pattern (where `main` is whatever effects).
+<details><summary>(without the prelude...)</summary>
+
+In standard Hissp:
+```lisp
+((.get (dict : __main__ main) __name__ (lambda :)))
+```
+Or, more compactly, via a Python injection:
+```lisp
+|if __name__=='__main__':main()|
+```
+</details>
+
 ### The Refresh Cycle
 Add or update definitions in your editor, make sure it saved the file, and use
 ```
