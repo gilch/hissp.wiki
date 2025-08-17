@@ -12,6 +12,58 @@ Welcome to the Hissp wiki!
 
 Try Lissp on Pyodide [directly in your browser](https://jupyterlite.github.io/demo/repl/index.html?toolbar=1&kernel=python&code=i=__import__;await+i("micropip").install("hissp");get_ipython().input_transformers_cleanup.insert(0,(lambda+f:lambda+L:f(tuple(L)))(i("functools").lru_cache(maxsize=1)(lambda+L,i=i,r=i("hissp").reader.Lissp(env=vars()):L+if+L[0].startswith(">>>")else(c:=r.compile("".join(L)),print(c,file=i("sys").stderr))[0].splitlines(keepends=1))));_macro_=i("copy").copy(i("hissp")._macro_);del+i) with the [Hissp Primer](https://hissp.readthedocs.io/en/stable/primer.html) or the [Lissp Whirlwind Tour](https://hissp.readthedocs.io/en/stable/lissp_whirlwind_tour.html). Include the Python prompt (`>>> `) to enter any Python code, but enter the Lissp directly.
 
-You can learn Hissp entirely in-browser via [the documentation](https://hissp.readthedocs.io/en/stable/) and [Jupyterlite Lab](https://jupyter.org/try-jupyter/lab/), or install the `hissp` package locally from PyPI in a Python environment. Parinfer is recommended for editing Lisp. It's probably easiest to set up in the [Pulsar](https://web.pulsar-edit.dev/packages/parinfer) editor.
-
 See the other wiki pages for how to set up Emacs or a Jupyter notebook for Hissp development, and for cheat sheets for those familiar with certain other languages.
+
+## Lissp Workflow
+
+The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
+
+Create a Lissp file, like `foo.lissp` in your editor. You probably want a prelude, but this is optional. Hissp bundles a small one. Add it to your Lissp file in the editor:
+```lisp
+hissp..prelude#:
+```
+Activate your venv if you're using one, and change to your project source directory. Start the REPL in your terminal with
+```console
+$ lissp
+```
+or
+```console
+$ python -m hissp
+```
+or, if starting from a Python REPL (e.g., in IDLE),
+you need to make sure your working directory is your project source directory.
+```pycon
+>>> import os; os.getcwd()
+```
+Fix that if it isn't (e.g., start IDLE using `python -m idlelib` from the directory).
+Then start the Lissp REPL:
+```pycon
+>>> import hissp; hissp.interact()
+```
+Compile and load your Lissp module with the Lissp REPL:
+```lisp
+#> hissp..refresh# 'foo
+```
+This generates a corresponding `foo.py` file.
+
+Then launch a subREPL in the new module it returned:
+```
+#> hissp..subrepl#_
+```
+
+### The Refresh Cycle
+Add or update definitions in your editor, make sure it saved the file, and use
+```
+#> hissp..refresh#:
+```
+or, equivalently (if you have the `H#` alias from the prelude)
+```
+#> H##refresh :
+```
+to recompile and reload the subREPL's working module.
+You can repeat this to iteratively refine your definitions without stopping your session or losing your program state.
+
+If you remove or rename a definition, remember it will persist in the namespace until deleted:
+```
+#> (del foo)
+```
