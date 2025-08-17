@@ -6,6 +6,7 @@ Welcome to the Hissp wiki!
   * [stable](https://hissp.readthedocs.io/en/stable/)
 * Talk about your Hissp experience or get support
   * [Hissp Community Chat](https://gitter.im/hissp-lang/community)
+  * [Hissp Forum](https://github.com/gilch/hissp/discussions)
 
 ## Getting Started
 
