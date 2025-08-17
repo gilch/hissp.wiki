@@ -75,3 +75,5 @@ If you remove or rename a definition, remember it will persist in the namespace 
 #> (del foo)
 ```
 See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
+
+You can enter small amounts of Lissp code directly in the REPL, but more complicated tests or things more than a few lines should be composed in the editor and then sent to the REPL. Your editor is for editing. The REPL isn't good at that; it only has basic line entry. You can hide experimental module code from a refresh by using the discard tag (`_#`), which can drop any expression (although it still gets *read*, which runs tags), even a tuple and its contents. Rather than throwing away these manual tests, once they're working, upgrade them to top-level `assure` forms, copy them into `doctest`s to document usage, or rewrite them as full `unittest`s.
