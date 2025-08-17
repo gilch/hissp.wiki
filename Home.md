@@ -183,11 +183,6 @@ to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the
 > > else:
 > >     hissp.transpile(__name__, 'foo', 'bar')
 > > ```
-> > or, more compactly,
-> > ```python
-> > with __import__('contextlib').suppress(ModuleNotFoundError):
-> >     __import__('hissp').transpile(__name__, 'foo', 'bar')
-> > ```
 > > or, more explicitly,
 > > ```python
 > > import os
