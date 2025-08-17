@@ -114,20 +114,27 @@ If you forget which module you're working in, try
 ### The Refresh Cycle
 Add or update definitions in your editor, make sure it saved the file, and use
 ```
-#> hissp..refresh#:
-```
-or, equivalently (if you have the `H#` alias from the prelude),
-```
 #> H##refresh :
 ```
+
 to recompile and reload the subREPL's working module.
 You can repeat this to iteratively refine your definitions without stopping your session or losing your program state.
 
-If you remove or rename a definition, remember it will persist in the namespace until deleted:
-```
-#> (del foo)
-```
-See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
+<details> <summary>(without the prelude...)</summary>
+
+> If you don't have the `H#` alias from the prelude,
+> use the fully qualified tag:
+> ```
+> #> hissp..refresh#:
+> ```
+</details>
+
+> [!Note]
+> If you remove or rename a definition, remember it will persist in the namespace until deleted:
+> ```
+> #> (del foo)
+> ```
+> See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
 
 You can enter small amounts of Lissp code directly in the REPL, but more complicated tests or things more than a few lines should be composed in the editor and then sent to the REPL. Your editor is for editing. The REPL isn't good at that; it only has basic line entry. You can hide experimental module code from a refresh by using the discard tag (`_#`), which can drop any expression (although it still gets *read*, which runs tags), even a tuple and its contents. Rather than throwing away these manual tests, once they're working, upgrade them to top-level `assure` forms, copy REPL snippets into `doctest`s to document usage, or rewrite them as full `unittest`s.
 
