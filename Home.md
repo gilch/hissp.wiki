@@ -136,6 +136,10 @@ You can repeat this to iteratively refine your definitions without stopping your
 > ```
 > #> hissp..refresh#:
 > ```
+> The `:` argument is a convenience, but the named version we used previously will also still work:
+> ```
+> #> hissp..refresh#'foo
+> ```
 </details>
 
 > [!Note]
@@ -195,6 +199,12 @@ to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the
 > > or cherry pick alternate `__init__.py` files on a deployment branch, etc.
 > </details>
 
+#### Static Typing
+
+Hissp has no included support for static typing. Run time uses of type annotations are still available by mutating the appropriate `__annotations__` property. It's a myth that static typing reduces the defect rate in code, which seems to be a near-constant fraction of the number of kilobytes of source code, regardless of language (and whether that language is statically or dynamically typed). Type errors are among the easiest kind to notice and fix, especially with good test coverage and fast feedback from the REPL, while static typing does nothing for the other, bigger problems. Lissp modules control the defect rate *better* than static typing by being *shorter* than the equivalent Python, especially the equivalent Python with verbose static typing annotations, which only bloat the codebase further, and worse, prevent the use of many of the more expressive dynamic approaches that could keep a codebase simpler, because they're too hard to type (if it's possible at all). Of course, it's possible to write bad code in any language. You don't get the benefits of Lissp's conciseness if you don't write it concisely. Keeping it simple has to be a priority.
+
+Nevertheless, if Python project rules *force* the use of static typing on you, you can always write separate `.pyi` files for the Hissp packages it uses, and could even use macros to help generate them.
+
 ### Notebook Workflow
 
 There are numerous methods.
@@ -222,7 +232,7 @@ You may want to collapse these cells for better presentation.
 
 Hissp doesn't need to generate `.py` files to work. It does need to generate Python code, but Python can execute that dynamically, without importing a module, via `eval()` or `exec()`. Python beginners (who know they exist) tend to overuse these functions to accomplish things that Python can handle in simpler ways. Furthermore, running either of these on untrusted inputs is a security risk, so use of these functions is discouraged, and many are under the mistaken impression that they should never be used.
 
-But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`, although even that [doesn't *need* it](https://github.com/python/cpython/issues/48224)). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
+But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`, although even that [doesn't *need* it](https://github.com/python/cpython/issues/48224)). But this kind of string metaprogramming is difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
 
 Hissp provides three readerless-mode convenience functions:
 `hissp.readerless()`, which returns the Python compilation of a single Hissp form without executing it;
