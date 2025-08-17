@@ -16,12 +16,13 @@ See the other wiki pages for how to set up a development environment, and for ch
 
 ## Development Workflows
 
-Lisp traditionally has a more interactive development workflow than you may be used to.
+Lisp traditionally has a more interactive development workflow than you may be used to,
+more like a notebook than a static IDE project.
 But Hissp was designed to fit into Python projects and can approximate either style.
 
 ### Lissp Module Workflow
 
-The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files, and can at least help balance parentheses with Ctrl+0). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
+The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
 
 Create a Lissp file, like `foo.lissp` in your editor. You probably want a prelude, but this is optional. Hissp bundles a small one. Add it to your Lissp file in the editor:
 ```lisp
@@ -34,7 +35,9 @@ $ lissp
 ```
 <details> <summary>(additional options...)</summary>
 
-> You can start the LisspREPL with
+> If using a venv, you can instead use the full path to the `lissp` script without activating first.
+>
+> You can also start the `LisspREPL` without the `lissp` script, with
 > ```console
 > $ python -m hissp
 > ```
@@ -83,10 +86,11 @@ Then launch a subREPL in the new module it returned:
 > ```
 </details>
 
-You can quit a subREPL with EOF (Usually Ctrl+D, but may be Ctrl-Z in some Windows terminals.),
+You can quit a subREPL with EOF (Usually <kbd>Ctrl</kbd>+<kbd>D</kbd>, but may be <kbd>Ctrl</kbd>+<kbd>Z</kbd> in some Windows terminals.),
 and start a subREPL in some other module (even pure Python modules).
 As long as you don't end the Python session, the module state is preserved,
 and you can start a subREPL in that module again to get back to where you were.
+
 If you forget which module you're working in, try
 ```
 #> __name__
@@ -104,7 +108,7 @@ If you forget which module you're working in, try
 >   (main))
 > ```
 > pattern (where `main` is whatever effects).
-> <details><summary>(without the prelude...)</summary>
+> <details><summary>(without bundled macros...)</summary>
 > 
 > > In standard Hissp:
 > > ```lisp
@@ -125,9 +129,9 @@ Add or update definitions in your editor, make sure it saved the file, and use
 to recompile and reload the subREPL's working module.
 You can repeat this to iteratively refine your definitions without stopping your session or losing your program state.
 
-<details> <summary>(without the prelude...)</summary>
+<details> <summary>(without the alias...)</summary>
 
-> If you don't have the `H#` alias from the prelude,
+> If you don't have the `H#` alias for `hissp.` (e.g., from the prelude),
 > use the fully qualified tag:
 > ```
 > #> hissp..refresh#:
@@ -147,7 +151,7 @@ You can enter small amounts of Lissp code directly in the REPL, but more complic
 
 The `lissp` (or `python -m hissp`) command can run a `.lissp` file as the main module without generating a `.py` file for it. It will also ignore a shebang line, which can be an absolute path to the `lissp` command in a venv. Use the same workflow you'd use in Python, except the language is Lissp.
 
-The module workflow with the aforementioned "name equals main" guard for side effects can also work.
+The module workflow with the aforementioned "name equals main" guard for side effects can also work, but this generates a `.py` file. You don't need both files to run the script. You can safely delete the `.py` file once you're done developing (unless you're *also* using it as an importable module). You can always regenerate it from the `.lissp` file. Or, if you'd prefer to use the `.py` file, use a Python shebang. You can put the shebang in a fragment token on the first line, and it will write through. If you respected the standalone property, the `hissp` package need not be installed for that Python interpreter for the `.py` file to work. You probably still want to keep the `.lissp` source in case you want to make modifications later. The `.py` file is just Python, so additions would be easy even without the source, but it's not the preferred form for modifications.
 
 ### Package Workflow
 
@@ -200,6 +204,7 @@ The two main styles are either to add a cell to create a `%%lissp` custom cell m
 or to add a cell to create a preprocessor that compiles Lissp to Python for all code cells.
 The former is for Python-first notebooks that occasionally need Lissp.
 The latter is for Lissp-first notebooks.
+You work with these just like a Python notebook, except the language is Lissp.
 
 Additionally, because Hissp is distributed as a pure-python wheel,
 Pyodide (the web front-end Python kernel used by Jupyterlite) can install it with `micropip`.
@@ -214,9 +219,9 @@ so you can paste the prompt lines of a `LisspREPL` session into a notebook cell 
 
 ### Readerless Mode Workflow
 
-Hissp doesn't need to generate `.py` files to work. It does need to generate Python code, but Python can execute that dynamically, without importing a module, via `eval()`, or `exec()`. Python beginners (who know they exist) tend to overuse these functions to accomplish things that Python can handle in simpler ways. Furthermore, running either of these on user input is a potential security risk, so use of these functions is discouraged, and many are under the mistaken impression that they should never be used.
+Hissp doesn't need to generate `.py` files to work. It does need to generate Python code, but Python can execute that dynamically, without importing a module, via `eval()` or `exec()`. Python beginners (who know they exist) tend to overuse these functions to accomplish things that Python can handle in simpler ways. Furthermore, running either of these on untrusted inputs is a security risk, so use of these functions is discouraged, and many are under the mistaken impression that they should never be used.
 
-But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
+But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`, although even that [doesn't *need* it](https://github.com/python/cpython/issues/48224)). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
 
 Hissp provides three readerless-mode convenience functions:
 `hissp.readerless()`, which returns the Python compilation of a single Hissp without executing it;
