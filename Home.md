@@ -29,31 +29,29 @@ $ lissp
 ```
 <details> <summary>(additional options...)</summary>
 
-You can start the LisspREPL with
-```console
-$ python -m hissp
-```
-This form allows additional Python options, like
-```
-$ python -Om hissp
-```
-to disable `__debug__`/assertions.
-***
+> You can start the LisspREPL with
+> ```console
+> $ python -m hissp
+> ```
+> This form allows additional Python options, like
+> ```
+> $ python -Om hissp
+> ```
+> to disable `__debug__`/assertions.
 </details>
 
 <details> <summary>(or, if starting from a Python REPL...)</summary>
 
-(For example, in IDLE.)
-You need to make sure your working directory is your project source directory.
-```pycon
->>> import os; os.getcwd()
-```
-Fix that if it isn't (e.g., start IDLE using `python -m idlelib` from the directory, or use `os.chdir()`).
-Then start the Lissp REPL:
-```pycon
->>> import hissp; hissp.interact()
-```
-***
+> (For example, in IDLE.)
+> You need to make sure your working directory is your project source directory.
+> ```pycon
+> >>> import os; os.getcwd()
+> ```
+> Fix that if it isn't (e.g., start IDLE using `python -m idlelib` from the directory, or use `os.chdir()`).
+> Then start the Lissp REPL:
+> ```pycon
+> >>> import hissp; hissp.interact()
+> ```
 </details>
 
 Compile and load your Lissp module with the Lissp REPL:
@@ -69,16 +67,15 @@ Then launch a subREPL in the new module it returned:
 
 <details><summary>(alternatively...)</summary>
 
-You can do this in one line if you like:
-```
-#> hissp..subrepl#hissp..refresh#'foo
-```
-or later via any expression evaluating to the module,
-like a module handle:
-```
-#> hissp..subrepl#foo.
-```
-***
+> You can do this in one line if you like:
+> ```
+> #> hissp..subrepl#hissp..refresh#'foo
+> ```
+> or later via any expression evaluating to the module,
+> like a module handle:
+> ```
+> #> hissp..subrepl#foo.
+> ```
 </details>
 
 You can quit a subREPL with EOF (Usually Ctrl+D, but may be Ctrl-Z in some Windows terminals.),
@@ -104,14 +101,14 @@ If you forget which module you're working in, try
 > pattern (where `main` is whatever effects).
 > <details><summary>(without the prelude...)</summary>
 > 
-> In standard Hissp:
-> ```lisp
-> ((.get (dict : __main__ main) __name__ (lambda :)))
-> ```
-> Or, more compactly, via a Python injection:
-> ```lisp
-> |if __name__=='__main__':main()|
-> ```
+> > In standard Hissp:
+> > ```lisp
+> > ((.get (dict : __main__ main) __name__ (lambda :)))
+> > ```
+> > Or, more compactly, via a Python injection:
+> > ```lisp
+> > |if __name__=='__main__':main()|
+> > ```
 > </details>
 
 ### The Refresh Cycle
