@@ -14,7 +14,7 @@ Try Lissp on Pyodide [directly in your browser](https://jupyterlite.github.io/de
 
 See the other wiki pages for how to set up Emacs or a Jupyter notebook for Hissp development, and for cheat sheets for those familiar with certain other languages.
 
-## Lissp Workflow
+## Lissp Module Development Workflow
 
 The usual workflow for developing a Lissp module is REPL-driven. At minimum, you want a terminal running the Lissp REPL and a text editor. Even IDLE will do (it can edit arbitrary text files). Ideally, your editor is Lisp-aware and can easily send snippets to an integrated terminal running the REPL. But a dumb editor and copy-paste to the REPL is sufficient.
 
@@ -50,13 +50,20 @@ Then launch a subREPL in the new module it returned:
 ```
 #> hissp..subrepl#_
 ```
-
+You can quit a subREPL with EOF (Usually Ctrl+D, but may be Ctrl-Z in some Windows terminals.),
+and start a subREPL in some other module (even pure Python modules).
+As long as you don't end the Python session, the module state is preserved,
+and you can start a subREPL in that module again to get back to where you were.
+If you forget which module you're working in, try
+```
+#> __name__
+```
 ### The Refresh Cycle
 Add or update definitions in your editor, make sure it saved the file, and use
 ```
 #> hissp..refresh#:
 ```
-or, equivalently (if you have the `H#` alias from the prelude)
+or, equivalently (if you have the `H#` alias from the prelude),
 ```
 #> H##refresh :
 ```
@@ -67,3 +74,4 @@ If you remove or rename a definition, remember it will persist in the namespace 
 ```
 #> (del foo)
 ```
+See the documentation for [`importlib.reload()`](https://docs.python.org/3/library/importlib.html#importlib.reload) for more on how module reloading works in Python.
