@@ -89,7 +89,7 @@ However, especially in larger projects, or projects that are mainly Python,
 you may want to trigger transpilation automatically on package import.
 
 Add
-```
+```python
 import hissp
 
 hissp.transpile(__name__, 'foo', 'bar')
@@ -98,7 +98,7 @@ to your package `__init__.py`, where `'foo'`, `'bar'`, etc. are the names of the
 
 This form violates Hissp's standalone property. This is fine if Hissp is a dependency,
 but you could also disable this code in various ways. For example,
-```
+```python
 try:
    import hissp
 except ModuleNotFoundError:
@@ -107,12 +107,12 @@ else:
     hissp.transpile(__name__, 'foo', 'bar')
 ```
 or, more compactly,
-```
+```python
 with __import__('contextlib').suppress(ModuleNotFoundError):
     __import__('hissp').transpile(__name__, 'foo', 'bar')
 ```
-or, more explicitly
-```
+or, more explicitly,
+```python
 import os
 
 if os.getenv('TRANSPILING_LISSP'):
