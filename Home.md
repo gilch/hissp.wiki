@@ -198,7 +198,6 @@ See [the dedicated wiki page](https://github.com/gilch/hissp/wiki/Hissp-in-Jupyt
 
 The two main styles are either to add a cell to create a `%%lissp` custom cell magic for writing Lissp cells,
 or to add a cell to create a preprocessor that compiles Lissp to Python for all code cells.
-
 The former is for Python-first notebooks that occasionally need Lissp.
 The latter is for Lissp-first notebooks.
 
@@ -208,22 +207,21 @@ Pyodide (the web front-end Python kernel used by Jupyterlite) can install it wit
 Neither of those styles respects Hissp's standalone property,
 because notebooks are meant to be interactive like the REPL.
 But there are other styles that do, for example,
-LisspREPL sessions show the Python compilation,
+`LisspREPL` sessions show the Python compilation,
 while the Lissp prompts look like Python comments.
 IPython strips Python prompts by default,
 so you can paste the prompt lines of a `LisspREPL` session into a notebook cell and it should just work.
 
 ### Readerless Mode Workflow
 
-Hissp doesn't need to generate `.py` files to work. It does need to generate Python code, but Python can execute that dynamically, without importing a module, via `eval()`, or `exec()`. Python beginners (who know they exist) tend to overuse these functions to accomplish things that Python can handle in simpler ways. Furthermore, running either of these on user input is a potential risk, so use of these functions is discouraged, and many are under the mistaken impression that they should never be used.
+Hissp doesn't need to generate `.py` files to work. It does need to generate Python code, but Python can execute that dynamically, without importing a module, via `eval()`, or `exec()`. Python beginners (who know they exist) tend to overuse these functions to accomplish things that Python can handle in simpler ways. Furthermore, running either of these on user input is a potential security risk, so use of these functions is discouraged, and many are under the mistaken impression that they should never be used.
 
-But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard-library does this (see `namedtuple`). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
+But import-time metaprogramming for things Python *can't* handle in simpler ways is an appropriate use, and even the standard library does this (see `namedtuple`). But this kind of string metaprogramming difficult and error prone. Replacing these kinds of things with a more reliable form of metaprogramming is a major use case of Hissp.
 
 Hissp provides three readerless-mode convenience functions:
 `hissp.readerless()`, which returns the Python compilation of a single Hissp without executing it;
 `hissp.evaluate()`, which evaluates a single Hissp form and returns its result;
 and `hissp.execute()`, which executes any number of Hissp forms (effectively, entire embedded modules) and returns their Python compilation.
-
 More advanced usage might require instantiating or even subclassing the Hissp compiler.
 
 Lissp tags and templates are a reader-level concept, and so are unavailable in readerless mode,
@@ -233,3 +231,6 @@ which effectively replaces these features.
 The `_macro_` namespace is often defined using a class statement in readerless mode, as demonstrated in the README.
 Macro functions can be written in Python as "methods" in the class body,
 although it's just being used as a function namespace, so they're not technically methods and shouldn't have a `self` argument.
+Some cases might add imports in the class body or subclass other `_macro_` classes to inherit a basic set.
+Advanced `_macro_` objects may be instances of a class that overrides `__getattr__` (or even `__getattribute__`) for dynamic macro names.
+In this case, because `_macro_` is an instance, `@staticmethod` may be required for the non-dynamic names.
