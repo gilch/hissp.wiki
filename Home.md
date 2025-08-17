@@ -119,7 +119,7 @@ if os.getenv('TRANSPILING_LISSP'):
     import hissp
     hissp.transpile(__name__, 'foo', 'bar')
 ```
-or cherry pick alternate __init__.py files on a deployment branch, etc.
+or cherry pick alternate `__init__.py` files on a deployment branch, etc.
 
 You can also call `hissp.transpile()` from the main module for the same package-style transpilation of non-packaged modules.
 
