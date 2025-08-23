@@ -10,7 +10,7 @@ Clojure Literals | Alternatives
 `::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
 `nil` | `None` `()`
 `true`/`false` | `True`/`False`
-`##Inf`, `##-Inf`, `##NaN` |  `math..inf`, `builtins..float#\|-inf\|`/`.#(float "-inf")`/`-1e999`, `math..nan`/`\|(1e999-1e999)\|`
+`##Inf`, `##-Inf`, `##NaN` |  `math..inf`, `builtins..float#\|-inf\|`/`.#(float "-inf")` / `-1e999`, `math..nan` / `\|(1e999-1e999)\|`
 `123`/`123N` | `123` (type `int`)
 `1.23` | `1.23` (type `float`)
 `1.23M` | `M#1.23_` (type `decimal.Decimal`)
