@@ -33,11 +33,11 @@ Clojure Collections | Alternatives
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
 `{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type. See example below.
 
-Use a sorted tuple of pairs instead:
+Use a sorted tuple of its `.items` pairs instead:
 ```lisp
 (let (foo (dict))
   (op#setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
-  (.get foo (-> (% 3 4  1 2) .items sorted tuple)) ; -> 5
+  (.get foo (-> (% 3 4  1 2) .items sorted tuple))) ; -> 5
 ```
 A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by keys, then by their `repr`s.) This form is easily converted back to a dict (via `dict`). See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
 
