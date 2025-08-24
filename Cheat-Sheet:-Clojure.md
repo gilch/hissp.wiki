@@ -21,14 +21,28 @@ Clojure Literals | Alternatives
 `\a \b \c` | `"a" "b" "c"` (length-1 strings, like ClojureScript)
 `\newline` | `"\n"`/`"\N{NEW LINE}"`
 `\uABCD`/`\o52` | `"\uABCD"`/`"\52"`
+`\c` | "c". (See Special Reader Syntax table.)
 
 Clojure Collections | Alternatives
 ---|---
 `'(1 2 3)` | `'(1 2 3)` (type `tuple[int, ...]`)
 `'(a "foo bar") | `'(a \|foo bar\|)` (type `tuple[str, ...]`)
-`[1 2 3]` | `(@ 1 2 3)` (type `list`)
-`#{1 2 3}` | `(# 1 2 3)` (type `set`), `(en#frozenset 1 2 3)`
-`{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`)
+`` `(~a ~@b 3) `` | `` `(,a ,@b 3)``
+`[a b c]` | `(@ a b c)` (type `list`, mutable), `(\|\| a b c \|\|)` (type `tuple`)
+`` `[~a ~@b 3] `` | `(@ a :* b 3)`
+`#{1 2 3}` | `(# 1 2 3)` (type `set`, mutable), `(en#frozenset 1 2 3)` (immutable)
+`{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
+`{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
+`{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
+`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type. See example below.
+
+Use a sorted tuple of pairs instead:
+```lisp
+(let (foo (dict))
+  (op#setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
+  (.get foo (-> (% 3 4  1 2) .items sorted tuple)) ; -> 5
+```
+A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup.) This form is easily converted back to a dict (via `dict`). See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
 
 Clojure Special Forms | Alternatives
 ---|---
@@ -137,6 +151,7 @@ Clojure Special Reader Syntax | Alternatives
 `'` | `'`
 `\x` | `"x"`. Use a length-1 string instead (also works in ClojureScript).
 `\space` | `"\N{space}"` (Any Unicode name, not case sensitive.)
+`\uABCD`/`\o52` | `"\uABCD"`/`"\52"`
 `;` | `;` Beware these can be arguments for tags.
 `@` | `(.get`-`)` for context vars. No STM types.
 `^` | `__annotations__` (for classes and functions, maybe with `typing..Annotated`). `attach` (only namespace types). `weakref..WeakKeyDictionary` (Only weakref hashable types. Try Pyrsistent for more hashable collections.) `collections..UserString`, `collections..UserDict`, and `collections..UserList` (namespace alternatives for common non-namespace types). Make a subclass with `type` (for other non-namespace types).
