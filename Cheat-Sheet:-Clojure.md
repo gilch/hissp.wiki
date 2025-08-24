@@ -39,7 +39,7 @@ Use a sorted tuple of pairs instead:
   (op#setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
   (.get foo (-> (% 3 4  1 2) .items sorted tuple)) ; -> 5
 ```
-A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup.) This form is easily converted back to a dict (via `dict`). See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
+A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by keys, then by their `repr`s.) This form is easily converted back to a dict (via `dict`). See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
 
 Clojure Special Forms | Alternatives
 ---|---
