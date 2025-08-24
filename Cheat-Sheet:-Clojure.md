@@ -15,7 +15,7 @@ Clojure Literals | Alternatives
 `##NaN` |  `M#nan`, `math..nan`, `bn##float nan`, `.#(float 'nan)`, `\|(1e999-1e999)\|` (indeterminate form)
 `'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
 `namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
-`:foo` | `:foo` (control word; type `str`) Prefer symbols for mapping's keys.
+`:foo` | `:foo` (control word; type `str`). Prefer symbols for a mapping's keys.
 `::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
 `"a string"` | `"a string"` (type `str`)
 `\c` | `"c"`. (See Special Reader Syntax table.)
@@ -33,13 +33,14 @@ Clojure Collections | Alternatives
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
 `{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type. See example below.
 
-Use a sorted tuple of its `.items` pairs instead:
+Use a sorted tuple of a key dictionary's `.items` pairs instead:
 ```lisp
 (let (foo (dict))
-  (op#setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
+  (setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
   (.get foo (-> (% 3 4  1 2) .items sorted tuple))) ; -> 5
 ```
-A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by keys, then by their `repr`s.) This form is easily converted back to a dict (via `dict`). See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
+Add a tagging element if collisions with tuple keys are a concern.
+A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by the keys, or by their `repr`s.) This form is easily converted back to a dict (via `dict`). Simple helper functions could make this shorter. See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
 
 Clojure Special Forms | Alternatives
 ---|---
@@ -110,11 +111,11 @@ Clojure Macros | Alternatives
 `memfn` | No need. Python's not Java.
 `ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
 `or` | `ors`. Python's truthiness is different from Clojure's.
-`proxy`, `proxy-super` | `type`, probably. Usually not required due to duck typing (ClojureScript either).
+`proxy`, `proxy-super` | `type`, probably. Usually not required, due to duck typing (ClojureScript either).
 `pvalues` | `concurrent.futures..map`
 `refer` | `define` on a fully qualified name. E.g., `(define _macro_.foo bar.._macro_.foo)`
 `refer-clojure` | `prelude`, or custom variants.
-`reify` | `type`, probably. Usually not required due to duck typing.
+`reify` | `type`, probably. Usually not required, due to duck typing.
 `require` | `importlib.`, module handles, `define`, `alias`.
 `some->`/`some->>` | `my#` on `ands`
 `sync` | No STM, but see `sqlite3.`
