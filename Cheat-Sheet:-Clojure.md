@@ -10,15 +10,15 @@ Clojure Literals | Alternatives
 `2/3` | `Q#2/3` (type `fractions.Fraction`)
 `nil` | `None` (Python's null), `()` (empty tuple)
 `true`/`false` | `True`/`False`
-`##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `.#(float 'inf)`, `builtins..float#inf`, `1e999` (overflow)
-`##-Inf` | `M#-inf`, `.#(op#neg math..inf)`, `.#(float "-inf")`, `builtins..float#\|-inf\|`, `-1e999` (underflow)
-`##NaN` |  `M#nan`, `math..nan`, `.#(float 'nan)`, `builtins..float#nan`, `\|(1e999-1e999)\|` (indeterminate form)
+`##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `bn##float inf`, `.#(float 'inf)`, `1e999` (overflow)
+`##-Inf` | `M#-inf`, `.#(neg math..inf)`, `bn##float\|-inf\|`, `.#(float "-inf")`, `-1e999` (underflow)
+`##NaN` |  `M#nan`, `math..nan`, `bn##float nan`, `.#(float 'nan)`, `\|(1e999-1e999)\|` (indeterminate form)
 `'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
 `namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
 `:foo` | `:foo` (control word; type `str`) Prefer symbols for mapping's keys.
 `::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
 `"a string"` | `"a string"` (type `str`)
-`\c` | "c". (See Special Reader Syntax table.)
+`\c` | `"c"`. (See Special Reader Syntax table.)
 
 Clojure Collections | Alternatives
 ---|---
@@ -65,7 +65,7 @@ Clojure Macros | Alternatives
 `alias` | `alias`
 `amap` | `map` and `array.`
 `and` | `ands`. Python's truthiness is different from Clojure's.
-`areduce` | `/#`, `/XY#`, `functools..reduce`
+`areduce` | `/#`, `/XY#`, `ft#reduce`
 `as->` | `-<>>` with `:<>`. Maybe combined with `my#` or `X#` for repeats.
 `assert` | `assure`. See also: `avow`.
 `binding` | `binding` (see `defvar`, `contextvars`). Maybe `unittest.mock.patch` (like `with-redefs`).
@@ -79,7 +79,7 @@ Clojure Macros | Alternatives
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
-`defmulti`/`defmethod`s | `deftypeonce`/`defun`s, probably. Maybe `:@##functools..singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
+`defmulti`/`defmethod`s | `deftypeonce`/`defun`s, probably. Maybe `:@##ft#singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
 `defn` | `defun`
 `defn-` | `defun` and prepend an underscore to the name. Python mostly doesn't enforce privacy, but this is the convention.
 `defonce` | `defonce`
@@ -129,7 +129,7 @@ Clojure Macros | Alternatives
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
 ---|---
-`with-bindings` | `contextvars..copy_context.run`
+`with-bindings` | `(.run (cxv#copy_context)`...
 `with-in-str` | with `mk#patch` on `sys.stdin`, replaced with an `io..StringIO`.
 `with-local-vars` | `my#`
 `with-open` | with `contextlib..closing`
@@ -151,9 +151,9 @@ Clojure Special Reader Syntax | Alternatives
 `\uABCD`/`\o52` | `"\uABCD"`/`"\52"`
 `;` | `;` Beware these can be arguments for tags.
 `@` | `(.get`-`)` for context vars. No STM types.
-`^` | `__annotations__` (for classes and functions, maybe with `typing..Annotated`). `attach` (only namespace types). `weakref..WeakKeyDictionary` (Only weakref hashable types. Try Pyrsistent for more hashable collections.) `collections..UserString`, `collections..UserDict`, and `collections..UserList` (namespace alternatives for common non-namespace types). Make a subclass with `type` (for other non-namespace types).
+`^` | `__annotations__` (for classes and functions, maybe with `typing..Annotated`). `attach` (only namespace types). `weakref..WeakKeyDictionary` (Only weakref hashable types. Try Pyrsistent for more hashable collections.) `col#UserString`, `col#UserDict`, and `col#UserList` (namespace alternatives for common non-namespace types). Make a subclass with `type` (for other non-namespace types).
 `#{`-`}` | `(#`-`)`
-`#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` allows string arguments and caches their patterns automatically.
+`#"regex"` | `re..compile#\|regex\|`. Compiles as a pickle, so no better than run time, but `re.` functions also allow string arguments and it caches their compiled patterns automatically.
 `#'` | `proxy#`. See also: `defvar`, `contextvars`.
 `#(`-`)` | `%#` or `Xᵢ#` from the macro tutorial. See also, `O#`, `X#`, `XY#`, `XYZ#`, `XYZW#`, `en#X#`/`!##`.
 `#_` | `_#`
