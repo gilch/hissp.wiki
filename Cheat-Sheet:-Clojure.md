@@ -20,6 +20,13 @@ Clojure Literals | Alternatives
 `\newline` | `"\n"`/`"\N{NEW LINE}"`
 `\uABCD`/`\o52` | `"\uABCD"`/`"\52"`
 
+Clojure Collections | Alternatives
+---|---
+`'(1 2 3)` | `'(1 2 3)` (type `tuple[int, ...]`)
+`'(a "foo bar") | `'(a |foo bar|)` (type `tuple[str, ...]`)
+`[1 2 3]` | `(@ 1 2 3)` (type `list`)
+`#{1 2 3}` | `(# 1 2 3)` (type `set`), `(en#frozenset 1 2 3)`
+`{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`)
 
 Clojure Special Forms | Alternatives
 ---|---
