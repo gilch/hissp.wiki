@@ -4,17 +4,19 @@ For a more Clojure-like experience, also check out `toolz` (core functions), `py
 
 Clojure Literals | Alternatives
 ---|---
-`'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
-`namespace/foo` | `namespace..foo` (import), `foo#foo` (alias)
-`:foo` | `:foo` (control word; type `str`)
-`::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
-`nil` | `None` `()`
-`true`/`false` | `True`/`False`
-`##Inf`, `##-Inf`, `##NaN` |  `math..inf`, `builtins..float#\|-inf\|`/`.#(float "-inf")` / `-1e999`, `math..nan` / `\|(1e999-1e999)\|`
 `123`/`123N` | `123` (type `int`)
 `1.23` | `1.23` (type `float`)
 `1.23M` | `M#1.23_` (type `decimal.Decimal`)
 `2/3` | `Q#2/3` (type `fractions.Fraction`)
+`nil` | `None` `()`
+`true`/`false` | `True`/`False`
+`##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `.#(float 'inf)`, `builtins..float#inf`, `1e999` (overflow)
+`##-Inf` | `M#-inf`, `.#(op#neg math..inf)`, `.#(float "-inf")`, `builtins..float#\|-inf\|`, `-1e999` (underflow)
+`##NaN` |  `M#nan`, `math..nan`, `.#(float 'nan)`, `builtins..float#nan`, `\|(1e999-1e999)\|` (indeterminate form)
+`'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
+`namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
+`:foo` | `:foo` (control word; type `str`) Prefer symbols for mapping's keys.
+`::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
 `"a string"` | `"a string"` (type `str`)
 `\a \b \c` | `"a" "b" "c"` (length-1 strings, like ClojureScript)
 `\newline` | `"\n"`/`"\N{NEW LINE}"`
