@@ -8,7 +8,7 @@ Clojure Literals | Alternatives
 `1.23` | `1.23` (type `float`)
 `1.23M` | `M#1.23_` (type `decimal.Decimal`)
 `2/3` | `Q#2/3` (type `fractions.Fraction`)
-`nil` | `None` `()`
+`nil` | `None` (Python's null), `()` (empty tuple)
 `true`/`false` | `True`/`False`
 `##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `.#(float 'inf)`, `builtins..float#inf`, `1e999` (overflow)
 `##-Inf` | `M#-inf`, `.#(op#neg math..inf)`, `.#(float "-inf")`, `builtins..float#\|-inf\|`, `-1e999` (underflow)
@@ -18,15 +18,12 @@ Clojure Literals | Alternatives
 `:foo` | `:foo` (control word; type `str`) Prefer symbols for mapping's keys.
 `::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
 `"a string"` | `"a string"` (type `str`)
-`\a \b \c` | `"a" "b" "c"` (length-1 strings, like ClojureScript)
-`\newline` | `"\n"`/`"\N{NEW LINE}"`
-`\uABCD`/`\o52` | `"\uABCD"`/`"\52"`
 `\c` | "c". (See Special Reader Syntax table.)
 
 Clojure Collections | Alternatives
 ---|---
 `'(1 2 3)` | `'(1 2 3)` (type `tuple[int, ...]`)
-`'(a "foo bar") | `'(a \|foo bar\|)` (type `tuple[str, ...]`)
+`'(a "foo bar")` | `'(a \|foo bar\|)` (type `tuple[str, ...]`)
 `` `(~a ~@b 3) `` | `` `(,a ,@b 3)``
 `[a b c]` | `(@ a b c)` (type `list`, mutable), `(\|\| a b c \|\|)` (type `tuple`)
 `` `[~a ~@b 3] `` | `(@ a :* b 3)`
