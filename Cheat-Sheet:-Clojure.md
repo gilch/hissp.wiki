@@ -36,7 +36,7 @@ Clojure Collections | Alternatives
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
-<details><summary>**Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead:</summary>
+<details><summary>**Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
 
 ```lisp
 (let (foo (dict))
