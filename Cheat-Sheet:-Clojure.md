@@ -16,7 +16,7 @@ Clojure Literals | Alternatives
 `'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
 `namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
 `:foo` | `:foo` (control word; type `str`). Prefer symbols for a mapping's keys.
-`::foo`, `::foo/foo`, `:namespace/foo` | No support. Use symbols instead: `` `foo `` (template quote), `'foo#foo` (alias), `'namespace..foo`
+ `:namespace/foo`, `::foo/foo`, `::foo` | Use symbols instead: `'namespace..foo`, `'foo#foo` (alias), `` `foo `` (template quote)*.
 `"a string"` | `"a string"` (type `str`)
 `\c` | `"c"`. (See Special Reader Syntax table.)
 
@@ -30,10 +30,13 @@ Clojure Collections | Alternatives
 `#{1 2 3}` | `(# 1 2 3)` (type `set`, mutable), `(en#frozenset 1 2 3)` (immutable)
 `{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
 `{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
+`#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type. See example below.
+`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type.**
 
-Use a sorted tuple of a key dictionary's `.items` pairs instead:
+*Recall Python root `__name__` is `__main__`, regardless of filename.
+
+**Use a sorted tuple of a key dictionary's `.items` pairs instead:
 ```lisp
 (let (foo (dict))
   (setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
