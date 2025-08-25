@@ -36,7 +36,8 @@ Clojure Collections | Alternatives
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
-**Use a sorted tuple of a key dictionary's `.items` pairs instead:
+<details><summary>**Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead:</summary>
+
 ```lisp
 (let (foo (dict))
   (setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
@@ -44,6 +45,7 @@ Clojure Collections | Alternatives
 ```
 Add a tagging element if collisions with tuple keys are a concern.
 A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by the keys, or by their `repr`s.) This form is easily converted back to a dict (via `dict`). Simple helper functions could make this shorter. See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
+</details>
 
 Clojure Special Forms | Alternatives
 ---|---
