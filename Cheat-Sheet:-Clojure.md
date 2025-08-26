@@ -31,12 +31,31 @@ Clojure Collections | Alternatives
 `{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
 `{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
+`#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram only takes a few lines.** Just spell out or use alias tags.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type.**
+`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type.***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
-<details><summary>**Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
+<details><summary>** example namespaced dict macro...</summary>
+
+```lisp
+(defmacro ns% (ns : :* args)
+  (let (p X#(eq X `',(mk#Mock : __eq__ XY#(ands (H#is_symbol Y)
+                                                (H#reader.is_qualifiable Y)))))
+    `(% ,@(map X#(if-else (p X) `',|f"{ns}..{X[1]}"| X) args))))
+```
+matching usage example:
+```lisp
+(define a 4)
+(ns% foo 'foo 2  (|| 'bar) a  'baz..baz 6)
+```
+result:
+```python
+{'foo..foo': 2, 'bar': 4, 'baz..baz': 6}
+```
+</details>
+<details><summary>***Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
 
 ```lisp
 (let (foo (dict))
