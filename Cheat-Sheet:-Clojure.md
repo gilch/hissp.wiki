@@ -54,6 +54,8 @@ result:
 ```python
 {'foo..foo': 2, 'bar': 4, 'baz..baz': 6}
 ```
+You could also use `"bar"` instead of `(|| 'bar)` to prevent the namespacing, but that form doesn't get munged.
+This simple implementation also namespaces the values if they happen to be quoted symbols without a namespace.
 </details>
 <details><summary>***Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
 
