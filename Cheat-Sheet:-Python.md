@@ -54,7 +54,7 @@ Python Expression | Alternatives
 `(1, 2, 3)` (simple tuples) | `'(1 2 3)`
 `('a', 'b')` (string tuples) | `'(a b)` (identifiers only), `'(\|a\| \|b\|)`
 `(x, y)` (interpolated tuples) | ``` `(,x ,y) ```, `(en#tuple x y)`, `(\|\| x y \|\|)`
-`{'k': v}` (dicts) | `(dict : k v)`, `(% 'k v)`, ```(dict `((,k ,v)))```
+`{'k': v}` (dicts) | `(dict : k v)`, `(% 'k v)`, ```(dict `((k ,v)))```
 `[a, b, c]` (lists) | `(en#list a b c)`, `(@ a b c)`, ```(list `(,a ,b ,c))```
 `{a, b, c}` (sets) | `(en#set a b c)`, `(# a b c)`, ```(set `(,a ,b ,c))```
 `(*foo, 2)` (tuple unpacking) | ``` `(,@foo 2)```, `(en#tuple : :* foo  :? 2)`, `(\|\| : :* foo  :? 2  :? \|\|)`
