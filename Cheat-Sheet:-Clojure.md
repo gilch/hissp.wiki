@@ -40,22 +40,21 @@ Clojure Collections | Alternatives
 <details><summary>** example namespaced dict macro...</summary>
 
 ```lisp
-(defmacro ns% (ns : :* args)
+(defmacro ns% (ns : :* kvs)
   (let (p X#(eq X `',(mk#Mock : __eq__ XY#(ands (H#is_symbol Y)
                                                 (H#reader.is_qualifiable Y)))))
-    `(% ,@(map X#(if-else (p X) `',|f"{ns}..{X[1]}"| X) args))))
+    `(% ,@chain#(zip (map X#(if-else (p X) `',|f"{ns}..{X[1]}"| X) |kvs[::2]|)
+                     |kvs[1::2]|))))
 ```
-matching usage example:
+usage example:
 ```lisp
 (define a 4)
-(ns% foo 'foo 2  (|| 'bar) a  'baz..baz 6)
+(ns% foo (|| 'no-ns) a  "no-ns" 'a  'got-ns 2  'spam 'eggs  'ns..other "d"  3 4)
 ```
 result:
 ```python
-{'foo..foo': 2, 'bar': 4, 'baz..baz': 6}
+{'noQzH_ns': 4, 'no-ns': 'a', 'foo..gotQzH_ns': 2, 'foo..spam': 'eggs', 'ns..other': 'd', 3: 4}
 ```
-You could also use `"bar"` instead of `(|| 'bar)` to prevent the namespacing, but that form doesn't get munged.
-This simple implementation also namespaces the values if they happen to be quoted symbols without a namespace.
 </details>
 <details><summary>***Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
 
