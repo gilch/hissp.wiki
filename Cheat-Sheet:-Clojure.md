@@ -41,11 +41,10 @@ Clojure Collections | Alternatives
 
 ```lisp
 (defmacro ns% (ns : :* kvs)
-  (let (p X#(eq X `',(mk#Mock : __eq__ XY#(ands (H#is_symbol Y)
-                                                (H#reader.is_qualifiable Y)))))
-    `(% ,@chain#(zip (map X#(if-else (p X) `',|f"{ns}..{X[1]}"| X) |kvs[::2]|)
-                     |kvs[1::2]|
-                     : strict True))))
+  my#(progn eq=XY#(ands (H#is_symbol Y) (H#reader.is_qualifiable Y))
+            p=X#(eq X `',(mk#Mock : __eq__ my.eq))
+            ks=(map X#(if-else (my.p X) `',|f"{ns}..{X[1]}"| X) |kvs[::2]|)
+            `(% ,@chain#(zip my.ks |kvs[1::2]| : strict True))))
 ```
 usage examples:
 ```lisp
