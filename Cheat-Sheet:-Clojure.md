@@ -41,8 +41,8 @@ Clojure Collections | Alternatives
 
 ```lisp
 (defmacro ns% (ns : :* kvs)
-  my#(progn eq=XY#(ands (H#is_symbol Y) (H#reader.is_qualifiable Y))
-            p=X#(eq X `',(mk#Mock : __eq__ my.eq))
+  my#(progn p=XY#(ands (H#is_symbol Y) (H#reader.is_qualifiable Y))
+            p=X#(eq X `',(mk#Mock : __eq__ my.p))
             ks=(map X#(if-else (my.p X) `',|f"{ns}..{X[1]}"| X) |kvs[::2]|)
             `(% ,@chain#(zip my.ks |kvs[1::2]| : strict True))))
 ```
