@@ -51,9 +51,10 @@ usage examples:
 #> (define a 4)
 #> (ns% foo (|| 'no-ns) a  "no-ns" 'a  'got-ns 2  'spam 'eggs  'ns..other "d"  3 4)
 {'noQzH_ns': 4, 'no-ns': 'a', 'foo..gotQzH_ns': 2, 'foo..spam': 'eggs', 'ns..other': 'd', 3: 4}
-
 #> (ns% foo 'bar 4  'nested (ns% spam 'eggs 1  'bacon 2)  'normal (% 'foo 2))
 {'foo..bar': 4, 'foo..nested': {'spam..eggs': 1, 'spam..bacon': 2}, 'foo..normal': {'foo': 2}}
+#> (ns% foo 'bar 4  :** (ns% spam 'eggs 1  'bacon 2)  :** (% 'foo 2))
+{'foo..bar': 4, 'spam..eggs': 1, 'spam..bacon': 2, 'foo': 2}
 ```
 </details>
 <details><summary>***Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
