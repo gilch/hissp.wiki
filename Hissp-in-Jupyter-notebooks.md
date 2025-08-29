@@ -342,7 +342,18 @@ get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
 ```
 The cache need only have size 1 to deal with the problem case of multiple compilations of the same input in a row. IPython passes in a list, which isn't hashable, so we need to transform it into a tuple before caching. That's what the extra decorator is for.
 
-Beware that this will suppress the compile-time side effects even if you *manually* run the same cell twice in a row, which may be undesirable. But because the maximum cache size is 1, you can clear the cached code simply by compiling something else, either another cell or the same cell with any modification.
+Beware that this will suppress the compile-time side effects even if you *manually* run the same cell twice in a row, which may be undesirable. But because the maximum cache size is 1, you can clear the cached code simply by compiling something else, either another cell or the same cell with any modification. You can fix this by using the length of the input history as an additional argument:
+```python
+import functools as ft, hissp
+
+@lambda f: ft.update_wrapper(lambda lines: f(tuple(lines), len(In)), f)
+@ft.lru_cache(maxsize=1)
+def transform_lissp_to_python(lines, _lenin, _reader=hissp.reader.Lissp(env=globals())):
+    return _reader.compile(''.join(lines)).splitlines(keepends=True)
+
+get_ipython().input_transformers_cleanup.append(transform_lissp_to_python)
+```
+The transform function doesn't use it; this just is so the cache will recognize it as a new input.
 
 Caching like this opens another way of debugging compilation: by using a side effect.
 ```python
