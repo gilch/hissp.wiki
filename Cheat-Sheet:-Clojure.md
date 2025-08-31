@@ -33,11 +33,11 @@ Clojure Collections | Alternatives
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
 `#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram is only a few lines.** Just spell out or use alias tags.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{1 2  3 4} 5}` | Python doesn't include a hashable mapping type.***
+`{{1 2  3 4} 5}` | Python has no hashable mapping type, but implementation is only a few lines.***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
-<details><summary>** example namespaced dict macro...</summary>
+<details><summary>**example namespaced dict macro...</summary>
 
 ```lisp
 (defmacro ns% (ns : :* kvs)
@@ -57,15 +57,18 @@ usage examples:
 {'foo..bar': 4, 'spam..eggs': 1, 'spam..bacon': 2, 'foo': 2}
 ```
 </details>
-<details><summary>***Use a sorted tuple of a key dictionary's <code>.items</code> pairs instead...</summary>
+<details><summary>***hashable mapping...</summary>
 
+(This version uses `hash(proxy)`, which [requires Python 3.12+](https://docs.python.org/3/library/types.html#types.MappingProxyType).) 
 ```lisp
-(let (foo (dict))
-  (setitem foo (-> (% 3 4  1 2) .items sorted tuple) 5)
-  (.get foo (-> (% 3 4  1 2) .items sorted tuple))) ; -> 5
+(let (cls (type '_HashableDict `(,dict)
+           (dict : __slots__ ()  __hash__ X#(-> X .items frozenset hash))))
+  (defun frozendict(: d ()  :/ :?  :** kwargs)
+    (types..MappingProxyType (cls (dict d : :** kwargs)))))
 ```
-Add a tagging element if collisions with tuple keys are a concern.
-A simple sort requires that the pairs be mutually sortable. (Try a key function if they aren't, but you must use the same one used for a store for the lookup. Consider sorting only by the keys, or by their `repr`s.) This form is easily converted back to a dict (via `dict`). Simple helper functions could make this shorter. See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for true hashable mappings.
+Python dicts remember insertion order, but this doesn't affect equality, hence the hash function must use `frozenset` rather than `tuple`. The hash value could be cached for better time performance at the cost of space.
+
+See [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for persistent hashable mappings.
 </details>
 
 Clojure Special Forms | Alternatives
