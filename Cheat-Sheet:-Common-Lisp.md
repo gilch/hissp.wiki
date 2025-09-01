@@ -2,8 +2,17 @@ This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help
 
 Assignment symbols | Alternatives
 ---|---
-`setf` | `set@` (attribute locations) / `set!` (subscript locations)
-`defvar`|`defvar`
-`defparameter`|`define` on a `cxv#ContextVar`, but not recommended (vars cannot be removed, only shadowed). Use `defvar` or `define` instead.
-`defun`|`defun`
-`defconstant`|`define`. Only "constant" by naming convention, otherwise acts like a `set@` with `None` returned.
+`SETF` | `set@` (attribute locations) / `set!` (subscript locations)
+`DEFVAR`|`defvar`
+`DEFPARAMETER`|`define` on a `cxv#ContextVar`, but not recommended (vars cannot be removed, only shadowed). Use `defvar` or `define` instead.
+`DEFUN`|`defun`
+`DEFCONSTANT`|`define`. Only "constant" by naming convention, otherwise acts like a `set@` with `None` returned.
+
+I/O symbols|Alternatives
+---|---
+`READ-LINE` | `input`
+`READ-FROM-STRING` | `ast..literal_eval` (Python format, literals only.) `X#(-> (H#reader.Lissp) (.reads X) next)` (Lissp format, new reader instance.)
+`PRINT` | `print` with `repr`
+`PRINT1` | `&#(print : end '')` with `repr`
+`PRINC` | `print`
+`FORMAT` | `.format` (of `str`)
