@@ -3,10 +3,10 @@ This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help
 Assignment symbols | Alternatives
 ---|---
 `SETF` | `set@` (attribute locations) / `set!` (subscript locations)
+`DEFCONSTANT`|`define`. Only "constant" by naming convention, otherwise acts like a `set@` with `None` returned.
 `DEFVAR`|`defvar`
 `DEFPARAMETER`|`define` on a `cxv#ContextVar`, but not recommended (vars cannot be removed, only shadowed). Use `defvar` or `define` instead.
 `DEFUN`|`defun`
-`DEFCONSTANT`|`define`. Only "constant" by naming convention, otherwise acts like a `set@` with `None` returned.
 
 I/O symbols|Alternatives
 ---|---
