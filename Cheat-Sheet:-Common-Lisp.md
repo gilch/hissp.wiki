@@ -1,5 +1,7 @@
 This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Common Lisp. The COMMON-LISP package has nearly a thousand symbols. The tables below only list a selection of those most commonly used.
 
+The most important alternative: for `DOCUMENTATION`, use `help`. Hissp is (by default) more of a Lisp-1, so it only needs one argument. But metaprograms are stored as attributes of a `_macro_` namespaces.
+
 Assignment symbols | Alternatives
 ---|---
 `SETF` | `set@` (attribute locations) / `set!` (subscript locations)
@@ -16,3 +18,5 @@ I/O symbols|Alternatives
 `PRINT1` | `&#(print : end '')` with `repr`
 `PRINC` | `print`
 `FORMAT` | `.format` (of `str`)
+
+For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelude imports everything from `op#`.) Python infix works in `|`-`|`. (See also, `mix`.) `/#` makes a binary operator variadic via a reduce (e.g., `(/#add 1 2 3) ; 6`). A number of important functions are built in and normally don't have to be imported (`bn#`/`builtins.`).
