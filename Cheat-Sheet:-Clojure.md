@@ -151,7 +151,7 @@ Clojure Macros | Alternatives
 `time` | `time#`, `timeit..timeit`
 `vswap!` | Not applicable. (Everything's on the heap in Python.)
 `when` | `when`
-`when-first` | Wouldn't work in Python. Iterators are mutable. Empty collections are already falsey.
+`when-first` | Iterators are mutable/stateful, but consider `i#tee` for lookahead or `i#chain` to put it back. Empty collections are already falsey. 
 `when-let` | `my#` on `when`
 `when-not` | `unless`
 `when-some` | `my#` on `when`, with an `is not` `None` check or something.
