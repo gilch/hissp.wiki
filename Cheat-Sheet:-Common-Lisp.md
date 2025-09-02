@@ -29,7 +29,7 @@ Logic symbols|Alternatives
 `NOT` | `not` (unary operator), `not_` (function)
 `EQ` | `is_`
 `EQUAL` | `eq`
-`ATOM` | `X#(-> X H#is_node not)` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
+`ATOM` | `X#(not (H#is_node X))` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
 `NULL` | `&#(eq ())`. Possibly `&#(is_ None)` or `not`.
 `EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (eq 1 (mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
