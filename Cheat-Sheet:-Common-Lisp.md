@@ -1,6 +1,6 @@
 This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Common Lisp. The COMMON-LISP package has nearly a thousand symbols. The tables below only list a selection of those most commonly used.
 
-The most important alternative: for `DOCUMENTATION`, use `help`. Hissp is (by default) more of a Lisp-1, so it only needs one argument. But metaprograms are stored as attributes of a `_macro_` namespaces.
+The most important alternative: for `DOCUMENTATION`, use `help`. Hissp is (by default) more of a Lisp-1, so it only needs one argument. But metaprograms are stored as attributes of a `_macro_` namespace.
 
 Assignment symbols | Alternatives
 ---|---
