@@ -88,13 +88,16 @@ But Python doesn't include a library of functions you'd need for working with th
 
 Collection symbols | Alternatives
 ---|---
-`NTH`/`ASSOC`/`GETHASH` | `!##` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
-`FIRST` | `!##0` (for sequences). `next` (maybe with default) for iterators.
-`LAST` | `!##-1`
+`NTH`/`ASSOC`/`GETHASH` | `&#!#fookey` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
+`FIRST` | `&#!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `!##0 foo`
+`SECOND` | `&#!#1` (for sequences). Call `next` twice for iterators.
+`REST`/`BUTLAST` | `&#[#1:]`/`&#[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
+`LAST` | `&#!#-1`
 `MEMBER` | `contains`
 `ADJOIN` | `.add` (of `set`)
 `UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are set like (including `.keys` and `.items` of `dict`).
 `PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
+`PUSHNEW` | probably `.setdefault` (of `dict`)
 `POP` | `next` (for iterators). `.pop` (for `list`s)
 `REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
 `ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
@@ -102,6 +105,8 @@ Collection symbols | Alternatives
 `RASSOC` | `next` on a `filter` of `.items` (of `dict`)
 `VECTOR` | `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
 `MAKE-ARRAY` | As `VECTOR` or try a `list` of `list`s or `dict` with `tuple` keys for multiple dimensions.
+`CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary). `.extend` (of `list`, in place).
+`COPY-SEQ` | `&#[#:]` (sliceables). 
 `LENGTH` | `len` (realize lazy iterators into a `list` first)
 `REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
 `SUBSEQ` | `[#`. `slice` object as a lookup.
