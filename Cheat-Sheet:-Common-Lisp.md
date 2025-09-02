@@ -9,6 +9,17 @@ Assignment symbols | Alternatives
 `DEFVAR`|`defvar`
 `DEFPARAMETER`|`define` on a `cxv#ContextVar`, but not recommended (vars cannot be removed, only shadowed). Use `defvar` or `define` instead.
 `DEFUN`|`defun`
+`LET` | `let`
+`LET*` | `let*from` or `my#`
+`LABELS` | `my#`. Maybe `let` on a `type`.
+`LAMBDA` | `lambda`
+`&KEY` | Pair with value after the `:` (definition). Pair with symbol after the `:` (call), or pass positionally as normal.
+`&OPTIONAL` | Pair with `None` after the `:` (like `&KEY`).
+`&REST` | `:*` pair after the `:`. A `:* :?` pair doesn't accept the rest, but key pairs following it can't be passed positionally.
+`&ALLOW-OTHER-KEYS` | `:**` pair after the `:`. Works like a separate `&REST` pair and results in a dict local.
+`&AUX` | `let` inside body (or outside if definition time is fine). Maybe key pairs starting with `_` (convention).
+`VALUES` | Not supported in Python. Just return a tuple.
+`DESTRUCTURING-BIND` | `destruct->`, `my#`, `let*from`
 
 I/O symbols|Alternatives
 ---|---
