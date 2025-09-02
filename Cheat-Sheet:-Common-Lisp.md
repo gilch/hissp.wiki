@@ -37,8 +37,7 @@ For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelud
 Logic symbols|Alternatives
 ---|---
 `TYPEP`|`isinstance` (also used instead of various type predicates, e.g., `NUMBERP`->`X#(isinstance X numbers..Number)`, `STRINGP`->`X#(isinstance X str)`, etc.
-`AND` | `ands`
-`OR` | `ors`
+`AND`/`OR` | `ands`/`ors`
 `NOT` | `not` (unary operator), `not_` (function)
 `EQ` | `is_`
 `EQUAL` | `eq`
@@ -57,5 +56,5 @@ Flow symbols | Alternatives
 `DOLIST` | `any-map` (remember, any truthy result will terminate)
 `DOTIMES` | `any-map` on `range`
 `DO` | `loop-from`
-`LOOP` | `i#`, `ft#reduce`, `zip`, `map`, `filter`, maybe `mix` on a Python comprehension.
+`LOOP` | `i#`- functions; `ft#reduce`; `zip`, `map`, `filter`, builtins; maybe `mix` on a Python comprehension.
 `MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`... to make it strict.
