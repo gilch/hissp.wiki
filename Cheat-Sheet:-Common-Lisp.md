@@ -90,40 +90,41 @@ But Python doesn't include a library of functions you'd need for working with th
 
 Collection symbols | Alternatives
 ---|---
-`NTH`/`ASSOC`/`GETHASH`/`ELT`/`GETF` | `&#!#fookey` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
-`FIRST` | `&#!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `!##0 foo`
-`SECOND` | `&#!#1` (for sequences). Call `next` twice for iterators.
-`REST`/`BUTLAST` | `&#[#1:]`/`&#[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
-`LAST` | `&#!#-1`
-`LIST` | `en#tuple`, `(\|\|`-`\|\|)`, `` `(,foo ,bar ,etc) ``, `en#list`, `en#set`, `en#frozenset`, `dict`
-`MEMBER` | `contains`
-`ADJOIN` | `.add` (of `set`)
-`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are set like (including `.keys` and `.items` of `dict`).
-`PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
-`PUSHNEW` | probably `.setdefault` (of `dict`)
-`POP` | `next` (for iterators). `.pop` (for `list`s)
-`REDUCE` | `ft#reduce`. See also: `/XY#`, `/#`.
-`REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
 `ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
-`PARLIS` | `zip`. Maybe passed to `dict`.
-`RASSOC` | `next` on a `filter` of `.items` (of `dict`)
-`VECTOR`| `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
-`MAKE-ARRAY` | As `VECTOR` or try a `list` of `list`s or `dict` with `tuple` keys for multiple dimensions.
-`MAKE-SEQUENCE`| `mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
+`ADJOIN` | `.add` (of `set`)
+`ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `&#!#fookey` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
 `CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary). `.extend` (of `list`, in place).
 `COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `dict`). Or construct again from iterator.
-`LENGTH`/`LIST-LENGTH` | `len` (realize lazy iterators into a `list` first)
-`REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
-`SUBSEQ` | `[#`. `slice` object as a lookup.
-`SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
-`SOME`/`EVERY` | `any`/`all` on a `map`
-`POSITION` | `.index` (of `list`, `tuple`, `str`, and `bytes`)
 `COUNT` | `.count` (of `list`, `tuple`, `str`, and `bytes`)
-`SEARCH` | `.find` (of `str` and `bytes`). Not implemented for other sequences, but implementation is only a few lines.
-`MAKE-HASH-TABLE` | `dict`
-`MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
-`REMHASH`| `delitem`, maybe `.__delitem__` (of `dict`)
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
+`FIRST` | `&#!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `!##0 foo`
+`LAST` | `&#!#-1`
+`LENGTH`/`LIST-LENGTH` | `len` (realize lazy iterators into a `list` first)
+`LIST` | `en#tuple`, `(\|\|`-`\|\|)`, `` `(,foo ,bar ,etc) ``, `en#list`, `en#set`, `en#frozenset`, `dict`
+`MAKE-ARRAY` | As `VECTOR` or try a `list` of `list`s or `dict` with `tuple` keys for multiple dimensions.
+`MAKE-HASH-TABLE` | `dict`
+`MAKE-SEQUENCE`| `mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
+`MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
+`MEMBER` | `contains`
+`PARLIS` | `zip`. Maybe passed to `dict`.
+`POP` | `next` (for iterators). `.pop` (for `list`s)
+`POSITION` | `.index` (of `list`, `tuple`, `str`, and `bytes`)
+`PUSHNEW` | probably `.setdefault` (of `dict`)
+`PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
+`RASSOC` | `next` on a `filter` of `.items` (of `dict`)
+`REDUCE` | `ft#reduce`. See also: `/XY#`, `/#`.
+`REMHASH`| `delitem`, maybe `.__delitem__` (of `dict`)
+`REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
+`REST`/`BUTLAST` | `&#[#1:]`/`&#[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
+`REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
+`SEARCH` | `.find` (of `str` and `bytes`). Not implemented for other sequences, but implementation is only a few lines.
+`SECOND` | `&#!#1` (for sequences). Call `next` twice for iterators.
+`SOME`/`EVERY` | `any`/`all` on a `map`
+`SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
+`SUBSEQ` | `[#`. `slice` object as a lookup.
+`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are set like (including `.keys` and `.items` of `dict`).
+`VECTOR`| `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
+
 
 CLOS symbols | Alternatives
 ---|---
