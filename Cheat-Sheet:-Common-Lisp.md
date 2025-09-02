@@ -23,7 +23,7 @@ For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelud
 
 Logic symbols|Alternatives
 ---|---
-`TYPEP`|`isinstance` (also used instead of various type predicates, e.g., `NUMBERP`->`X#(isinstance X numbers..Number)`, `STRINGP`->`(X#isinstance X str)`, etc.
+`TYPEP`|`isinstance` (also used instead of various type predicates, e.g., `NUMBERP`->`X#(isinstance X numbers..Number)`, `STRINGP`->`X#(isinstance X str)`, etc.
 `AND` | `ands`
 `OR` | `ors`
 `NOT` | `not` (unary operator), `not_` (function)
