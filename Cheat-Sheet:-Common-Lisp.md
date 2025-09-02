@@ -125,7 +125,7 @@ accessors | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads).
 Package symbols | Alternatives
 ---|---
 `IN-PACKAGE` | `hissp..subrepl#` (interactive use). Python modules are normally individual `.py` files, or package directories.
-`COMPILE-FILE` | `hissp..refresh#` (interactive use, also reloads), `hissp.reader..transpile-file` (compile only). See also: `hissp..transpile`
+`COMPILE-FILE` | `hissp..refresh#` (interactive use, also reloads), `hissp.reader..transpile_file` (compile only). See also: `hissp..transpile`
 `DEFPACKAGE` | Not required.
 `:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
 `:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
