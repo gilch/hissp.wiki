@@ -33,3 +33,15 @@ Logic symbols|Alternatives
 `NULL` | `&#(eq ())`. Possibly `&#(is_ None)` or `not`.
 `EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (eq 1 (mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
+
+Flow symbols | Alternatives
+---|---
+`PROGN`/`PROG1` | `progn`/`prog1`
+`IF` | `if-else`/`when`
+`WHEN`/`UNLESS` | `when`/`unless`
+`COND` | `cond`, maybe with `progn`
+`CASE` | `case`, maybe with `progn`
+`DOLIST` | `any-map` (remember, any truthy result will terminate)
+`DOTIMES` | `any-map` on `range`
+`DO` | `loop-from`
+`LOOP` | `i#`, `ft#reduce`, `zip`, `map`, `filter`, maybe `mix` on a Python comprehension.
