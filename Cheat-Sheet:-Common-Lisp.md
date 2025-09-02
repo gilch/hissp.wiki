@@ -20,7 +20,7 @@ Assignment symbols | Alternatives
 `&AUX` | `let` inside body (or outside if definition time is fine). Maybe key pairs starting with `_` (convention).
 `VALUES` | Not supported in Python. Mutate a list or dict argument or always return a tuple.
 `DESTRUCTURING-BIND` | `destruct->`, `my#`, `let*from`
-`APPLY` | Use `:*` (or `:**`), after the `:`, as needed, in a call. Use something like `en#X#(|X[0]| |*X[1:-1],*X[-1]|)` if you need for a HOF.
+`APPLY` | Use `:*` (or `:**`), after the `:`, as needed, in a call. Use something like `en#X#(\|X[0]\| \|*X[1:-1],*X[-1]\|)` if you need for a HOF.
 `FUNCALL` | Not really needed in a Lisp-1. Just call it directly. Use something like `(lambda (f : :* a  :** kw) (f : :* a  :** kw))` for HOF.
 
 I/O symbols|Alternatives
