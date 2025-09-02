@@ -58,3 +58,58 @@ Flow symbols | Alternatives
 `DO` | `loop-from`
 `LOOP` | `i#`- functions; `ft#reduce`; `zip`, `map`, `filter`, builtins; maybe `mix` on a Python comprehension.
 `MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`... to make it strict.
+
+Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. You could just use `||` and be careful to only use pairs: 
+```
+#> (|| 1 (|| 2 (|| 3 (||))))
+(1, (2, (3, ())))
+```
+<details><summary>or implement a dedicated `CONS`...</summary>
+
+```lisp
+(deftupleonce Cons '(car cdr))
+
+(defun links (: :* xs)
+  (ft#reduce XY#(Cons Y X) (reversed xs) None))
+
+(defun Cons.cars (self)
+  (Ensue (lambda (step)
+           (setattr step 'Y self.car)
+           (when self.cdr (.cars self.cdr)))))
+
+(defun Cons.__repr__ (self)
+  (if-else (isinstance self.cdr (|| Cons types..NoneType))
+    (.format "links({})" (.join ", " (map repr (.cars self))))
+    (.format "Cons({}, {})" self.car self.cdr)))
+```
+</details>
+But Python doesn't include a library of functions you'd need for working with these easily. However, consing is usually used to implement other data structures, like sequences, sets, and associative arrays, which are all types that Python has natively. Hissp programs often use Python's lazy streaming iterators in place of linked lists as well, but remember that these are once-through and stateful.
+
+Collection symbols | Alternatives
+---|---
+`NTH`/`ASSOC`/`GETHASH` | `!##` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
+`FIRST` | `!##0` (for sequences). `next` (maybe with default) for iterators.
+`LAST` | `!##-1`
+`MEMBER` | `contains`
+`ADJOIN` | `.add` (of `set`)
+`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are set like (including `.keys` and `.items` of `dict`).
+`PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
+`POP` | `next` (for iterators). `.pop` (for `list`s)
+`REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
+`ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
+`PARLIS` | `zip`. Maybe passed to `dict`.
+`RASSOC` | `next` on a `filter` of `.items` (of `dict`)
+`VECTOR` | `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
+`MAKE-ARRAY` | As `VECTOR` or try a `list` of `list`s or `dict` with `tuple` keys for multiple dimensions.
+`LENGTH` | `len` (realize lazy iterators into a `list` first)
+`REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
+`SUBSEQ` | `[#`. `slice` object as a lookup.
+`SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
+`SOME`/`EVERY` | `any`/`all` on a `map`
+`POSITION` | `.index` (of `list`, `tuple`, `str`, and `bytes`)
+`COUNT` | `.count` (of `list`, `tuple`, `str`, and `bytes`)
+`SEARCH` | `.find` (of `str` and `bytes`). Not implemented for other sequences, but implementation is only a few lines.
+`MAKE-HASH-TABLE` | `dict`
+`MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
+`REMHASH`| `delitem`, maybe `.__delitem__` (of `dict`)
+`DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
