@@ -58,3 +58,4 @@ Flow symbols | Alternatives
 `DOTIMES` | `any-map` on `range`
 `DO` | `loop-from`
 `LOOP` | `i#`, `ft#reduce`, `zip`, `map`, `filter`, maybe `mix` on a Python comprehension.
+`MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`... to make it strict.
