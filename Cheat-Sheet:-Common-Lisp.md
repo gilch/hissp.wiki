@@ -31,6 +31,7 @@ I/O symbols|Alternatives
 `PRINT1` | `&#(print : end '')` with `repr`
 `PRINC` | `print`
 `FORMAT` | `.format` (of `str`)
+`WITH-OPEN-FILE` | `enter` (from `prelude`) on `open`. See also: `pl#`/`path.`.
 
 For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelude imports everything from `op#`.) Python infix works in `|`-`|`. (See also, `mix`.) `/#` makes a binary operator variadic via a reduce (e.g., `(/#add 1 2 3) ; 6`). A number of important functions are built in and normally don't have to be imported (`bn#`/`builtins.`).
 
