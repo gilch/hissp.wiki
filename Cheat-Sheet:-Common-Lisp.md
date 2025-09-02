@@ -129,6 +129,6 @@ Package symbols | Alternatives
 `DEFPACKAGE` | Not required.
 `:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
 `:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
-`USE-PACKAGE` | `\|from foo import *\|`. Use cautiously: this overwrites module variables with exports without warning!
 `IMPORT` | Prefer `alias`. Maybe `define` from a fully qualified name (would require separate reload, but see `proxy#` for functions/methods, including `.get` of a context var).
+`USE-PACKAGE` | `\|from foo import *\|`. Use cautiously: this overwrites module variables with exports without warning! Also requires a separate reload. Prefer `alias`.
 `GENSYM` | `$#` (must be in a `` ` `` template). See also: `sys..intern`.
