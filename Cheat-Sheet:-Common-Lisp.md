@@ -113,3 +113,10 @@ Collection symbols | Alternatives
 `MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
 `REMHASH`| `delitem`, maybe `.__delitem__` (of `dict`)
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
+
+CLOS symbols | Alternatives
+---|---
+`DEFCLASS` | `deftypeonce`. Maybe `type` or `types..new_class`.
+`MAKE-INSTANCE` | Just invoke the class object.
+accessors | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads). See also: `set@`, `zap@`, `attach`, `@property`.
+`DEFGENERIC`/`DEFMETHOD` | `:@##ft#singledispatch`/`.register` (of a `ft#singledispatch` function)
