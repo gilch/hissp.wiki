@@ -22,7 +22,7 @@ Assignment symbols | Alternatives
 `DESTRUCTURING-BIND` | `destruct->`, `my#`, `let*from`
 `APPLY` | Use `:*` (or `:**`), after the `:`, as needed, in a call. Use something like `en#X#(\|X[0]\| \|*X[1:-1],*X[-1]\|)` if you need for a HOF.
 `FUNCALL` | Not really needed in a Lisp-1. Just call it directly. Use something like `(lambda (f : :* a  :** kw) (f : :* a  :** kw))` for HOF.
-`FUNCTION` | Not really needed in a Lisp-1.
+`FUNCTION` | Not really needed in a Lisp-1. See also: `proxy#`, `_macro_`.
 
 I/O symbols|Alternatives
 ---|---
