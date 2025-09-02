@@ -122,7 +122,7 @@ Collection symbols | Alternatives
 `SOME`/`EVERY` | `any`/`all` on a `map`
 `SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
 `SUBSEQ` | `[#`. `slice` object as a lookup.
-`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are set like (including `.keys` and `.items` of `dict`).
+`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are setlike (including `.keys` and `.items` of `dict`).
 `VECTOR`| `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
 
 
