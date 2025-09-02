@@ -121,3 +121,14 @@ CLOS symbols | Alternatives
 `MAKE-INSTANCE` | Just invoke the class object.
 accessors | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads). See also: `set@`, `zap@`, `attach`, `@property`.
 `DEFGENERIC`/`DEFMETHOD` | `:@##ft#singledispatch`/`.register` (of a `ft#singledispatch` function)
+
+Package symbols | Alternatives
+---|---
+`IN-PACKAGE` | `hissp..subrepl#` (interactive use). Python modules are normally individual `.py` files, or package directories.
+`COMPILE-FILE` | `hissp..refresh#` (interactive use, also reloads), `hissp.reader..transpile-file` (compile only). See also: `hissp..transpile`
+`DEFPACKAGE` | Not required.
+`:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
+`:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
+`USE-PACKAGE` | `\|from foo import *\|`. Use cautiously: this overwrites module variables with exports without warning!
+`IMPORT` | Prefer `alias`. Maybe `define` from a fully qualified name (would require separate reload, but see `proxy#` for functions/methods, including `.get` of a context var).
+`GENSYM` | `$#` (must be in a `` ` `` template). See also: `sys..intern`.
