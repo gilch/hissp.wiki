@@ -14,12 +14,14 @@ Assignment symbols | Alternatives
 `LABELS` | `my#`. Maybe `let` on a `type`.
 `LAMBDA` | `lambda`
 `&KEY` | Pair with value after the `:` (definition). Pair with symbol after the `:` (call), or pass positionally as normal.
-`&OPTIONAL` | Pair with `None` after the `:` (like `&KEY`).
-`&REST` | `:*` pair after the `:`. A `:* :?` pair doesn't accept the rest, but key pairs following it can't be passed positionally.
+`&OPTIONAL` | Pair with `None` after the `:` (like `&KEY`). See lambda examples in the Whirlwind Tour.
+`&REST` | `:*` pair after the `:`. A `:* :?` pair doesn't accept the rest, but key pairs following it still can't be passed positionally.
 `&ALLOW-OTHER-KEYS` | `:**` pair after the `:`. Works like a separate `&REST` pair and results in a dict local.
 `&AUX` | `let` inside body (or outside if definition time is fine). Maybe key pairs starting with `_` (convention).
-`VALUES` | Not supported in Python. Just return a tuple.
+`VALUES` | Not supported in Python. Mutate a list or dict argument or always return a tuple.
 `DESTRUCTURING-BIND` | `destruct->`, `my#`, `let*from`
+`APPLY` | Use `:*` (or `:**`), after the `:`, as needed, in a call. Use something like `en#X#(|X[0]| |*X[1:-1],*X[-1]|)` if you need for a HOF.
+`FUNCALL` | Not really needed in a Lisp-1. Just call it directly. Use something like `(lambda (f : :* a  :** kw) (f : :* a  :** kw))` for HOF.
 
 I/O symbols|Alternatives
 ---|---
