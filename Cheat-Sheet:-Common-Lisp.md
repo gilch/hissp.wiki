@@ -1,6 +1,12 @@
 This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Common Lisp. The COMMON-LISP package has nearly a thousand symbols. The tables below only list a selection of those most commonly used.
 
-The most important alternative: for `DOCUMENTATION`, use `help`. Hissp is (by default) more of a Lisp-1, so it only needs one argument. But metaprograms are stored as attributes of a `_macro_` namespace.
+Help symbols | Alternatives
+---|---
+`DESCRIBE` | `help`, `dir`
+`DOCUMENTATION` | `inspect..getdoc` (also cleans up indent) or get the `.__doc__` attribute directly. (`help` also shows it.) See also: `inspect..getcomments` (`help`'s fallback for no `__doc__`).
+`INSPECT` | `dir`. See also: `inspect.` module.
+
+Metaprograms are stored as attributes of a `_macro_` namespace, so also try `(help _macro_.foo)` (for macros) or `(help _macro_.foo\#)` (for tags).
 
 Assignment symbols | Alternatives
 ---|---
@@ -28,12 +34,12 @@ I/O symbols|Alternatives
 ---|---
 `READ-LINE` | `input`
 `READ-FROM-STRING` | `ast..literal_eval` (Python format, literals only.) `X#(-> (H#reader.Lissp) (.reads X) next)` (Lissp format, new reader instance.)
-`EVAL` | `eval` (Python code). `H#evaluate` (Hissp form).
+`EVAL` | `eval` (Python expression). `H#evaluate` (Hissp form).
 `PRINT` | `print` with `repr`
 `PRINT1` | `&#(print : end '')` with `repr`
 `PRINC` | `print`
 `FORMAT` | `.format` (of `str`)
-`WITH-OPEN-FILE` | `enter` (from `prelude`) on `open`. See also: `pl#`/`path.`.
+`WITH-OPEN-FILE` | `enter` (from `prelude`) on `open`. See also: `pl#`/`pathlib.`.
 
 For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelude imports everything from `op#`.) Python infix works in `|`-`|`. (See also, `mix`.) `/#` makes a binary operator variadic via a reduce (e.g., `(/#add 1 2 3) ; 6`). A number of important functions are built in and normally don't have to be imported (`bn#`/`builtins.`).
 
@@ -59,10 +65,10 @@ Flow symbols | Alternatives
 `DOLIST` | `any-map` (remember, any truthy result will terminate)
 `DOTIMES` | `any-map` on `range`
 `DO` | `loop-from`
-`LOOP` | `i#`- functions; `ft#reduce`; `zip`, `map`, `filter`, builtins; maybe `mix` on a Python comprehension.
-`MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`... to make it strict.
+`LOOP` | `i#`- functions; `ft#reduce`; `zip`, `map`, `filter`, builtins; maybe `mix` on a Python comprehension. `Ensue` (from `prelude`). `loop-from`.
+`MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`- to make it strict.
 
-Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. You could just use `||` and be careful to only use pairs: 
+Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. Instead of `CONS`, you could use `||` and be careful to only use pairs: 
 ```
 #> (|| 1 (|| 2 (|| 3 (||))))
 (1, (2, (3, ())))
@@ -92,7 +98,7 @@ Collection symbols | Alternatives
 ---|---
 `ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
 `ADJOIN` | `.add` (of `set`)
-`ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `&#!#fookey` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[n]\|`.
+`ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
 `CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary). `.extend` (of `list`, in place).
 `COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `dict`). Or construct again from iterator.
 `COUNT` | `.count` (of `list`, `tuple`, `str`, and `bytes`)
@@ -101,12 +107,13 @@ Collection symbols | Alternatives
 `LAST` | `&#!#-1`
 `LENGTH`/`LIST-LENGTH` | `len` (realize lazy iterators into a `list` first)
 `LIST` | `en#tuple`, `(\|\|`-`\|\|)`, `` `(,foo ,bar ,etc) ``, `en#list`, `en#set`, `en#frozenset`, `dict`
-`MAKE-ARRAY` | As `VECTOR` or try a `list` of `list`s or `dict` with `tuple` keys for multiple dimensions.
+`MAKE-ARRAY` | `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
+`:dimensions` | `list` of `list`s or `dict` with `tuple` keys for multiple dimensions. Or compute striding index yourself.
 `MAKE-HASH-TABLE` | `dict`
 `MAKE-SEQUENCE`| `mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
 `MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
 `MEMBER` | `contains`
-`PARLIS` | `zip`. Maybe passed to `dict`.
+`PAIRLIS` | `zip`. Maybe passed to `dict` or `.update` (of `dict`).
 `POP` | `next` (for iterators). `.pop` (for `list`s)
 `POSITION` | `.index` (of `list`, `tuple`, `str`, and `bytes`)
 `PUSHNEW` | probably `.setdefault` (of `dict`)
@@ -123,7 +130,7 @@ Collection symbols | Alternatives
 `SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
 `SUBSEQ` | `[#`. `slice` object as a lookup.
 `UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are setlike (including `.keys` and `.items` of `dict`).
-`VECTOR`| `list` (mutable, resizable), `tuple` (immutable), `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
+`VECTOR`| `en#list` (mutable, resizable)
 
 
 CLOS symbols | Alternatives
