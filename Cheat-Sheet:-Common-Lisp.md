@@ -129,7 +129,7 @@ Collection symbols | Alternatives
 CLOS symbols | Alternatives
 ---|---
 `DEFCLASS` | `deftypeonce`. Maybe `type` or `types..new_class`.
-`:initarg`/`:initform` | `__init__` method, usually. `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
+`:initarg`/`:initform` | `__init__` method, usually. Maybe `__new__` method (if immutable base class). `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
 `:accessor`/`:reader`/`:writer` | Don't. Start with direct attribute access and upgrade to `@property` when needed.
 `MAKE-INSTANCE` | Just invoke the class object like a function.
 `SLOT-VALUE` | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads). See also: `set@`, `zap@`, `attach`, 
