@@ -144,7 +144,7 @@ Package symbols | Alternatives
 ---|---
 `IN-PACKAGE` | `hissp..subrepl#` (interactive use). Python modules are normally individual `.py` files, or package directories.
 `COMPILE-FILE` | `hissp..refresh#` (interactive use, also reloads), `hissp.reader..transpile_file` (compile only). See also: `hissp..transpile`
-`DEFPACKAGE` | Lissp files typically start with a prelude, like `hissp..prelude#:`, or alias(es) like `hissp..alias#H hissp.`, or create `_macro_` in some other way.
+`DEFPACKAGE` | Lissp files typically start with a prelude, like `hissp..prelude#:`, or alias(es) like `hissp..alias##H hissp.`, or create `_macro_` in some other way.
 `:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
 `:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
 `IMPORT` | Prefer `alias`. Maybe `define` from a fully qualified name (would require separate reload, but see `proxy#` for functions/methods, including `.get` of a context var).
