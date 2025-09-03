@@ -2,11 +2,10 @@ This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help
 
 Help symbols | Alternatives
 ---|---
-`DESCRIBE` | `help`, `dir`
+`DESCRIBE` | `help`. Metaprograms are stored as attributes of a `_macro_` namespace, so also try `(help _macro_.foo)` (for macros) or `(help _macro_.foo\#)` (for tags).
 `DOCUMENTATION` | `inspect..getdoc` (also cleans up indent) or get the `.__doc__` attribute directly. (`help` also shows it.) See also: `inspect..getcomments` (`help`'s fallback for no `__doc__`).
-`INSPECT` | `dir`. See also: `inspect.` module.
-
-Metaprograms are stored as attributes of a `_macro_` namespace, so also try `(help _macro_.foo)` (for macros) or `(help _macro_.foo\#)` (for tags).
+`INSPECT` | `dir`, with attribute access symbols. See also: `inspect.` module.
+`APROPOS-LIST` | One-liner: `X#(mix \|[s for q,m in [*\|sys.\|.modules.items()] for n in dir(m) if X in (s:=f"{q}..{n}")]\|)`. See also: `pydoc`.
 
 Assignment symbols | Alternatives
 ---|---
