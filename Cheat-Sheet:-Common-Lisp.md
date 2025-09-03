@@ -136,7 +136,7 @@ CLOS symbols | Alternatives
 `DEFGENERIC`/`DEFMETHOD` | `:@##(ft#singledispatch footype)`/`.register` (of a `ft#singledispatch` function)
 `CLASS-PRECEDENCE-LIST` | `inspect..getmro` (apply to class object).
 `STANDARD-CLASS` | `type`
-metaclasses | Use `defonce` on the result of invoking a metaclass object instead of `deftypeonce`. A metaclass *instance* can be a valid base class for `deftypeonce`. Many metaclass-like operations can be done with decorators (`:@##`/`zap@`) instead. See [Metaclasses Python docs](https://docs.python.org/3/reference/datamodel.html#metaclasses).
+metaclasses | Use `defonce` on the result of invoking a metaclass object instead of `deftypeonce`. A metaclass *instance* can be a valid base class for `deftypeonce`. Many metaclass-like operations can be done with decorators (`:@##`/`zap@`) instead. See [Metaclasses (in Python docs)](https://docs.python.org/3/reference/datamodel.html#metaclasses).
 
 Hissp programs typically attach methods to classes via `(defun FooClass.bar_method`- rather than use `ft#singledispatch`. Double dispatch is possible via a `:@##(ft#singledispatchmethod footype)` that is also attached to a class. Double dispatch is usually sufficient (and could perhaps be curried for more), but there are several third-party CLOS-like multiple dispatch libraries available for Python.
 
