@@ -135,7 +135,7 @@ Clojure Macros | Alternatives
 `io!` | Not applicable. No STM, but see `sqlite3`.
 `lazy-cat` | `chain`, `chain#`.
 `lazy-seq` | `Ensue` (`prelude`). See also: `tee`.
-`let` | `destruct->`.  See also: `let`. (Yes, `let` is a macro in Clojure. It macroexpands in terms of `let*`.)
+`let` | `destruct->`*.  See also: `let`. (Yes, `let` is a macro in Clojure. It macroexpands in terms of `let*`.)
 `locking` | `enter` (`prelude`) with `threading.` locks.
 `memfn` | No need. Python's not Java.
 `ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
@@ -156,6 +156,32 @@ Clojure Macros | Alternatives
 `when-not` | `unless`
 `when-some` | `my#` on `when`, with an `is not` `None` check or something.
 `while` | `takewhile`, `dropwhile`, `loop-from`, `Ensue` (`prelude`).
+<details><summary>*destructure example...</summary>
+
+Clojure's destructuring syntax has a variety of features:
+```clojure
+(let [[a b & cs :as abcs] "abcdef" ; rest and :as
+      [d e f] "d" ; nil extras
+      [g h i] "ghi" ; simple positional
+      ;; key lookup, syms shorthand, nil key, :or default, :as
+      {j 'j, :syms [k l], m 'm, n 'n, :or {n "N?"}, :as jkls} {'j "J", 'k "K", 'l "L"}]
+  (println a b cs abcs d e f g h i j k l m n jkls))
+```
+Clojure also has `:strs` and `:keys` for other map key types, but these all read as type `str` in Lissp.
+
+Lissp's `destruct->` has similar capabilities:
+```lisp
+(destruct-> (@ "abcdef" "d" "ghi" (% 'j "J"  'k "K"  'l "L"))
+            pos#((iter (next a  next b  || cs)  || abcs) ; remaining iterator, and all
+                 (iter (next d  (next ()) e  (next None) f)) ; () or None extras
+                 pos#(g h i) ; positional shorthand
+                 ;; key, !s# shorthand, None key, .get default, all
+                 (!#'j j  || !s#(k l)  (.get 'm) m  (.get 'n "N?") n  || jkls))
+  (print a b (list cs) abcs d e f g h i j k l m n jkls))
+```
+There's also a `@s#` helper to destructure by attribute.
+Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms, or `my#`.
+</details>
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
 ---|---
