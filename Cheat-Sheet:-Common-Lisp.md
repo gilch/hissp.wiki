@@ -99,7 +99,7 @@ Collection symbols | Alternatives
 `ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
 `ADJOIN` | `.add` (of `set`)
 `ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
-`CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary). `.extend` (of `list`, in place).
+`CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
 `COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `dict`). Or construct again from iterator.
 `COUNT` | `.count` (of `list`, `tuple`, `str`, and `bytes`)
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
