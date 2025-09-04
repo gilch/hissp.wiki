@@ -79,7 +79,7 @@ Python doesn't have a native linked list type. Hissp uses tuples instead, which 
 (deftupleonce Cons '(car cdr))
 
 (defun links (: :* xs)
-  (ft#reduce XY#(Cons Y X) (reversed xs) None))
+  (/XY#(Cons Y X) (reversed xs) None))
 
 (defun Cons.cars (self)
   (Ensue (lambda (step)
