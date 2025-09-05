@@ -2,7 +2,7 @@ This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help
 
 For a more Clojure-like experience, also check out `toolz` (core functions), `pyrsistent` (persistent data structures), and Garden of EDN.
 
-The equivalent of `doc` is `help`. Metaprograms live in a separate `_macro_` namespace, so try `(help _macro_.foo)` for macros or `(help _macro_.foo\#) for tags.
+The equivalent of `doc` is `help`. Metaprograms live in a separate `_macro_` namespace, so try `(help _macro_.foo)` for macros or `(help _macro_.foo\#)` for tags.
 
 Clojure Literals | Alternatives
 ---|---
