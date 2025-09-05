@@ -179,8 +179,8 @@ Lissp's `destruct->` has similar capabilities:
                  (!#'j j  || !s#(k l)  (.get 'm) m  (.get 'n "N?") n  || jkls))
   (print a b (list cs) abcs d e f g h i j k l m n jkls))
 ```
-There's also a `@s#` helper to destructure by attribute.
-Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms, or `my#`.
+There's also a `@s#` helper to destructure by attribute, analogous to `!#s`.
+Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms, or use `my#` or `let*from` instead.
 </details>
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
