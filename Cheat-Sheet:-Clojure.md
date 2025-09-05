@@ -180,7 +180,20 @@ Lissp's `destruct->` has similar capabilities:
   (print a b (list cs) abcs d e f g h i j k l m n jkls))
 ```
 There's also a `@s#` helper to destructure by attribute, analogous to `!#s`.
-Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms, or use `my#` or `let*from` instead.
+Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms or use `let*from` instead:
+```lisp
+(let*from ((abcs) (@ "abcdef") ; whole thing
+           (a b : :* cs) abcs ; rest
+           (: d ()  e ()  f ()) "d" ; defaults
+           (g h i) "ghi" ; simple positional
+           (jkls) (@ (% 'j "J"  'k "K"  'l "L")) ; whole thing
+           ;; dict to iterator with defaults
+           (j k l m n) (map (lambda (k : _or (% 'n "N?"))
+                              (.get jkls k (.get _or k)))
+                            '(j k l m n)))
+  (print a b cs abcs d e f g h i j k l m n jkls))
+```
+`let*from` only unpacks from iterables, but expressions can convert data to that form. Unpacking nested data requires additional layers, but each layer can use the previous layer's bindings. `destruct->` can more easily handle deeply nested data.
 </details>
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
