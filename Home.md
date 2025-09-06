@@ -5,8 +5,9 @@ Welcome to the Hissp wiki!
   * [latest](https://hissp.readthedocs.io/en/latest/index.html)
   * [stable](https://hissp.readthedocs.io/en/stable/)
 * Talk about your Hissp experience or get support
-  * [Hissp Community Chat (Gitter invite)](https://gitter.im/hissp-lang/community): Uses your GitHub, GitLab, or X/Twitter account and Element web client.
-  * [Hissp Community Chat (Matrix invite)](https://matrix.to/#/#hissp-lang_community:gitter.im): Log in with a Matrix account and any Matrix client.
+  * Hissp Community Chat
+    * [Gitter invite](https://gitter.im/hissp-lang/community): Uses your GitHub, GitLab, or X/Twitter account and Element web client.
+    * [Matrix invite](https://matrix.to/#/#hissp-lang_community:gitter.im): Log in with a Matrix account and any Matrix client.
   * [Hissp Forum](https://github.com/gilch/hissp/discussions) on GitHub.
 
 ## Getting Started
