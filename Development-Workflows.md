@@ -223,7 +223,7 @@ Lissp tags and templates are a reader-level concept, and so are unavailable in r
 but manipulations of Hissp forms can be done directly in Python before passing them to the compiler,
 which effectively replaces these features.
 
-The `_macro_` namespace is often defined using a class statement in readerless mode, as demonstrated in the README.
+The `_macro_` namespace is typically defined using a class statement in readerless mode, as demonstrated in the README.
 Macro functions can be written in Python as "methods" in the class body,
 although it's just being used as a function namespace, so they're not technically methods and shouldn't have a `self` argument.
 Some cases might add imports in the class body or subclass other `_macro_` classes to inherit a basic set.
