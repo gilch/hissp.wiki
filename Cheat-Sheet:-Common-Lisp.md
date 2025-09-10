@@ -120,7 +120,7 @@ Collection symbols | Alternatives
 `PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
 `RASSOC` | `next` on a `filter` of `.items` (of `dict`)
 `REDUCE` | `ft#reduce`. See also: `/XY#`, `/#`.
-`REMHASH`| `delitem`, maybe `.__delitem__` (of `dict`)
+`REMHASH`| `delitem`, `.pop()` (of `dict`)
 `REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
 `REST`/`BUTLAST` | `&#[#1:]`/`&#[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
 `REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
