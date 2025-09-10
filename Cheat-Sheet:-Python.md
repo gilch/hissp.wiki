@@ -12,7 +12,7 @@ Python Statement | Alternatives
 `@` (decorators) | `:@##` on a `def`- macro, or `zap@` afterward
 (annotations) | Mutate `__annotations__` as needed.
 `pass` | Not required. `None`, `()`, empty body.
-`del` | `del` (at top level), `delitem`, `delattr`
+`del` | `del` (at top level); `delitem` or `.pop`; `delattr`
 `return` | Not required. Rewrite to tail position.
 `raise` | `throw`
 `from` (of `raise`) | `throw-from`
