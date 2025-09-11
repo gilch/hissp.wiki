@@ -23,13 +23,12 @@ Macro characters | Alternatives
 `#X` | `0x`- (Python hex int notation). `Q#.#\|f'{0xB}/{0xF}'\|`
 `#R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`
 `#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
-`#A` | 
-`#S` | 
-`#P` | 
+`#A` | No n-dimensional arrays (but see NumPy, etc.) Use lists of lists or tuple-keyed dict instead.
+`#S` | `my#` for a quick `SimpleNamespace`, or just use a dict. See also: `struct.` module.
+`#P` | See `pl#`/`pathlib.`, `urllib.`
 `#`n`=`/`#`n`#` | Self-referential data compiles as pickle expressions. See also, `.#`.
 `#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment` parsed object.
 `#\|`/`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
-
 
 Assignment symbols | Alternatives
 ---|---
