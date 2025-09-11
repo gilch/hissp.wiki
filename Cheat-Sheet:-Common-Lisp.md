@@ -11,24 +11,26 @@ Macro characters | Alternatives
 ---|---
 `(` `.` `)` (list) | Same (tuples) but no dotted lists. But see unpacking (`:`/`:*`) and injected templates (`.#`/`` ` ``/`,@`)
 `` ` `` `,`/`,@` `(`/`)` (template) | Same, but directly included (qualifiable) symbols get qualified. Use `$#foo` gensym instead or suppress like ``,'foo``.
-`'` `;` `"` | Same. Strings use Python escape syntax. Comments are valid arguments for tagging tokens.
+`'` `;` `"` | Same*. Strings use Python escape syntax. Comments are valid arguments for tagging tokens.
 `#\` | No distinct character type in Python. Use a length-1 string instead. See also `"\N{foo}"` [Unicode escape notation](https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences).
 `#'` | Not required. Lisp-1 by default. (`_macro_` namespace though.)
 `#(`-`)` | `(@`-`)` (list macro)
 `#*` | `0b`- (Python binary int notation, unlimited precision). Access with bitwise operators.
 `#:` | `$#` (gensym) Only valid in templates. Generates the same symbol only in the same template.
 `#.` | `.#` (inject)
-`#B` | `0b`- (Python binary int notation). `fractions..Fraction## 0b1 0b10`. `Q#.#\|f'{0b1}/{0b10}'\|`
-`#O` | `0o`- (Python octal int notation). `Q#.#\|f'{0o3}/{0o7}'\|`
-`#X` | `0x`- (Python hex int notation). `Q#.#\|f'{0xB}/{0xF}'\|`
-`#R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`
+`#B` | `0b`- (Python binary int notation). `Q#.#\|f'{0b1}/{0b10}'\|`. (B# makes a `bytes`.)
+`#O` | `0o`- (Python octal int notation). `Q#.#\|f'{0o3}/{0o7}'\|`. (O# makes a 0-argument lambda.)
+`#X` | `0x`- (Python hex int notation). `fractions..Fraction## 0xB 0xF`. `Q#.#\|f'{0xB}/{0xF}'\|`.
+`#R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`.
 `#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
 `#A` | No n-dimensional arrays (but see NumPy, etc.) Use lists of lists or tuple-keyed dict instead.
 `#S` | `my#` for a quick `SimpleNamespace`, or just use a dict. See also: `struct.` module.
 `#P` | See `pl#`/`pathlib.`, `urllib.`
 `#`n`=`/`#`n`#` | Self-referential data compiles as pickle expressions. See also, `.#`.
 `#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment` parsed object.
-`#\|`/`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
+`#\|`-`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
+
+*Hissp has no dedicated symbol type, because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot). Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge. Fragment tokens don't munge and don't necessarily represent identifiers.
 
 Assignment symbols | Alternatives
 ---|---
