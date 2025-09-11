@@ -12,14 +12,23 @@ Macro characters | Alternatives
 `(` `.` `)` (list) | Same (tuples) but no dotted lists. But see unpacking (`:`/`:*`) and injected templates (`.#`/`` ` ``/`,@`)
 `` ` `` `,`/`,@` `(`/`)` (template) | Same, but directly included (qualifiable) symbols get qualified. Use `$#foo` gensym instead or suppress like ``,'foo``.
 `'` `;` `"` | Same. Strings use Python escape syntax. Comments are valid arguments for tagging tokens.
+`#\` | No distinct character type in Python. Use a length-1 string instead. See also `"\N{foo}"` [Unicode escape notation](https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences).
 `#'` | Not required. Lisp-1 by default. (`_macro_` namespace though.)
 `#(`-`)` | `(@`-`)` (list macro)
-`#*` | `0b`- (binary int, unlimited precision)
+`#*` | `0b`- (Python binary int notation, unlimited precision). Access with bitwise operators.
 `#:` | `$#` (gensym) Only valid in templates. Generates the same symbol only in the same template.
-`#\` | No distinct character type in Python. Use a length-1 string instead. See also `"\N{foo}"` [Unicode escape notation](https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences).
+`#.` | `.#` (inject)
+`#B` | `0b`- (Python binary int notation). `fractions..Fraction## 0b1 0b10`. `Q#.#\|f'{0b1}/{0b10}'\|`
+`#O` | `0o`- (Python octal int notation). `Q#.#\|f'{0o3}/{0o7}'\|`
+`#X` | `0x`- (Python hex int notation). `Q#.#\|f'{0xB}/{0xF}'\|`
+`#R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`
+`#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
+`#A` | 
+`#S` | 
+`#P` | 
+`#`n`=`/`#`n`#` | Self-referential data compiles as pickle expressions. See also, `.#`.
+`#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment` parsed object.
 `#\|`/`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
-`#`n`=`/`#`n`#` | Cycles are handled as pickle expressions. See also, `.#`.
-
 
 
 Assignment symbols | Alternatives
