@@ -7,6 +7,21 @@ Help symbols | Alternatives
 `INSPECT` | `dir`, with attribute access symbols. See also: `inspect.` module.
 `APROPOS-LIST` | `X#(mix \|[s for q,m in [*\|sys.\|.modules.items()] for n in dir(m) if X in (s:=f"{q}..{n}")]\|)`. See also: `pydoc`.
 
+Macro characters | Alternatives
+---|---
+`(` `.` `)` (list) | Same (tuples) but no dotted lists. But see unpacking (`:`/`:*`) and injected templates (`.#`/`` ` ``/`,@`)
+`` ` `` `,`/`,@` `(`/`)` (template) | Same, but directly included (qualifiable) symbols get qualified. Use `$#foo` gensym instead or suppress like ``,'foo``.
+`'` `;` `"` | Same. Strings use Python escape syntax. Comments are valid arguments for tagging tokens.
+`#'` | Not required. Lisp-1 by default. (`_macro_` namespace though.)
+`#(`-`)` | `(@`-`)` (list macro)
+`#*` | `0b`- (binary int, unlimited precision)
+`#:` | `$#` (gensym) Only valid in templates. Generates the same symbol only in the same template.
+`#\` | No distinct character type in Python. Use a length-1 string instead. See also `"\N{foo}"` [Unicode escape notation](https://docs.python.org/3/reference/lexical_analysis.html#escape-sequences).
+`#\|`/`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
+`#`n`=`/`#`n`#` | Cycles are handled as pickle expressions. See also, `.#`.
+
+
+
 Assignment symbols | Alternatives
 ---|---
 `SETF` | `set@` (attribute locations) / `set!` (subscript locations)
