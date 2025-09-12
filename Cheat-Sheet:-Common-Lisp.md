@@ -30,7 +30,10 @@ Macro characters | Alternatives
 `#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment` parsed object.
 `#\|`-`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
 
-*Hissp has no dedicated symbol type, because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot). Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge. Fragment tokens don't munge and don't necessarily represent identifiers.
+<details><summary>*Hissp has no dedicated symbol type...</summary>
+
+because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot). Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge. Fragment tokens don't munge and don't necessarily represent identifiers.
+</details>
 
 Assignment symbols | Alternatives
 ---|---
@@ -170,7 +173,10 @@ CLOS symbols | Alternatives
 `STANDARD-CLASS` | `type`
 metaclasses | Use `defonce` on the result of invoking a metaclass object instead of `deftypeonce`. A metaclass *instance* can be a valid base class for `deftypeonce`. Many metaclass-like operations can be done with decorators (`:@##`/`zap@`) instead. See [Metaclasses (in Python docs)](https://docs.python.org/3/reference/datamodel.html#metaclasses).
 
-*Hissp programs typically attach methods to classes via `(defun FooClass.bar_method`- rather than use `ft#singledispatch`. Double dispatch is possible via a `:@##(ft#singledispatchmethod footype)` that is also attached to a class. Double dispatch is usually sufficient (and could perhaps be curried for more), but there are several third-party CLOS-like multiple dispatch libraries available for Python.
+<details><summary>*Hissp programs typically attach methods to classes...</summary>
+
+via `(defun FooClass.bar_method`- rather than use `ft#singledispatch`. Double dispatch is possible via a `:@##(ft#singledispatchmethod footype)` that is also attached to a class. Double dispatch is usually sufficient (and could perhaps be curried for more), but there are several third-party CLOS-like multiple dispatch libraries available for Python.
+</details>
 
 Package symbols | Alternatives
 ---|---
