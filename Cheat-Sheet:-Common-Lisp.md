@@ -24,7 +24,7 @@ Macro characters | Alternatives
 `#`n`R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`.
 `#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
 `#`n`A` | Lists of lists `(@`-. Tuple-keyed dict `(%`-. Striding slices `[#`. See also: NumPy, etc. 
-`#S` | `my#` for a quick `SimpleNamespace`, or just use a dict. See also: `struct.` module.
+`#S` | `deftupleonce` and call class object directly. See also: `struct.`.
 `#P` | See `pl#`/`pathlib.`, `urllib.`
 `#`n`=`/`#`n`#` | Self-referential data compiles as pickle expressions. See also: `.#`.
 `#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment`.
@@ -42,6 +42,9 @@ Assignment symbols | Alternatives
 `DEFVAR`|`defvar`
 `DEFPARAMETER`|`define` on a `cxv#ContextVar`, but not recommended (vars cannot be removed, only shadowed). Use `defvar` or `define` instead.
 `DEFUN`|`defun`
+`DEFSTRUCT`|`deftupleonce`
+`DEFMACRO`|`defmacro`
+`SET-MACRO-CHARACTER`|`(defmacro foo\#`- to make a tag. These run at the parser level, not the raw character stream.
 `LET`/`FLET` | `let`/`let` with `lambda`
 `LET*` | `let*from` or `my#`
 `LABELS` | `my#`. Maybe `let` on a `type`.
