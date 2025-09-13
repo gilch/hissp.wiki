@@ -18,16 +18,16 @@ Macro characters | Alternatives
 `#*` | `0b`- (Python binary int notation, unlimited precision). Access with bitwise operators.
 `#:` | `$#` (gensym) Only valid in templates. Generates the same symbol only in the same template.
 `#.` | `.#` (inject)
-`#B` | `0b`- (Python binary int notation). `Q#.#\|f'{0b1}/{0b10}'\|`. (`B#` makes a `bytes`.)
+`#B` | `0b`- (Python binary int notation). `Q#.#\|f'{0b1}/{0b10}'\|`. (`B#` and `b#` makes a `bytes`.)
 `#O` | `0o`- (Python octal int notation). `Q#.#\|f'{0o3}/{0o7}'\|`. (`O#` makes a 0-argument lambda.)
 `#X` | `0x`- (Python hex int notation). `fractions..Fraction## 0xB 0xF`. `Q#.#\|f'{0xB}/{0xF}'\|`.
-`#R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`.
+`#`n`R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`.
 `#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
-`#A` | No n-dimensional arrays (but see NumPy, etc.) Use lists of lists or tuple-keyed dict instead.
+`#`n`A` | Lists of lists `(@`-. Tuple-keyed dict `(%`-. Striding slices `[#`. See also: NumPy, etc. 
 `#S` | `my#` for a quick `SimpleNamespace`, or just use a dict. See also: `struct.` module.
 `#P` | See `pl#`/`pathlib.`, `urllib.`
 `#`n`=`/`#`n`#` | Self-referential data compiles as pickle expressions. See also: `.#`.
-`#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment` parsed object.
+`#+`/`#-` | Inject (`.#`) a conditional expression that may result in a `hissp.reader..Comment`.
 `#\|`-`\|#` | Maybe `_#` structural comment or just use `;;` line comment blocks.
 
 <details><summary>*Hissp has no dedicated symbol type...</summary>
