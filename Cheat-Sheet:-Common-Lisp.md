@@ -132,7 +132,7 @@ Collection symbols | Alternatives
 `ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
 `CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
 `COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `dict`). Or construct again from iterator.
-`COUNT` | `.count` (of `list`, `tuple`, `str`, and `bytes`)
+`COUNT` | `countOf`, maybe `.count`
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
 `FIRST` | `&#!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `!##0 foo`
 `LAST` | `&#!#-1`
@@ -146,7 +146,7 @@ Collection symbols | Alternatives
 `MEMBER` | `contains`
 `PAIRLIS` | `zip`. Maybe passed to `dict` or `.update` (of `dict`).
 `POP` | `next` (for iterators). `.pop` (for `list`s)
-`POSITION` | `.index` (of `list`, `tuple`, `str`, and `bytes`)
+`POSITION` | `indexOf`, maybe `.index`
 `PUSHNEW` | probably `.setdefault` (of `dict`)
 `PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
 `RASSOC` | `next` on a `filter` of `.items` (of `dict`)
