@@ -127,7 +127,7 @@ But Python doesn't include a library of functions you'd need for working with th
 
 Collection symbols | Alternatives
 ---|---
-`ACONS` | `setitem`, `set!`, maybe `.__setitem__` (of mapping type, in-place).
+`ACONS` | `.__ror__` (merges dicts to new dict), but prefer `or_`. See also: `col#ChainMap`.
 `ADJOIN` | `.add` (of `set`)
 `ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
 `CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
