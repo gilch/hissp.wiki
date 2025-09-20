@@ -53,11 +53,11 @@ Assignment symbols | Alternatives
 `LET*` | `let*from` or `my#`
 `LABELS` | `my#`. Maybe `let` on a `type`.
 `LAMBDA` | `lambda`
-`&KEY` | Pair with value after the `:` (definition). Pair with symbol after the `:` (call), or pass positionally as normal.
-`&OPTIONAL` | Pair with `None` after the `:` (like `&KEY`). See lambda examples in the Whirlwind Tour.
-`&REST` | `:*` pair after the `:`. A `:* :?` pair doesn't accept the rest, but key pairs following it still can't be passed positionally.
-`&ALLOW-OTHER-KEYS` | `:**` pair after the `:`. Works like a separate `&REST` pair and results in a dict local.
-`&AUX` | `let` inside body (or outside if definition time is fine). Maybe key pairs starting with `_` (convention).
+⤷`&KEY` | Pair with value after the `:` (definition). Pair with symbol after the `:` (call), or pass positionally as normal.
+⤷`&OPTIONAL` | Pair with `None` after the `:` (like `&KEY`). See lambda examples in the Whirlwind Tour.
+⤷`&REST` | `:*` pair after the `:`. A `:* :?` pair doesn't accept the rest, but key pairs following it still can't be passed positionally.
+⤷`&ALLOW-OTHER-KEYS` | `:**` pair after the `:`. Works like a separate `&REST` pair and results in a dict local.
+⤷`&AUX` | `let` inside body (or outside if definition time is fine). Maybe key pairs starting with `_` (convention).
 `VALUES` | Not supported in Python. Mutate a list or dict argument or always return a tuple.
 `DESTRUCTURING-BIND` | `destruct->`, `my#`, `let*from`
 `APPLY` | Use `:*` (or `:**`), after the `:`, as needed, in a call. Use something like `en#X#(\|X[0]\| \|*X[1:-1],*X[-1]\|)` if you need for a HOF.
@@ -72,7 +72,7 @@ I/O symbols|Alternatives
 `PRINT` | `print` with `repr`
 `PRIN1` | `&#(print : end '')` with `repr`
 `PRINC` | `print`
-⤷ `:stream`| `file` (for `print`)
+⤷`:stream`| `file` (for `print`)
 `FORMAT` | `.format` (of `str`)
 `WITH-OPEN-FILE` | `enter` (from `prelude`) on `open`. See also: `pl#`/`pathlib.`.
 
@@ -143,7 +143,7 @@ Collection symbols | Alternatives
 `LENGTH`/`LIST-LENGTH` | `len` (realize lazy iterators into a `list` first)
 `LIST` | `en#tuple`, `(\|\|`-`\|\|)`, `` `(,foo ,bar ,etc) ``, `en#list`, `en#set`, `en#frozenset`, `dict`
 `MAKE-ARRAY` | `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
-⤷ `:dimensions` | `list` of `list`s or `dict` with `tuple` keys for multiple dimensions. Or compute striding index yourself.
+⤷`:dimensions` | `list` of `list`s or `dict` with `tuple` keys for multiple dimensions. Or compute striding index yourself.
 `MAKE-HASH-TABLE` | `dict`
 `MAKE-SEQUENCE`| `mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
 `MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
@@ -171,8 +171,8 @@ Collection symbols | Alternatives
 CLOS symbols | Alternatives
 ---|---
 `DEFCLASS` | `deftypeonce`. Maybe `type` or `types..new_class`.
-⤷ `:initarg`/`:initform` | `__init__` method, usually. Maybe `__new__` method (if immutable base class). `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
-⤷ `:accessor` / `:reader` / `:writer` | Don't. Start with direct attribute access and upgrade to `@property` when needed.
+⤷`:initarg`/`:initform` | `__init__` method, usually. Maybe `__new__` method (if immutable base class). `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
+⤷`:accessor` / `:reader` / `:writer` | Don't. Start with direct attribute access and upgrade to `@property` when needed.
 `MAKE-INSTANCE` | Just invoke the class object like a function.
 `SLOT-VALUE` | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads). See also: `set@`, `zap@`, `attach`, 
 `DEFGENERIC`/`DEFMETHOD` | `:@##(ft#singledispatch footype)`/`.register` (of a `ft#singledispatch` function)*
@@ -190,8 +190,8 @@ Package symbols | Alternatives
 `IN-PACKAGE` | `hissp..subrepl#` (interactive use). Python modules are normally individual `.py` files, or package directories.
 `COMPILE-FILE` | `hissp..refresh#` (interactive use, also reloads), `hissp.reader..transpile_file` (compile only). See also: `hissp..transpile`
 `DEFPACKAGE` | Lissp files typically start with a prelude, like `hissp..prelude#:`, or alias(es) like `hissp..alias##H hissp.`, or create `_macro_` in some other way.
-⤷ `:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
-⤷ `:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
+⤷`:export` | `__all__` list. If not specified, all module variables (except starting with `_`) are exported.
+⤷`:nicknames` | `alias`. (Remember, it needs to be in the using module's `_macro_` to work there.) Maybe assign some name a module object.
 `IMPORT` | Prefer `alias`. Maybe `define` from a fully qualified name (would require separate reload, but see `proxy#` for functions/methods, including `.get` of a context var).
 `USE-PACKAGE` | `\|from foo import *\|`. Use cautiously: this overwrites module variables with exports without warning! Also requires a separate reload. Prefer `alias`.
 `GENSYM` | `$#` (must be in a `` ` `` template). See also: `sys..intern`.
