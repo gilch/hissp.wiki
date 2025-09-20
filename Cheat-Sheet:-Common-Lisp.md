@@ -32,7 +32,11 @@ Macro characters | Alternatives
 
 <details><summary>*Hissp has no dedicated symbol type...</summary>
 
-because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot). Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge. Fragment tokens don't munge and don't necessarily represent identifiers.
+because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge.
+
+The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Fragment tokens don't munge and don't necessarily represent identifiers.
+
+The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot).
 </details>
 
 Assignment symbols | Alternatives
