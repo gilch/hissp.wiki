@@ -100,7 +100,7 @@ Flow symbols | Alternatives
 `DOLIST` | `any-map` (remember, any truthy result will terminate)
 `DOTIMES` | `any-map` on `range`
 `DO` | `loop-from`
-`LOOP` | `loop-from` or `Ensue` (from `prelude`). `i#`- functions; `ft#reduce`; `zip`, `map`, `filter`, builtins; maybe `mix` on a Python comprehension.
+`LOOP` | `/XY#`, `ft#reduce`. Maybe `mix` on a Python comprehension. See also: `Ensue` (from `prelude`), `i#`, `zip`, `map`, `filter`.
 `MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`- to make it strict.
 
 Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. Instead of `CONS`, you could use `||` and be careful to only use pairs: 
