@@ -94,7 +94,7 @@ Even without the prelude, it's still possible to use the other bundled macros vi
 
 The qualifiers can be abbreviated using `alias`, e.g., with
 ```
-hissp..alias#H hissp.
+hissp..alias##H hissp.
 ```
 at the top of your Lissp module, you can use any of the bundled macros with an `H#:`. With the `:`, an alias tag looks the name up in the module's `_macro_` namespace. Reader macros are also available by passing additional arguments to the alias tag, so examples might look like `H##:b"bytes"`, or `(H#:define foo 2)`. A compiled module using an alias in this way does not require Hissp to be installed either.
 
