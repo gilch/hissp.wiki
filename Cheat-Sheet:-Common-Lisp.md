@@ -108,7 +108,7 @@ Python doesn't have a native linked list type. Hissp uses tuples instead, which 
 #> (|| 1 (|| 2 (|| 3 (||))))
 (1, (2, (3, ())))
 ```
-<details><summary>or implement a dedicated `CONS`...</summary>
+<details><summary>or implement a dedicated <code>CONS</code>...</summary>
 
 ```lisp
 (deftupleonce Cons '(car cdr))
