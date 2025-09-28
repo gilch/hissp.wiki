@@ -173,7 +173,7 @@ But Python doesn't include a library of functions you'd need for working with th
 
 CLOS symbols | Alternatives
 ---|---
-`DEFCLASS` | `deftypeonce`. Maybe `type` or `types..new_class`.
+`DEFCLASS` | `deftypeonce`, preferably. Maybe `type` if you need the `__slots__` optimization (interferes with reloadability). Or `types..new_class`, if a metaclass really needs it.
 ⤷`:initarg`/`:initform` | `__init__` method, usually. Maybe `__new__` method (if immutable base class). `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
 ⤷`:accessor` / `:reader` / `:writer` | Don't. Start with direct attribute access and upgrade to `@property` when needed.
 `MAKE-INSTANCE` | Just invoke the class object like a function.
