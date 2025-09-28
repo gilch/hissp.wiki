@@ -34,6 +34,10 @@ Macro characters | Alternatives
 
 because Python uses strings for that. Lissp has symbol tokens, but they read to str atoms. Lissp munges symbol tokens to allow special characters to be used in Python identifiers. A `\` escape allows characters not normally allowed in symbol tokens, but they still munge.
 
+Similar to Common Lisp's `::` package prefix, fully qualified identifiers in Hissp use `..`. In Python, modules are objects, and you can import them in Hissp using an identifier ending in a `.`. Function identifiers beginning with a `.` are interpreted as an attribute lookup on the first argument (usually the `self` argument of a method). Conventionally, attributes beginning with `_` are not considered exported and usually shouldn't be accessed outside their module (except perhaps in macroexpansions or tests).
+
+Python's `keyword.` module is just another standard library module and its meaning is completely different from Common Lisp's `KEYWORD` package. To reduce confusion, str atoms beginning with `:` are called "control words" rather than keywords in Hissp. These compile to string literals (if not consumed by a macro, as is the typical usage). Python typically interns string literals as an optimization, but this isn't guaranteed in all cases. If you need guaranteed interning behavior, use `mk#sentinel.foo` instead of `:foo`, which is Python's closest equivalent to the `KEYWORD` package. This could be directly aliased, like `(alias \: mk#sentinel)`, then `:#foo` would read as `unittest.mock..sentinel.foo`, which would always evaluate to the same object.
+
 The `|`-`|` *fragment token* notation is for a str atom, which normally represents Python code, but can be used as raw string data if quoted with `'`. Double the `|` to escape it. Most atomic Python literals work directly as atoms in Lissp, and any Python literal works in a fragment token. Fragment tokens don't munge and don't necessarily represent identifiers.
 
 The `"`-`"` *Unicode token* notation is a shorthand for a fragment token containing a Python string literal, like `|('foo')|` (although a Unicode token can contain literal newlines and a fragment token cannot).
