@@ -103,38 +103,15 @@ Flow symbols | Alternatives
 `LOOP` | `/XY#`. Maybe `mix` on a Python comprehension. See also: `Ensue` (from `prelude`), `i#`, `ft#reduce`, `zip`, `map`, `filter`, `my#`.
 `MAP` | `map` results in a lazy iterator. Pass it to a result type function, like `(tuple (map`- to make it strict.
 
-Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. Instead of `CONS`, you could use `||` and be careful to only use pairs: 
-```
-#> (|| 1 (|| 2 (|| 3 (||))))
-(1, (2, (3, ())))
-```
-<details><summary>or implement a dedicated <code>CONS</code>...</summary>
-
-```lisp
-(deftupleonce Cons '(car cdr))
-
-(defun links (: :* xs)
-  (/XY#(Cons Y X) (reversed xs) None))
-
-(defun Cons.cars (self)
-  (Ensue (lambda (step)
-           (setattr step 'Y self.car)
-           (when self.cdr (.cars self.cdr)))))
-
-(defun Cons.__repr__ (self)
-  (if-else (isinstance self.cdr (|| Cons types..NoneType))
-    (.format "links({})" (.join ", " (map repr (.cars self))))
-    (.format "Cons({}, {})" self.car self.cdr)))
-```
-</details>
-But Python doesn't include a library of functions you'd need for working with these easily. However, consing is usually used to implement other data structures, like sequences, sets, and associative arrays, which are all types that Python has natively. Hissp programs often use Python's lazy streaming iterators in place of linked lists as well, but remember that these are once-through and stateful.
-
 Collection symbols | Alternatives
 ---|---
 `ACONS` | `.__ror__` (merges dicts to new dict), but prefer `or_`. See also: `col#ChainMap`.
 `ADJOIN` | `.add` (of `set`)
 `ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
-`CONCATENATE` | `i#chain` (returns iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
+`CAR`/`FIRST` | `next` (on iterator). `!##0` (on Sequence).
+`CDR`/`REST` | Use iterator again after advancing with `next`. (Get iterator with `iter`.) Maybe `i#islice`. `[##1:]` (slice, for compatible types).
+`CONCATENATE` | `i#chain` (makes iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
+`CONS`* | `(i#chain (@ first) rest)` (makes iterator). `` `(,first ,@rest) `` (makes tuple).
 `COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `list` or `dict`). Or construct again from iterator.
 `COUNT` | `countOf`, maybe `.count`
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
@@ -167,6 +144,32 @@ Collection symbols | Alternatives
 `UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are setlike (including `.keys` and `.items` of `dict`).
 `VECTOR`| `en#list` (mutable, resizable)
 
+*Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. Instead of `CONS`, you could use `||` and be careful to only use pairs: 
+```
+#> (|| 1 (|| 2 (|| 3 (||))))
+(1, (2, (3, ())))
+```
+<details><summary>or implement a dedicated <code>CONS</code>...</summary>
+
+```lisp
+(deftupleonce Cons '(car cdr))
+
+(defun links (: :* xs)
+  (/XY#(Cons Y X) (reversed xs) None))
+
+(defun Cons.cars (self)
+  (Ensue (lambda (step)
+           (setattr step 'Y self.car)
+           (when self.cdr (.cars self.cdr)))))
+
+(defun Cons.__repr__ (self)
+  (if-else (isinstance self.cdr (|| Cons types..NoneType))
+    (.format "links({})" (.join ", " (map repr (.cars self))))
+    (.format "Cons({}, {})" self.car self.cdr)))
+```
+</details>
+
+But Python doesn't include a library of functions you'd need for working with these easily. However, consing is usually used to implement other data structures, like sequences, sets, and associative arrays, which are all types that Python has natively. Hissp programs often use Python's lazy streaming iterators in place of linked lists as well, but remember that these are once-through and stateful.
 
 CLOS symbols | Alternatives
 ---|---
