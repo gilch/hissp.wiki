@@ -134,3 +134,7 @@ The `_macro_` object made by the prelude and by `defmacro` when you don't have o
 The README demonstrated that in readerless mode, `_macro_` is easy to write using a [class statement](https://github.com/gilch/hissp?tab=readme-ov-file#macros). Other modules could inherit from a macro base class to use it like a common prelude.
 
 A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly, and what names are macros. For example, this could [make Hissp into a Lisp-2](https://github.com/gilch/hissp/pull/254#issuecomment-1909111283), or allow simple syntax (like numbers) embedded in a tag name without using an additional argument.
+
+## tags
+
+Any callable could be used as a tag if fully qualified, even if not designed to be a metaprogram. Fully qualified tags can be done with aliases instead. For example, `builtins..float#inf` could be written as `bn##float inf`. While not often useful, it is possible to pass in zero arguments. `bn#float` just gets the `float` builtin, but `builtins..float# *=()` results in `0.0` (at read time), just as `(float)` would (at run time).
