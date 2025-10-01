@@ -135,6 +135,12 @@ The README demonstrated that in readerless mode, `_macro_` is easy to write usin
 
 A more advanced technique is to override `__getattr__` to compute what a macro name means on the fly, and what names are macros. For example, this could [make Hissp into a Lisp-2](https://github.com/gilch/hissp/pull/254#issuecomment-1909111283), or allow simple syntax (like numbers) embedded in a tag name without using an additional argument.
 
-## tags
+## zero-argument tags
 
-Any callable could be used as a tag if fully qualified, even if not designed to be a metaprogram. Fully qualified tags can be done with aliases instead. For example, `builtins..float#inf` could be written as `bn##float inf`. While not often useful, it is possible to pass in zero arguments. `bn#float` just gets the `float` builtin, but `builtins..float# *=()` results in `0.0` (at read time), just as `(float)` would (at run time).
+Any callable could be used as a tag if fully qualified, even if not designed to be a metaprogram. Fully qualified tags can be done with aliases instead. For example, `builtins..float#inf` could be written as `bn##float inf`.
+
+While not often useful, it is possible to pass in zero arguments. `bn#float` just gets the `float` builtin, but `builtins..float# *=()` results in `0.0` (at read time), just as `(float)` would (at run time). One might expect `bn##float *=()` to be `0.0` as well, but it's indistinguishable from `bn#float`, so it's also `float`. You can use `.#(bn#float)` instead.
+
+The obvious use case for zero-argument tags would be for inline constants. But you can just inject a normal global with `.#` if you need something in-lined. Beware that most types don't have a convenient Python notation that could be compiled in and would have to fall back to a pickle expression, which isn't going to be as performant as run-time global lookup, so uses for this are limited.
+
+The other use case would be for a read-time side effect. The Lissp REPL may need to attempt to read a form more than once as it gathers lines so it can tell when the input is complete. For this reason, read-time side effects are discouraged, and when necessary, should at least be idempotent. When writing your own tag metaprograms, it's usually best to take at least one argument, even if you ignore it. Something like `foo#:` is shorter than `foo#*=()`.
