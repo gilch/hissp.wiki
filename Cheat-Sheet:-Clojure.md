@@ -65,8 +65,8 @@ usage examples:
 ```lisp
 (let (cls (type '_HashableDict `(,dict)
            (dict : __slots__ ()  __hash__ X#(-> X .items frozenset hash))))
-  (defun frozendict(: d ()  :/ :?  :** kwargs)
-    (types..MappingProxyType (cls : :** kwargs))))
+  (defun frozendict(: kvs ()  :/ :?  :** kwargs)
+    (types..MappingProxyType (cls kvs : :** kwargs))))
 ```
 Python dicts remember insertion order, but this doesn't affect equality, hence the hash function must use `frozenset` rather than `tuple`. The hash value could be cached for better time performance at the cost of space.
 
