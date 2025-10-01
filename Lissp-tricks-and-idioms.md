@@ -139,7 +139,7 @@ A more advanced technique is to override `__getattr__` to compute what a macro n
 
 Any callable could be used as a tag if fully qualified, even if not designed to be a metaprogram. Fully qualified tags can be done with aliases instead. For example, `builtins..float#inf` could be written as `bn##float inf`.
 
-While not often useful, it is possible to pass in zero arguments. `bn#float` just gets the `float` builtin, but `builtins..float# *=()` results in `0.0` (at read time), just as `(float)` would (at run time). One might expect `bn##float *=()` to be `0.0` as well, but it's indistinguishable from `bn#float`, so it's also `float`. You can use `.#(bn#float)` instead.
+While not often useful, it is possible to pass in zero arguments. `bn#float` just gets the `float` builtin, but `builtins..float#*=()` results in `0.0` (at read time), just as `(float)` would (at run time). One might expect `bn##float *=()` to be `0.0` as well, but it's indistinguishable from `bn#float`, so it's also `float`. You can use `.#(bn#float)` instead.
 
 The obvious use case for zero-argument tags would be for inline constants. But you can just inject a normal global with `.#` if you need something in-lined. Beware that most types don't have a convenient Python notation that could be compiled in and would have to fall back to a pickle expression, which isn't going to be as performant as run-time global lookup, so uses for this are limited.
 
