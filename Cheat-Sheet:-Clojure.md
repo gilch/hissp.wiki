@@ -72,7 +72,7 @@ Python dicts remember insertion order, but this doesn't affect equality, hence t
 
 Because it's immutable, the hash result could be memoized for better time performance, but for comparison, CPython didn't cache tuple hashes until version 3.15 due to questionable benefits.
 
-This implementation is not pickleable. Dill could do it, but if you can add dependencies, try [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for persistent, serializable, and hashable mappings.
+This implementation is not pickleable. Dill can serialize them, but when it restores them, they're no longer hashable. If you can add dependencies, instead try [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for persistent, serializable, and hashable mappings.
 </details>
 
 Clojure Special Forms | Alternatives
