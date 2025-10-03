@@ -28,7 +28,7 @@ Clojure Collections | Alternatives
 `'(a "foo bar")` | `'(a \|foo bar\|)` (type `tuple[str, ...]`)
 `` `(~a ~@b 3) `` | `` `(,a ,@b 3)``
 `[a b c]` | `(@ a b c)` (type `list`, mutable), `(\|\| a b c \|\|)` (type `tuple`)
-`` `[~a ~@b 3] `` | `(@ a :* b 3)`
+`` `[~a ~@b c] `` | `(@ a :* b 'c)`
 `#{1 2 3}` | `(# 1 2 3)` (type `set`, mutable), `(en#frozenset 1 2 3)` (immutable)
 `{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
 `{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
