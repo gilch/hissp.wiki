@@ -70,7 +70,7 @@ usage examples:
 ```
 Python dicts remember insertion order, but this doesn't affect equality, hence the hash function must use `frozenset` rather than `tuple`.
 
-Because it's immutable, the hash result could be memoized for better time performance, but for comparison, CPython didn't cache tuple hashes until version 3.15 due to questionable benefits.
+Because it's immutable, the hash result could be memoized for better time performance, but for comparison, CPython didn't cache tuple hashes until version 3.15 due to questionable benefits for the cost.
 
 This implementation is not pickleable. Dill can serialize them, but when it restores them, they're no longer hashable. If you can add dependencies, instead try [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for persistent, serializable, and hashable mappings.
 </details>
