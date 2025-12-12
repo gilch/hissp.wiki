@@ -52,7 +52,7 @@ Assignment symbols | Alternatives
 `DEFUN`|`defun`
 `DEFSTRUCT`|`deftupleonce`
 `DEFMACRO`|`defmacro`
-`SET-MACRO-CHARACTER`|`(defmacro foo\#`- to make a tag. These run at the parser level, not the raw character stream.
+`SET-MACRO-CHARACTER`|`(defmacro foo\#`- to make a tag. These run at the parser level, not the raw character stream. You can tag a fragment (`\|`), Unicode (`"`), or comment-block (`;`) token if you still want to write parsers.
 `LET`/`FLET` | `let`/`let` with `lambda`
 `LET*` | `let*from` or `my#`
 `LABELS` | `my#`. Maybe `let` on a `type`.
