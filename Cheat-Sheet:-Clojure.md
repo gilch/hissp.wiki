@@ -88,7 +88,7 @@ Clojure Callable* Literals | Alternatives
 `(map #{1 2} xs)` | `(map X#\|X in {1,2}\| xs)`, `(map X#(op#contains (# 1 2) X) xs)`, `(map @##'__contains__(# 1 2) xs)`**
 `(map [:a :b] xs)` | `(map X#\|[':a',':b'][X]\| xs)`, `(map X#(-> (@ :a :b) !#X) xs)`, `(map @##'__getitem__(@ :a :b) xs)`**
 
-*Implement callables using the `__call__()` magic method.
+*You can implement callable types using the `__call__()` magic method.
 
 <details><summary>**easily shortened...</summary>
 
