@@ -90,11 +90,13 @@ Clojure Callable* Literals | Alternatives
 
 *Implement callables using the `__call__()` magic method.
 
-<details><summary>**Easily shortened...</summary>
+<details><summary>**easily shortened...</summary>
+
 ```lisp
 (define HAS '__contains__)
-(map @##HAS(# 1 2) xs)
 (define GET '__getitem__)
+
+(map @##HAS(# 1 2) xs)
 (map @##GET(@ :a :b) xs)
 ```
 </details>
