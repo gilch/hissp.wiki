@@ -75,18 +75,29 @@ Because it's immutable, the hash result could be memoized for better time perfor
 This implementation is not pickleable. Dill can serialize them, but when it restores them, they're no longer hashable. If you can add dependencies, instead try [immutables](https://pypi.org/project/immutables/) or [pyrsistent](https://pypi.org/project/pyrsistent/) libraries for persistent, serializable, and hashable mappings.
 </details>
 
-Clojure Callable Literals | Alternatives
+Clojure Callable* Literals | Alternatives
 ---|---
 `('foo m)` | `!##'foo m`
 `(:foo m)` | `!##:foo m`
-`({'x 1, 'y 2} k)` | `(.get (% 'x 1  'y 2) k)`, `(op#getitem (% 'x 1  'y 2) k)`
+`({'x 1, 'y 2} k)` | `(.get (% 'x 1  'y 2) k)`, `(-> (% 'x 1  'y 2) !#k)`, `(op#getitem (% 'x 1  'y 2) k)`
 `(#{1 2} x)` | `(op#contains (# 1 2) x)`
-`([:a :b] i)` | `(op#getitem (@ :a :b) i)`
+`([:a :b] i)` | `(-> (@ :a :b) !#i), `(op#getitem (@ :a :b) i)`
 `(map 'foo ms)` | `(map &#!#'foo ms)`
 `(map :foo ms)` | `(map &#!#:foo ms)`
 `(map {'x 1} xs)` | `(map @##'get(% 'x 1) xs)`
-`(map #{1 2} xs)` | `(map X#\|X in {1,2}\| xs)`, `(map @##'__contains__(# 1 2) xs)`, `(map X#(op#contains (# 1 2) X) xs)`
-`(map [:a :b] xs)` | `(map X#\|[':a',':b'][X]\| xs)`, `(map @##'__getitem__(@ :a :b) xs)`, `(map X#(-> (@ :a :b) !#X) xs)`
+`(map #{1 2} xs)` | `(map X#\|X in {1,2}\| xs)`, `(map X#(op#contains (# 1 2) X) xs)`, `(map @##'__contains__(# 1 2) xs)`**
+`(map [:a :b] xs)` | `(map X#\|[':a',':b'][X]\| xs)`, `(map X#(-> (@ :a :b) !#X) xs)`, `(map @##'__getitem__(@ :a :b) xs)`**
+
+*Implement callables using the `__call__()` magic method.
+
+<details><summary>**Easily shortened...</summary>
+```lisp
+(define HAS '__contains__)
+(map @##HAS(# 1 2) xs)
+(define GET '__getitem__)
+(map @##GET(@ :a :b) xs)
+```
+</details>
 
 Clojure Special Forms | Alternatives
 ---|---
