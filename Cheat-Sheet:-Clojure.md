@@ -81,7 +81,7 @@ Clojure Callable* Literals | Alternatives
 `(:foo m)` | `!##:foo m`
 `({'x 1, 'y 2} k)` | `(.get (% 'x 1  'y 2) k)`, `(-> (% 'x 1  'y 2) !#k)`, `(op#getitem (% 'x 1  'y 2) k)`
 `(#{1 2} x)` | `(op#contains (# 1 2) x)`
-`([:a :b] i)` | `(-> (@ :a :b) !#i), `(op#getitem (@ :a :b) i)`
+`([:a :b] i)` | `(-> (@ :a :b) !#i)`, `(op#getitem (@ :a :b) i)`
 `(map 'foo ms)` | `(map &#!#'foo ms)`
 `(map :foo ms)` | `(map &#!#:foo ms)`
 `(map {'x 1} xs)` | `(map @##'get(% 'x 1) xs)`
