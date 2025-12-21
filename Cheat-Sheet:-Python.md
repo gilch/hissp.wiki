@@ -48,8 +48,8 @@ Python Expression | Alternatives
 `foo[bar]` (subscription lookups) | `getitem`, `slice`, `!##`, `[##`
 `b"bytes"` | `\|b"bytes"\|`, `b#"bytes"`, `B#\|bytes\|`
 `foo(a, b)` (calls) | `(foo a b)`
-`foo(*args, **kwargs)` (calls) | `(foo : :* args :** kwargs)`, `(foo \|*args\| \|**kwargs\|)`
 `foo.bar(a, b)` (method calls) | `(.bar foo a b)`
+`foo(*args, **kwargs)` (argument unpacking) | `(foo : :* args :** kwargs)`, `(foo \|*args\| \|**kwargs\|)`
 -`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@##'`, `let`, `X#X.foo`
 `lambda` | `lambda` (special form)
 `(1, 2, 3)` (simple tuples) | `'(1 2 3)`
