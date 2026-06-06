@@ -35,7 +35,8 @@ Clojure Collections | Alternatives
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
 `#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram is only a few lines.** Just spell out or use alias tags.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{1 2  3 4} 5}` | Python has no hashable mapping type, but implementation is only a few lines.***
+`{{1 2} 3 {4 5, 6 7} 8}` | `(% bn##frozendict(% 1 2) 3  bn##frozendict(% 4 5  6 7) 8)`***
+`{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
@@ -59,7 +60,9 @@ usage examples:
 {'foo..bar': 4, 'spam..eggs': 1, 'spam..bacon': 2, 'foo': 2}
 ```
 </details>
-<details><summary>***hashable mapping...</summary>
+<details><summary>***<code>frozendict</code> requires...</summary>
+
+[Python 3.15 or later.](https://docs.python.org/3.15/library/stdtypes.html#frozendict) But you can implement one in a few lines:
 
 (This version uses `hash(proxy)`, which [requires Python 3.12+](https://docs.python.org/3/library/types.html#types.MappingProxyType).) 
 ```lisp
@@ -69,8 +72,6 @@ usage examples:
     (types..MappingProxyType (cls kvs : :** kwargs))))
 ```
 Python dicts remember insertion order, but this doesn't affect equality, hence the hash function must use `frozenset` rather than `tuple`.
-
-Because it's immutable, the hash result could be memoized for better time performance, but for comparison, CPython didn't cache tuple hashes until version 3.15 due to questionable benefits for the cost.
 
 This implementation can be made pickleable via `copyreg`:
 ```lisp
