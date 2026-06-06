@@ -35,7 +35,7 @@ Clojure Collections | Alternatives
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
 `#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram is only a few lines.** Just spell out or use alias tags.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{1 2} 3 {4 5, 6 7} 8}` | `(% bn##frozendict(% 1 2) 3  bn##frozendict(% 4 5  6 7) 8)`***
+`{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  bn##frozendict(% 4 5) 8)`***
 `{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
