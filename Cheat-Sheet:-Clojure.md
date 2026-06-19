@@ -198,7 +198,7 @@ Clojure Macros | Alternatives
 Clojure's destructuring syntax has a variety of features:
 ```clojure
 (let [[a b & cs :as abcs] "abcdef" ; rest and :as
-      [d e f] "d" ; nil extras
+      [d e f] "de" ; nil extras
       [g h i] "ghi" ; simple positional
       ;; key lookup, syms shorthand, nil key, :or default, :as
       {j 'j, :syms [k l], m 'm, n 'n, :or {n "N?"}, :as jkls} {'j "J", 'k "K", 'l "L"}]
@@ -221,7 +221,7 @@ Note that the bindings aren't valid until the body. For nested bindings, use nes
 ```lisp
 (let*from ((abcs) (@ "abcdef") ; whole thing
            (a b : :* cs) abcs ; rest
-           (: d ()  e ()  f ()) "d" ; defaults
+           (: d ()  e ()  f ()) "de" ; defaults
            (g h i) "ghi" ; simple positional
            (jkls) (@ (% 'j "J"  'k "K"  'l "L")) ; whole thing
            ;; dict to iterator with defaults
