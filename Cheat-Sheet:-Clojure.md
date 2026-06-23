@@ -113,7 +113,7 @@ Clojure Special Forms | Alternatives
 `def` | `define`
 `if` | `if-else`/`when`
 `do` | `progn`
-`let*` | `let*from` (does simple destructuring and self-shadowing), 
+`let*` | `let*call` (does simple destructuring and self-shadowing), 
 `letfn` | `my#`. Maybe `type`.
 `quote` | `quote`
 `var` | `proxy#`. See also: `defvar`, `contextvars`.
@@ -172,7 +172,7 @@ Clojure Macros | Alternatives
 `io!` | Not applicable. No STM, but see `sqlite3`.
 `lazy-cat` | `chain`, `chain#`.
 `lazy-seq` | `Ensue` (`prelude`). See also: `tee`.
-`let` | `destruct->`*.  See also: `let`. (Yes, `let` is a macro in Clojure. It macroexpands in terms of `let*`.)
+`let` | `let*call`, `destruct->`.  See also: `let`. (Yes, `let` is a macro in Clojure. It macroexpands in terms of `let*`.)
 `locking` | `enter` (`prelude`) with `threading.` locks.
 `memfn` | No need. Python's not Java.
 `ns` | `prelude`, `alias`. Need something to set `_macro_`, rather than `*ns*`.
@@ -193,45 +193,6 @@ Clojure Macros | Alternatives
 `when-not` | `unless`
 `when-some` | `my#` on `when`, with an `is not` `None` check or something.
 `while` | `takewhile`, `dropwhile`, `let-again`, `Ensue` (`prelude`).
-<details><summary>*destructure example...</summary>
-
-Clojure's destructuring syntax has a variety of features:
-```clojure
-(let [[a b & cs :as abcs] "abcdef" ; rest and :as
-      [d e f] "de" ; nil extras
-      [g h i] "ghi" ; simple positional
-      ;; key lookup, syms shorthand, nil key, :or default, :as
-      {j 'j, :syms [k l], m 'm, n 'n, :or {n "N?"}, :as jkls} {'j "J", 'k "K", 'l "L"}]
-  (println a b cs abcs d e f g h i j k l m n jkls))
-```
-Clojure also has `:strs` and `:keys` for other map key types, but these all read as type `str` in Lissp.
-
-Lissp's `destruct->` has similar capabilities:
-```lisp
-(destruct-> (@ "abcdef" "d" "ghi" (% 'j "J"  'k "K"  'l "L"))
-            pos#((iter (next a  next b  || cs)  || abcs) ; remaining iterator, and all
-                 (iter (next d  (next ()) e  (next None) f)) ; () or None extras
-                 pos#(g h i) ; positional shorthand
-                 ;; key, !s# shorthand, None key, .get default, all
-                 (!#'j j  || !s#(k l)  (.get 'm) m  (.get 'n "N?") n  || jkls))
-  (print a b (list cs) abcs d e f g h i j k l m n jkls))
-```
-There's also a `@s#` helper to destructure by attribute, analogous to `!#s`.
-Note that the bindings aren't valid until the body. For nested bindings, use nested `destruct->` forms or use `let*from` instead:
-```lisp
-(let*from ((abcs) (@ "abcdef") ; whole thing
-           (a b : :* cs) abcs ; rest
-           (: d ()  e ()  f ()) "de" ; defaults
-           (g h i) "ghi" ; simple positional
-           (jkls) (@ (% 'j "J"  'k "K"  'l "L")) ; whole thing
-           ;; dict to iterator with defaults
-           (j k l m n) (map (lambda (k : _or (% 'n "N?"))
-                              (.get jkls k (.get _or k)))
-                            '(j k l m n)))
-  (print a b cs abcs d e f g h i j k l m n jkls))
-```
-`let*from` only unpacks from iterables, but expressions can convert data to that form. Unpacking nested data requires additional layers, but each layer can use the previous layer's bindings. `destruct->` can more easily handle deeply nested data.
-</details>
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
 ---|---
