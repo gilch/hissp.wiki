@@ -118,7 +118,7 @@ Clojure Special Forms | Alternatives
 `quote` | `quote`
 `var` | `proxy#`. See also: `defvar`, `contextvars`.
 `fn` | `lambda`, `fun`
-`loop`/`recur` | `loop-from`/`recur-from`
+`loop`/`recur` | `let-again`/`again-with`
 `set!` | `set!` (items), `set@` (attributes)
 `throw` | `throw`. See also: `throw-from`.
 `try` | `engarde` (`prelude`)
@@ -192,7 +192,7 @@ Clojure Macros | Alternatives
 `when-let` | `my#` on `when`
 `when-not` | `unless`
 `when-some` | `my#` on `when`, with an `is not` `None` check or something.
-`while` | `takewhile`, `dropwhile`, `loop-from`, `Ensue` (`prelude`).
+`while` | `takewhile`, `dropwhile`, `let-again`, `Ensue` (`prelude`).
 <details><summary>*destructure example...</summary>
 
 Clojure's destructuring syntax has a variety of features:
