@@ -6,7 +6,7 @@ Hissp is designed to be standalone, requiring only Python itself and its standar
 
 ## pseudo special forms
 
-While it may look like an identifier, `not` is a reserved word and unary Boolean operator in Python, not a builtin. In the invocation position, Hissp will attempt to compile it like a function call, as if it were an identifier. The resulting Python happens to be valid and also works correctly.
+While it may look like an identifier, `not` is a reserved word and unary Boolean operator in Python, not a builtin. In the invocation position, Hissp will attempt to compile it like a function call, as if it were an identifier. The resulting Python happens to be valid and also works correctly in simple cases.
 ```racket
 (not foo)
 ```
@@ -14,7 +14,7 @@ While it may look like an identifier, `not` is a reserved word and unary Boolean
 not(
   foo)
 ```
- The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless, these are just `str` atoms.)
+The other Python unary operators (`|+|`, `|-|`, and `|~|`) work for the same reasons. Unlike `not`, they don't look like identifiers, so you need the `||`. (In readerless, these are just `str` atoms.)
 
 This works in the invocation position only, because these are operators, not first-class function objects. You can think of them like special forms instead (although the compiler really isn't treating them specially).
 
@@ -36,7 +36,9 @@ You can also make a tuple display (full interpolation) by using `(||`, `||)` bra
 ```
 Again, not a true special form, because Hissp is not treating this specially. It's compiling like a normal function call, but the function's name happens to be empty. In Python, that looks like a tuple. The trailing `||` is compiling like a normal positional argument, which again, happens to be empty. You only need that to add the trailing comma, which Hissp wouldn't bother including otherwise (and the unary operator trick wouldn't work if it did). Python doesn't need the trailing comma either, unless the tuple happens to be made with a single argument. If you forget it, it's not a syntax error, but the result may not be a tuple either—`(|| 1)` is an int, but `(|| 1 ||)` is a tuple, for example.
 
-This is a bit more of a compiler hack than the unary operators, which are better behaved (and, at least in the case of `not`, idiomatic). It's usually better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, this form is more concise and also works in readerless mode, so it does have uses.
+Beware that Python's unary operators have much lower precedence than function calls. In complicated expressions, you may be applying them to more than you intended. This is potentially confusing if you're not checking the compiled Python output, which means such code is hard to read. You can force order of operations using parenthesis, like `(|| (not foo))`, but it's usually preferable to use `not_`, `pos`, `neg`, or `invert` in those cases, because those are proper functions. Their fully qualified forms (like `operator..not_`) should always be available, even if you haven't run the prelude.
+
+It's sometimes better to use the template reader macros or `en#tuple` to make data tuples in Lissp. However, the `(||`- form is more concise and also works in readerless mode, so it does have uses.
 
 You can do unpacking the same way as you would in `en#tuple` (or any other function call), but then the trailing `||` needs to be paired (with `:?`), which kind of destroys the illusion that it's part of a special bracket. `(|| : :* "abc"  :? ||)` is `('a', 'b', 'c')`, but without that last pair, it's a syntax error. A `:* ""` pair would also work but might add a little run time overhead. If you know you're going to unpack a single argument (not always the case when metaprogramming), then you're better off using the builtin, like `(tuple "abc")`. If you know you're going to have at least two arguments, then you don't need the trailing `||` at all.
 
