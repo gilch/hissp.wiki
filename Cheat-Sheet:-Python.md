@@ -26,7 +26,7 @@ Python Statement | Alternatives
 `else` (of `if`) | `if-else`
 `elif` | `cond`
 `else` (of `for`) | `any-map`/`any*map` as `unless` condition
-`else` (of `while`) | `loop-from` result as `when` or `unless` condition
+`else` (of `while`) | `let-again` result as `when` or `unless` condition
 `try` | `engarde` (`prelude`)
 `finally` | context manager decorators. `engarde` (`prelude`)
 `except` | `Ensue` `X` attribute, `engarde` (`prelude`)
