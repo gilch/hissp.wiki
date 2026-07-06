@@ -5,7 +5,7 @@ Python Statement | Alternatives
 (expression statements) | `progn`, many macros with a `*body` arg
 `=` (simple assignments) | `let` (locals), `define`
 `foo = bar =` (chained assigns) |  `set!` (items), `set@` (attributes)
-`foo, bar =` (unpacking assign) | `let-from`, `let*from`, `destruct->`, `my#`
+`foo, bar =` (unpacking assign) | `let-call`, `let*call`, `destruct->`, `my#`
 `+=`, etc. (augmented assigns) | `zap!` (items), `zap@` (attributes)
 `foo[bar] =` (item assigns) | `set!`, `setitem`
 `foo.bar =` (attr assigns) | `set@`, `setattr`, `attach`
