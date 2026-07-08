@@ -74,7 +74,7 @@ I/O symbols|Alternatives
 `READ-FROM-STRING` | `ast..literal_eval` (Python format, literals only.) `X#(-> (H#reader.Lissp) (.reads X) next)` (Lissp format, new reader instance.)
 `EVAL` | `eval` (Python expression). `H#evaluate` (Hissp form).
 `PRINT` | `print` with `repr`
-`PRIN1` | `&#(print : end '')` with `repr`
+`PRIN1` | `(ft#partial print : end '')` with `repr`
 `PRINC` | `print`
 ⤷`:stream`| `file` (for `print`)
 `FORMAT` | `.format` (of `str`)
@@ -90,7 +90,7 @@ Logic symbols|Alternatives
 `EQ` | `is_`
 `EQUAL` | `eq`
 `ATOM` | `X#(not (H#is_node X))` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
-`NULL` | `&#(eq ())`. Possibly `&#(is_ None)` or `not`.
+`NULL` | `X#\|X==()\|`. Possibly `X#\|X is None\|` or `not`.
 `EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (eq 1 (mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
 
@@ -112,15 +112,15 @@ Collection symbols | Alternatives
 `ACONS` | `.__ror__` (merges dicts to new dict), but prefer `or_`. See also: `col#ChainMap`.
 `ADJOIN` | `.add` (of `set`)
 `ASSOC`/`ELT`/`GETF`/`GETHASH`/`NTH` | `!#` or `getitem`, maybe `.__getitem__` (for sequences/mappings). Maybe `i#islice` with `stop` for iterators. Maybe `\|foo[bar]\|`.
-`CAR`/`FIRST` | `next` (on iterator). `!##0` (on Sequence).
+`CAR`/`FIRST` | `next` (on iterator). `!#0` (on Sequence).
 `CDR`/`REST` | Use iterator again after advancing with `next`. (Get iterator with `iter`.) Maybe `i#islice`. `[##1:]` (slice, for compatible types).
 `CONCATENATE` | `i#chain` (makes iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
 `CONS`* | `(i#chain (@ first) rest)` (makes iterator). `` `(,first ,@rest) `` (makes tuple).
-`COPY-SEQ` | `&#[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `list` or `dict`). Or construct again from iterator.
+`COPY-SEQ` | `[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `list` or `dict`). Or construct again from iterator.
 `COUNT` | `countOf`, maybe `.count`
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
-`FIRST` | `&#!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `!##0 foo`
-`LAST` | `&#!#-1`
+`FIRST` | `!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `[##0] foo`
+`LAST` | `!#-1`
 `LENGTH`/`LIST-LENGTH` | `len` (realize lazy iterators into a `list` first)
 `LIST` | `en#tuple`, `(\|\|`-`\|\|)`, `` `(,foo ,bar ,etc) ``, `en#list`, `en#set`, `en#frozenset`, `dict`
 `MAKE-ARRAY` | `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
@@ -138,10 +138,10 @@ Collection symbols | Alternatives
 `REDUCE` | `ft#reduce`. See also: `/XY#`, `/#`.
 `REMHASH`| `delitem`, `.pop()` (of `dict`)
 `REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
-`REST`/`BUTLAST` | `&#[#1:]`/`&#[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
+`REST`/`BUTLAST` | `[#1:]`/`[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
 `REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
 `SEARCH` | `.find` (of `str` and `bytes`). Not implemented for other sequences, but implementation is only a few lines.
-`SECOND` | `&#!#1` (for sequences). Call `next` twice for iterators.
+`SECOND` | `!#1` (for sequences). Call `next` twice for iterators.
 `SOME`/`EVERY` | `any`/`all` on a `map`
 `SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
 `SUBSEQ` | `[#`. `slice` object as a lookup.
@@ -181,15 +181,15 @@ CLOS symbols | Alternatives
 ⤷`:initarg`/`:initform` | `__init__` method, usually. Maybe `__new__` method (if immutable base class). `defaults` argument for `deftupleonce`. Implied by second argument to `dataclasses..make_dataclass` (with `dataclasses..field` for `:initform`). 
 ⤷`:accessor` / `:reader` / `:writer` | Don't. Start with direct attribute access and upgrade to `@property` when needed.
 `MAKE-INSTANCE` | Just invoke the class object like a function.
-`SLOT-VALUE` | `getattr`/`setattr`. `foo.bar` symbols, `@##` tags (only for reads). See also: `set@`, `zap@`, `attach`, 
-`DEFGENERIC`/`DEFMETHOD` | `:@##(ft#singledispatch footype)`/`.register` (of a `ft#singledispatch` function)*
+`SLOT-VALUE` | `getattr`/`setattr`. `foo.bar` symbols, `@#` tags (only for reads). See also: `set@`, `zap@`, `attach`, 
+`DEFGENERIC`/`DEFMETHOD` | `@##(ft#singledispatch footype)`/`.register` (of a `ft#singledispatch` function)*
 `CLASS-PRECEDENCE-LIST` | `inspect..getmro` (apply to class object).
 `STANDARD-CLASS` | `type`
-metaclasses | Use `defonce` on the result of invoking a metaclass object instead of `deftypeonce`. A metaclass *instance* can be a valid base class for `deftypeonce`. Many metaclass-like operations can be done with decorators (`:@##`/`zap@`) instead. See [Metaclasses (in Python docs)](https://docs.python.org/3/reference/datamodel.html#metaclasses).
+metaclasses | Use `defonce` on the result of invoking a metaclass object instead of `deftypeonce`. A metaclass *instance* can be a valid base class for `deftypeonce`. Many metaclass-like operations can be done with decorators (`@##`/`zap@`) instead. See [Metaclasses (in Python docs)](https://docs.python.org/3/reference/datamodel.html#metaclasses).
 
 <details><summary>*Hissp programs typically attach methods to classes...</summary>
 
-via `(defun FooClass.bar_method`- rather than use `ft#singledispatch`. Double dispatch is possible via a `:@##(ft#singledispatchmethod footype)` that is also attached to a class. Double dispatch is usually sufficient (and could perhaps be curried for more), but there are several third-party CLOS-like multiple dispatch libraries available for Python.
+via `(defun FooClass.bar_method`- rather than use `ft#singledispatch`. Double dispatch is possible via a `@##(ft#singledispatchmethod footype)` that is also attached to a class. Double dispatch is usually sufficient (and could perhaps be curried for more), but there are several third-party CLOS-like multiple dispatch libraries available for Python.
 </details>
 
 Package symbols | Alternatives
