@@ -20,15 +20,15 @@ Scheme Derived Conditional | Alternatives
 Scheme Derived Binding | Alternatives
 --- | ---
 `let` | `let`
-`let*` | `let*from`. Maybe `my#`.
+`let*` | `let*call`. Maybe `my#`.
 `letrec`/`letrec*` | `my#`. Possibly `type`.
-`let-values` | `let-from`. (Python lacks multiple returns and conventionally returns a tuple instead.)
-`let*-values` | `let*from`
+`let-values` | `let-call`. (Python lacks multiple returns and conventionally returns a tuple instead.)
+`let*-values` | `let*call`
 
 Scheme Derived Iterating | Alternatives
 --- | ---
 `do` | `any-map` with `range`
-named `let` | `loop-from`
+named `let` | `let-again`
 
 Other Constructs | Alternatives
 --- | ---
@@ -43,7 +43,7 @@ What looks like linked-list notation in Lissp makes tuples instead, so many link
 
 Python has no dedicated character type and instead uses length-1 strings.
 
-Python doesn't have the tail recursion optimization. You can use `loop-from`/`recur-from` for direct recursion without using up the call stack. Python can do coroutines via two-way generators. We have `Ensue` (from the `prelude`) for that.
+Python doesn't have the tail recursion optimization. You can use `let-again`/`again-with` for direct recursion without using up the call stack. Python can do coroutines via two-way generators. We have `Ensue` (from the `prelude`) for that.
 
 We don't have `delay`, `force`, or `delay-force` either. Python 3 uses lazy mutable iterators pervasively. They can be split with `tee`, but the results are still mutable iterators. `ft#cache` applied to an `O#` expression might be similar to a `delay`, which we can force by calling it. We needn't bother with the cache bit when the expression is pure (and fast).
 
