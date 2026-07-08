@@ -92,7 +92,7 @@ Clojure Callable* Literals | Alternatives
 `(map 'foo ms)` | `(map !#'foo ms)`
 `(map :foo ms)` | `(map !#:foo ms)`
 `(map {'x 1} xs)` | `(map @#get=(% 'x 1) xs)`
-`(map #{1 2} xs)` | `(map @#__contains__=(# 1 2) xs)`
+`(map #{1 2} xs)` | `(map @#__contains__=(# 1 2) xs)``
 `(map [:a :b] xs)` |`(map @#__getitem__=(@ :a :b) xs)`
 
 *You can implement callable types using the `__call__()` magic method.
@@ -116,7 +116,7 @@ Clojure Special Forms | Alternatives
 Clojure Macros | Alternatives
 ---|---
 `->`/`->>` | `->`/`-<>>`
-`.` | `(.bar self`...`)` (methods), `foo.bar` (attribute from identifier), `@##'` (attribute lookup tag), `getattr` (builtin function)
+`.` | `(.bar self`...`)` (methods), `foo.bar` (attribute from identifier), `@#bar=(foo)` (attribute from anything), `getattr` (builtin function)
 `..` | `foo.bar.baz` (from identifier) or `->` with `@#'`, like `(-> foo @#'bar.baz)`
 `alias` | `alias`
 `amap` | `map` and `array.`
@@ -135,7 +135,7 @@ Clojure Macros | Alternatives
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
 `definterface` | `abc.`, probably. Python is not Java.
 `defmacro` | `defmacro`
-`defmulti`/`defmethod`s | `deftypeonce`/`defun`s, probably. Maybe `:@##ft#singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
+`defmulti`/`defmethod`s | `deftypeonce`/`defun`s, probably. Maybe `@##ft#singledispatch`, which is not properly reloadable (but neither are Clojure multimethods).
 `defn` | `defun`
 `defn-` | `defun` and prepend an underscore to the name. Python mostly doesn't enforce privacy, but this is the convention.
 `defonce` | `defonce`
