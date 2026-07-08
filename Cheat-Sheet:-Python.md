@@ -9,7 +9,7 @@ Python Statement | Alternatives
 `+=`, etc. (augmented assigns) | `zap!` (items), `zap@` (attributes)
 `foo[bar] =` (item assigns) | `set!`, `setitem`
 `foo.bar =` (attr assigns) | `set@`, `setattr`, `attach`
-`@` (decorators) | `:@##` on a `def`- macro, or `zap@` afterward
+`@` (decorators) | `@##` on a `def`- macro, or `zap@` afterward
 (annotations) | Mutate `__annotations__` as needed.
 `pass` | Not required. `None`, `()`, empty body.
 `del` | `del` (at top level); `delitem` or `.pop`; `delattr`
@@ -45,12 +45,12 @@ Python Expression | Alternatives
 --|--
 (operators) | `operator.` (module handle), `op#` (alias), `prelude` (star imports). `let`, `mix`, `XY#\|X*Y\|`, `\|X*Y\|`.
 (literals) | Mostly the same.
-`foo[bar]` (subscription lookups) | `getitem`, `slice`, `!##`, `[##`
+`foo[bar]` (subscription lookups) | `getitem`, `slice`, `!#`, `[##`
 `b"bytes"` | `\|b"bytes"\|`, `b#"bytes"`, `B#\|bytes\|`
 `foo(a, b)` (calls) | `(foo a b)`
 `foo.bar(a, b)` (method calls) | `(.bar foo a b)`
 `foo(*args, **kwargs)` (argument unpacking) | `(foo : :* args :** kwargs)`, `(foo \|*args\| \|**kwargs\|)`
--`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@##'`, `let`, `X#X.foo`
+-`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@#`, `let`, `X#X.foo`
 `lambda` | `lambda` (special form)
 `(1, 2, 3)` (simple tuples) | `'(1 2 3)`
 `('a', 'b')` (string tuples) | `'(a b)` (identifiers only), `'(\|a\| \|b\|)`
