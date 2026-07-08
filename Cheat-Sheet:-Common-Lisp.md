@@ -21,8 +21,8 @@ Macro characters | Alternatives
 `#B` | `0b`- (Python binary int notation). `Q#.#\|f'{0b1}/{0b10}'\|`. (`B#` and `b#` makes a `bytes`.)
 `#O` | `0o`- (Python octal int notation). `Q#.#\|f'{0o3}/{0o7}'\|`. (`O#` makes a 0-argument lambda.)
 `#X` | `0x`- (Python hex int notation). `fractions..Fraction## 0xB 0xF`. `Q#.#\|f'{0xB}/{0xF}'\|`.
-`#`n`R` | E.g., `bn###int\|12\|base=6`. `fractions..Fraction## bn###int\|12\|base=6 bn###int\|13\|base=6`.
-`#C` | E.g., `5-3j` (Python complex notation), `bn###complex Q#5/3 7`, `bn##complex imag=Q#5/3`.
+`#`n`R` | E.g., `.###int\|12\|base=6`. `fractions..Fraction## .###int\|12\|base=6 .###int\|13\|base=6`.
+`#C` | E.g., `5-3j` (Python complex notation), `.###complex Q#5/3 7`, `.##complex imag=Q#5/3`.
 `#`n`A` | Lists of lists `(@`-. Tuple-keyed dict `(%`-. Striding slices `[#`. See also: NumPy, etc. 
 `#S` | `deftupleonce` and call class object directly. See also: `struct.`.
 `#P` | See `pl#`/`pathlib.`, `urllib.`
