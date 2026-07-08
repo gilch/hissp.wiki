@@ -13,7 +13,7 @@ Clojure Literals | Alternatives
 `nil` | `None` (Python's null), `()` (empty tuple)
 `true`/`false` | `True`/`False`
 `##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `.##float inf`, `.#(float 'inf)`, `1e999` (overflow)
-`##-Inf` | `M#-inf`, `.#(neg math..inf)`, `.##float\|-inf\|`, `.#(float "-inf")`, `-1e999` (underflow)
+`##-Inf` | `M#-inf`, `.#(|-| math..inf)`, `.##float\|-inf\|`, `.#(float "-inf")`, `-1e999` (underflow)
 `##NaN` |  `M#nan`, `math..nan`, `.##float nan`, `.#(float 'nan)`, `\|(1e999-1e999)\|` (indeterminate form)
 `'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
 `namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
