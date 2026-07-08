@@ -12,9 +12,9 @@ Clojure Literals | Alternatives
 `2/3` | `Q#2/3` (type `fractions.Fraction`)
 `nil` | `None` (Python's null), `()` (empty tuple)
 `true`/`false` | `True`/`False`
-`##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `bn##float inf`, `.#(float 'inf)`, `1e999` (overflow)
-`##-Inf` | `M#-inf`, `.#(neg math..inf)`, `bn##float\|-inf\|`, `.#(float "-inf")`, `-1e999` (underflow)
-`##NaN` |  `M#nan`, `math..nan`, `bn##float nan`, `.#(float 'nan)`, `\|(1e999-1e999)\|` (indeterminate form)
+`##Inf` | `M#inf` (type `decimal.Decimal`), `math..inf`, `.##float inf`, `.#(float 'inf)`, `1e999` (overflow)
+`##-Inf` | `M#-inf`, `.#(neg math..inf)`, `.##float\|-inf\|`, `.#(float "-inf")`, `-1e999` (underflow)
+`##NaN` |  `M#nan`, `math..nan`, `.##float nan`, `.#(float 'nan)`, `\|(1e999-1e999)\|` (indeterminate form)
 `'foo`/`foo` | `'foo` (symbol, type `str`)/`foo` (identifier)
 `namespace/foo` | `namespace..foo` (import), `foo#foo` (`alias` tag)
 `:foo` | `:foo` (control word; type `str`). Prefer symbols for a mapping's keys.
@@ -35,8 +35,8 @@ Clojure Collections | Alternatives
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
 `#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram is only a few lines.** Just spell out or use alias tags.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  bn##frozendict(% 4 5) 8)`***
-`{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`***
+`{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  .##frozendict(% 4 5) 8)`***
+`{{a b, c d} e}` | `(% .##frozendict(% a b  c d) e)`***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
