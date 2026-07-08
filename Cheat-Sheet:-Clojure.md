@@ -84,29 +84,18 @@ If you can add dependencies, try [immutables](https://pypi.org/project/immutable
 
 Clojure Callable* Literals | Alternatives
 ---|---
-`('foo m)` | `!##'foo m`
-`(:foo m)` | `!##:foo m`
+`('foo m)` | `(!#'foo m)`
+`(:foo m)` | `(!#:foo m)`
 `({'x 1, 'y 2} k)` | `(.get (% 'x 1  'y 2) k)`, `(-> (% 'x 1  'y 2) !#k)`, `(op#getitem (% 'x 1  'y 2) k)`
 `(#{1 2} x)` | `(op#contains (# 1 2) x)`
 `([:a :b] i)` | `(-> (@ :a :b) !#i)`, `(op#getitem (@ :a :b) i)`
-`(map 'foo ms)` | `(map &#!#'foo ms)`
-`(map :foo ms)` | `(map &#!#:foo ms)`
-`(map {'x 1} xs)` | `(map @##'get(% 'x 1) xs)`
-`(map #{1 2} xs)` | `(map X#\|X in {1,2}\| xs)`, `(map X#(op#contains (# 1 2) X) xs)`, `(map @##'__contains__(# 1 2) xs)`**
-`(map [:a :b] xs)` | `(map X#\|[':a',':b'][X]\| xs)`, `(map X#(-> (@ :a :b) !#X) xs)`, `(map @##'__getitem__(@ :a :b) xs)`**
+`(map 'foo ms)` | `(map !#'foo ms)`
+`(map :foo ms)` | `(map !#:foo ms)`
+`(map {'x 1} xs)` | `(map @#get=(% 'x 1) xs)`
+`(map #{1 2} xs)` | `(map @#__contains__=(# 1 2) xs)`
+`(map [:a :b] xs)` |`(map @#__getitem__=(@ :a :b) xs)`
 
 *You can implement callable types using the `__call__()` magic method.
-
-<details><summary>**easily shortened...</summary>
-
-```lisp
-(define HAS '__contains__)
-(define GET '__getitem__)
-
-(map @##HAS(# 1 2) xs)
-(map @##GET(@ :a :b) xs)
-```
-</details>
 
 Clojure Special Forms | Alternatives
 ---|---
