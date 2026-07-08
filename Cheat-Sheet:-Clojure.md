@@ -7,7 +7,7 @@ The equivalent of `doc` is `help`. Metaprograms live in a separate `_macro_` nam
 Clojure Literals | Alternatives
 ---|---
 `123`/`123N` | `123` (type `int`)
-`1.23` | `1.23` (type `float`)
+`1.23`, 1.23e-4 | `1.23`, `1.23e-4` (type `float`)
 `1.23M` | `M#1.23_` (type `decimal.Decimal`)
 `2/3` | `Q#2/3` (type `fractions.Fraction`)
 `nil` | `None` (Python's null), `()` (empty tuple)
