@@ -156,7 +156,7 @@ Clojure Macros | Alternatives
 `gen-interface` | `abc.`, probably. Python's not Java.
 `if-let` | `my#` on `if-else` or `when`
 `if-not` | `unless`
-`if-some` | `my#` on `if-else` or `when`, with an `is not` `None` check or something.
+`if-some` | `my#` on `if-else` or `when`, with an `op#is_not_none` check or something.
 `import` | `define` on a fully qualified name. Prefer aliases.
 `io!` | Not applicable. No STM, but see `sqlite3`.
 `lazy-cat` | `chain`, `chain#`.
@@ -180,7 +180,7 @@ Clojure Macros | Alternatives
 `when-first` | Iterators are mutable/stateful, but consider `i#tee` for lookahead or `i#chain` to put it back. Empty collections are already falsey. 
 `when-let` | `my#` on `when`
 `when-not` | `unless`
-`when-some` | `my#` on `when`, with an `is not` `None` check or something.
+`when-some` | `my#` on `unless`, with an `op#is_none` check or something.
 `while` | `takewhile`, `dropwhile`, `let-again`, `Ensue` (`prelude`).
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
