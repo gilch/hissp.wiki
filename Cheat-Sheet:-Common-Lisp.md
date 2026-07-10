@@ -90,7 +90,7 @@ Logic symbols|Alternatives
 `EQ` | `is_`
 `EQUAL` | `eq`
 `ATOM` | `X#(not (H#is_node X))` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
-`NULL` | `X#\|X==()\|`. Possibly `X#\|X is None\|` or `not`.
+`NULL` | `X#\|X==()\|`. Possibly `is_none` or `not_`.
 `EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (eq 1 (mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
 
