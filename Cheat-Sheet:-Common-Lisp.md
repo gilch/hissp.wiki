@@ -5,7 +5,7 @@ Help symbols | Alternatives
 `DESCRIBE` | `help`. Metaprograms are stored as attributes of a `_macro_` namespace, so also try `(help _macro_.foo)` (for macros) or `(help _macro_.foo\#)` (for tags).
 `DOCUMENTATION` | `inspect..getdoc` (also cleans up indent) or `(getattr foo '__doc__)`. (`help` also shows it.) See also: `inspect..getcomments` (`help`'s fallback for no `__doc__`).
 `INSPECT` | `dir`, with attribute access symbols. See also: `inspect.` module.
-`APROPOS-LIST` | `X#(mix \|[s for q,m in [*\|sys.\|.modules.items()] for n in dir(m) if X in (s:=f"{q}..{n}")]\|)`. See also: `pydoc`.
+`APROPOS` | `apropos`. Returns an iterator. Combine with `list`, `pprint..pp`, `any-map`, `print`, `help`, etc. See also: `pydoc`.
 
 Macro characters | Alternatives
 ---|---
