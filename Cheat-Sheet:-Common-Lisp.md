@@ -119,7 +119,7 @@ Collection symbols | Alternatives
 `CONCATENATE` | `i#chain` (makes iterator). `concat` (same types, binary operator). `.extend` (of `list`, in place). `.join` (of `str`).
 `CONS`* | `(i#chain (@ first) rest)` (makes iterator). `` `(,first ,@rest) `` (makes tuple).
 `COPY-SEQ` | `[#:]` (sliceables). `copy..copy` (general shallow copier). `.copy` (of `list` or `dict`). Or construct again from iterator.
-`COUNT` | `countOf`, maybe `.count`
+`COUNT` | `op#countOf`, maybe `.count`
 `DEFSTRUCT` | `deftupleonce`. Maybe `struct.` if you need to pack into a `bytearray`.
 `FIRST` | `!#0` (for sequences). `next` (maybe with default) for iterators. Can use binary tag directly, like `[##0] foo`
 `LAST` | `!#-1`
