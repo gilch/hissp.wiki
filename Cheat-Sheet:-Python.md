@@ -49,11 +49,11 @@ Python Expression | Alternatives
 `b"bytes"` | `\|b"bytes"\|`, `b#"bytes"`, `B#\|bytes\|`
 `foo(a, b)` (calls) | `(foo a b)`
 `foo.bar(a, b)` (method calls) | `(.bar foo a b)`
-`foo(*args, **kwargs)` (argument unpacking) | `(foo : :* args :** kwargs)`, `(foo \|*args\| \|**kwargs\|)`
+`foo(*args, **kwargs)` (argument unpacking) | `(foo : :* args  :** kwargs)`, `(foo \|*args\| \|**kwargs\|)`
 -`.foo` (attribute identifiers) | Mostly the same if root is identifier. `getattr`, `itemgetter`, `@#`, `let`, `X#X.foo`
 `lambda` | `lambda` (special form)
-`(1, 2, 3)` (simple tuples) | `'(1 2 3)`
-`('a', 'b')` (string tuples) | `'(a b)` (identifiers only), `'(\|a\| \|b\|)`
+`(1, 2, 3)` (simple constant tuples) | `'(1 2 3)`
+`('a', 'b')` (string constant tuples) | `'(a b)` (identifiers only), `'(\|a\| \|b\|)`
 `(x, y)` (interpolated tuples) | ``` `(,x ,y) ```, `(en#tuple x y)`, `(\|\| x y \|\|)`
 `{'k': v}` (dicts) | `(dict : k v)`, `(% 'k v)`, ```(dict `((k ,v)))```
 `[a, b, c]` (lists) | `(en#list a b c)`, `(@ a b c)`, ```(list `(,a ,b ,c))```
