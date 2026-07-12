@@ -82,7 +82,7 @@ I/O symbols|Alternatives
 `FORMAT` | `.format` (of `str`)
 `WITH-OPEN-FILE` | `enter` (from `prelude`) on `open`. See also: `pl#`/`pathlib.`.
 
-For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelude imports everything from `op#`.) Python infix works in `|`-`|`. (See also, `mix`.) `/#` makes a binary operator variadic via a reduce (e.g., `(/#add 1 2 3) ; 6`). A number of important functions are built in and normally don't have to be imported (`bn#`/`builtins.`).
+For numeric functions, see `math.`, `cmath.`, and `op#`/`operator.`. (The prelude imports everything from `op#`.) Python infix works in `|`-`|`. (See also, `mix`.) `/#` makes a binary operator variadic via a reduce (e.g., `(/#op#add 1 2 3) ; 6`). A number of important functions are built in and normally don't have to be imported (`bn#`/`builtins.`).
 
 Logic symbols|Alternatives
 ---|---
@@ -92,7 +92,7 @@ Logic symbols|Alternatives
 `EQ` | `op#is_`
 `EQUAL` | `op#eq`
 `ATOM` | `X#(not (H#is_node X))` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
-`NULL` | `X#\|X==()\|`. Possibly `is_none` or `not_`.
+`NULL` | `X#\|X==()\|`. Possibly `op#is_none` or `op#not_`.
 `EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (op#eq 1 (op#mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
 
