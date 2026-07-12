@@ -1,3 +1,5 @@
+N.B. this page assumes Hissp's **stable** version.
+
 Hissp's incremental, REPL-driven approach makes it a good fit for the notebook format.
 
 The Hebigo prototype's REPL is implemented as a Jupyter kernel.
