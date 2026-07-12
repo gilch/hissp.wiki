@@ -1,5 +1,7 @@
 This is a cheat sheet, not a tutorial. It's meant to refresh your memory or help you find search terms for the docs, for those familiar with Common Lisp. The `COMMON-LISP` package has nearly a thousand symbols. The tables below only list a selection of those most commonly used.
 
+Alternatives assume your `_macro_` is based on the bundled `_macro_`, as is the default in the REPL. If you're using the prelude, you don't need the `op#` and `i#` tags (aliases for `operator` and `itertools`, respectively).
+
 Help symbols | Alternatives
 ---|---
 `DESCRIBE` | `help`. Metaprograms are stored as attributes of a `_macro_` namespace, so also try `(help _macro_.foo)` (for macros) or `(help _macro_.foo\#)` (for tags).
@@ -86,12 +88,12 @@ Logic symbols|Alternatives
 ---|---
 `TYPEP`|`isinstance` (also used instead of various type predicates, e.g., `NUMBERP`->`X#(isinstance X numbers..Number)`, `STRINGP`->`X#(isinstance X str)`, etc.
 `AND`/`OR` | `ands`/`ors`
-`NOT` | `not` (unary operator), `not_` (function)
-`EQ` | `is_`
-`EQUAL` | `eq`
+`NOT` | `not` (unary operator, beware precedence), `op#not_` (function)
+`EQ` | `op#is_`
+`EQUAL` | `op#eq`
 `ATOM` | `X#(not (H#is_node X))` (See also `H#is_control`, `H#is_import`, `H#is_str`, `H#is_symbol`, `H#is_hissp_string`, `H#is_lissp_unicode`, and `H#is_string_literal`)
 `NULL` | `X#\|X==()\|`. Possibly `is_none` or `not_`.
-`EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (eq 1 (mod x 2)))`, etc.)
+`EVENP`/`ODDP` | `X#\|X%2==0\|`/`X#\|X%2==1\|` (or `(lambda x (op#eq 1 (op#mod x 2)))`, etc.)
 `MINUSP`/`ZEROP`/`PLUSP` | `X#\|X<0\|`/`X#\|X==0\|`/`X#\|X>0\|`
 
 Flow symbols | Alternatives
