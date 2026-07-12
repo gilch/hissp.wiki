@@ -17,7 +17,7 @@ Python Statement | Alternatives
 `raise` | `throw`
 `from` (of `raise`) | `throw-from`
 `break` (in `for`) | truthy tail in `any-map` or `any*map` (rewrite to tail position)
-`break` (in `while`) | predicate in `takewhile`, don't continue in `recur-from` or `Ensue` (`prelude`)
+`break` (in `while`) | predicate in `takewhile`, don't continue in `let-again` or `Ensue` (`prelude`)
 `continue` | Not required. Rewrite to tail position.
 `import foo` | `\|import foo\|` (at top level), `foo.` (module handle)
 `import foobar as fb` | `\|import foobar as fb\|` (at top level), `(define fb foobar.)`, `(alias fb foobar.)`
@@ -62,7 +62,7 @@ Python Expression | Alternatives
 `[*foo, 2]` (list unpacking) | ```(list `(,@foo 2))```, `(@ :* foo 2)`
 `{*foo, 2}` (set unpacking) | ```(set `(,@foo 2))```, `(# :* foo 2)`
 `{**foo, 'a': 2}` (dict unpacking) | `(dict foo : a 2)` (identifier key), ```(dict `(,@(.items foo) (a 2)))```, `(% :** foo  'a 2)`
-`(`-` for `-` in `-` if `-`)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`-`\|`/`mix` if you're desperate. `recur-from` or `Ensue` (`prelude`) if it's too complicated.
+`(`-` for `-` in `-` if `-`)` (genexpr/comprehensions) | Builtins and itertools: `map`, `filter`, `filterfalse`, `zip`, `starmap`, `filter`, `chain#`, `X#`. `\|`-`\|`/`mix` if you're desperate. `let-again` or `Ensue` (`prelude`) if it's too complicated.
 `yield` | `Ensue`'s `.Y` (`prelude`)
 `f"string{s}"` | `.format`, `\|f"string{s}"\|` (but expressions are in Python), `(define enjoin en#X#(.join "" (map str X)))` (`(enjoin "string"s)`), `(mix \|f"string{\|s\|}"\|)`.
 `not` | `not` (when called directly) or `operator..not_` (for higher-order functions)
