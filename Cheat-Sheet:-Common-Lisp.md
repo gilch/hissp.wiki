@@ -128,26 +128,26 @@ Collection symbols | Alternatives
 `MAKE-ARRAY` | `array..array` (specialized to C primitive). Maybe `bytearray` with e.g. `struct.`.
 ⤷`:dimensions` | `list` of `list`s or `dict` with `tuple` keys for multiple dimensions. Or compute striding index yourself.
 `MAKE-HASH-TABLE` | `dict`
-`MAKE-SEQUENCE`| `mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
+`MAKE-SEQUENCE`| `op#mul` on 1-element `list`, `tuple`, `str`, or `bytes`.
 `MAPHASH` | `i#starmap` over `.items` (of `dict`). (Python `dict`s preserve insertion order, but order doesn't affect equality.)
 `MEMBER` | `contains`
 `PAIRLIS` | `zip`. Maybe passed to `dict` or `.update` (of `dict`).
 `POP` | `next` (for iterators). `.pop` (for `list`s)
-`POSITION` | `indexOf`, maybe `.index`
+`POSITION` | `op#indexOf`, maybe `.index`
 `PUSHNEW` | probably `.setdefault` (of `dict`)
 `PUSH` | `i#chain` (for iterators, returns new object). `.append` (for `list`s, mutates).
 `RASSOC` | `next` on a `filter` of `.items` (of `dict`)
 `REDUCE` | `ft#reduce`. See also: `/XY#`, `/#`.
-`REMHASH`| `delitem`, `.pop()` (of `dict`)
+`REMHASH`| `op#delitem`, `.pop()` (of `dict`)
 `REMOVE`/`REMOVE-IF` | `filter`. Maybe `.remove` (of `list`, in-place, only first occurance).
-`REST`/`BUTLAST` | `[#1:]`/`[#-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
+`REST`/`BUTLAST` | `[#1:]`/`[#:-1]` (for sequences). Also binary tag like `[##1:] foo`. After using `next` on an iterator, it only has the rest.
 `REVERSE` | `.reverse` (of `list`, in-place). `reversed` (reverse iterator of a sequence type)
 `SEARCH` | `.find` (of `str` and `bytes`). Not implemented for other sequences, but implementation is only a few lines.
 `SECOND` | `!#1` (for sequences). Call `next` twice for iterators.
 `SOME`/`EVERY` | `any`/`all` on a `map`
 `SORT` | `.sort` (of `list`, in-place). `sorted` (returns new list).
 `SUBSEQ` | `[#`. `slice` object as a lookup.
-`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `or_`, `and_`, and `sub` work if both operands are setlike (including `.keys` and `.items` of `dict`).
+`UNION`/`INTERSECTION`/`SET-DIFFERENCE` | `.union`, `.intersection`, `.difference` (of `set` or `frozenset`). `op#or_`, `op#and_`, and `op#sub` work if both operands are setlike (including `.keys` and `.items` of `dict`).
 `VECTOR`| `en#list` (mutable, resizable)
 
 *Python doesn't have a native linked list type. Hissp uses tuples instead, which are like immutable arrays. Instead of `CONS`, you could use `||` and be careful to only use pairs: 
