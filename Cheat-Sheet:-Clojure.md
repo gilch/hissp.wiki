@@ -183,7 +183,7 @@ Clojure Macros | Alternatives
 `when-some` | `my#` on `unless`, with an `op#is_none` check or something.
 `while` | `takewhile`, `dropwhile`, `let-again`, `Ensue` (`prelude`).
 
-<details><summary>*<code>cond-></code> example...</summary>
+<details><summary>*<code>cond-></code> examples...</summary>
 
 Clojure FizzBuzz using `cond->`.
 ```Clojure
@@ -223,7 +223,7 @@ For single-clause `cond->`, `X#X` in `if-else` like that can be simplest. E.g.,
                        denominator))
 ```
 which would mean something like
-```
+```Lisp
 (defmacro Q\# (numerator : denominator None)
   (fractions..Fraction (cond-> numerator
                          (isinstance numerator str) H#demunge)
