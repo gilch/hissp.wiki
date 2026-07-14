@@ -129,7 +129,7 @@ Clojure Macros | Alternatives
 `case` | `case`
 `comment` | Useless. Try `()_#(`-`)` or similar. Trivial to implement yourself.
 `cond` | `cond`
-`cond->`/`cond->>` | Maybe `my#(progn`- with `when`s (imperative style).
+`cond->`/`cond->>` | `->` containing `if-else`s returning `X#X`. Maybe `my#(progn`- with `when`s (imperative style).*
 `condp` | `my#` on a `cond`
 `declare` | `(define foo None)`, probably. Python mostly doesn't need it, but it affects template quotes, which mostly work anyway.
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
@@ -182,6 +182,34 @@ Clojure Macros | Alternatives
 `when-not` | `unless`
 `when-some` | `my#` on `unless`, with an `op#is_none` check or something.
 `while` | `takewhile`, `dropwhile`, `let-again`, `Ensue` (`prelude`).
+
+<details><summary>*<code>cond-></code> example...</summary>
+
+Clojure FizzBuzz using `cond->`.
+```Clojure
+(defn fizz-buzz [n]
+  (cond-> nil
+    (-> (mod n 3) zero?) (str "Fizz")
+    (-> (mod n 5) zero?) (str "Buzz")
+    true (or (str n))))
+```
+Lissp near-equivalent imperative style:
+```Lisp
+(defun fizz-buzz n
+  my#(progn answer="" ; or answer=(if-else |n%3| "" 'Fizz) to save a line
+            (unless |n%3| answer='Fizz) 
+            (unless |n%5| answer=|f"{my.answer}Buzz"|)
+            (ors my.answer n)))
+```
+Lissp functional style:
+```Lisp
+(defun fizz-buzz n
+  (-> ((if-else |n%3| X#X @#format="Fizz{}")
+       (if-else |n%5| "" 'Buzz))
+      (ors n)))
+```
+
+</details>
 
 Clojure `with`- Macros | Alternatives (See `enter` from `prelude`)
 ---|---
