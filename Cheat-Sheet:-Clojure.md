@@ -129,7 +129,7 @@ Clojure Macros | Alternatives
 `case` | `case`
 `comment` | Useless. Try `()_#(`-`)` or similar. Trivial to implement yourself.
 `cond` | `cond`
-`cond->`/`cond->>` | `->` containing `if-else`s returning `X#X`. Maybe `my#(progn`- with `when`s (imperative style).*
+`cond->`/`cond->>` | `let*call` with `if-else`. Maybe `X#X`. Maybe `my#(progn`- with `when`s (imperative style).*
 `condp` | `my#` on a `cond`
 `declare` | `(define foo None)`, probably. Python mostly doesn't need it, but it affects template quotes, which mostly work anyway.
 `definline` | "Experimental" in Clojure. Define a macro (`defmacro`) and a function (`defun`) in terms of the macro, with the same name.
@@ -196,10 +196,17 @@ Clojure FizzBuzz using `cond->`.
 Lissp near-equivalent imperative style:
 ```Lisp
 (defun fizz-buzz n
-  my#(progn answer="" ; or answer=(if-else |n%3| "" 'Fizz) to save a line
+  my#(progn answer="" ; answer=(if-else |n%3| "" 'Fizz) would save a line.
             (unless |n%3| answer='Fizz) 
             (unless |n%5| answer=|f"{my.answer}Buzz"|)
             (ors my.answer n)))
+```
+Using a `let*call` is closer to how Clojure expands the `cond->` macro:
+```Lisp
+(defun fuzz-buzz n
+  (let*call (x (:? (if-else |n%3| "" 'Fizz))
+             x (:? (if-else |n%5| x |f"{x}Buzz"|)))
+    (ors x n)))
 ```
 Lissp functional style:
 ```Lisp
@@ -208,6 +215,21 @@ Lissp functional style:
        (if-else |n%5| "" 'Buzz))
       (ors n)))
 ```
+For single-clause `cond->`, `X#X` in `if-else` like that can be simplest. E.g.,
+```Lisp
+(defmacro Q\# (numerator : denominator None)
+  (fractions..Fraction ((if-else (isinstance numerator str) H#demunge X#X)
+                        numerator)
+                       denominator))
+```
+which would mean something like
+```
+(defmacro Q\# (numerator : denominator None)
+  (fractions..Fraction (cond-> numerator
+                         (isinstance numerator str) H#demunge)
+                       denominator))
+```
+if Hissp had a `cond->`. Not really buying us much, is it?
 
 </details>
 
