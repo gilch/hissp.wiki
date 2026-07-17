@@ -73,7 +73,7 @@ Clojure Callable* Literals | Alternatives
 `(map 'foo ms)` | `(map !#'foo ms)`
 `(map :foo ms)` | `(map !#:foo ms)`
 `(map {'x 1} xs)` | `(map @#get=(% 'x 1) xs)`
-`(map #{1 2} xs)` | `(map @#__contains__=(# 1 2) xs)``
+`(map #{1 2} xs)` | `(map @#__contains__=(# 1 2) xs)`
 `(map [:a :b] xs)` |`(map @#__getitem__=(@ :a :b) xs)`
 
 *You can implement callable types using the `__call__()` magic method.
