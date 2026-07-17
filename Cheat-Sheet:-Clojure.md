@@ -33,11 +33,11 @@ Clojure Collections | Alternatives
 `{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
 `{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
-`#::foo{:foo 2, :_/bar a, :baz/baz 6}` | `foo#(% 'foo 2  (|| 'bar) a  'baz..baz)` (alias tags work on % forms)
-`#:foobar{:foo 2, :_/bar a, :baz/baz 6}` | No support. Spell out or make an alias.
+`#::foo{:foo 2, :_/bar a, :baz/baz 6}` | `foo#(% 'foo 2  (\|\| 'bar) a  'baz..baz 6)` (alias tags work on % forms)
+`#:foobar{:foo 2, :_/bar a, :baz/baz 6}` | No support. Spell out for each key or make an alias.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
 `{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  .##frozendict'((4 5)) 8)`**
-`{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`***
+`{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`**
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
