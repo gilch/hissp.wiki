@@ -33,34 +33,15 @@ Clojure Collections | Alternatives
 `{:foo 1, :bar 2}` | `(dict : foo 1  bar 2)`
 `{:foo 2, 'spam "eggs"}` | `(% :foo 2  'spam "eggs")` (type `dict`, mutable)
 `#::{:foo 2, :_/bar a, :baz/baz 6}` | Use symbols instead: ``.#`(% 'foo 2  ','bar ,a  'baz..baz 6)`` (injected template)*
-`#:foo{:foo 2, :_/bar a, :baz/baz 6}` | No support, but metaprogram is only a few lines.** Just spell out or use alias tags.
+`#::foo{:foo 2, :_/bar a, :baz/baz 6}` | `foo#(% 'foo 2  (|| 'bar) a  'baz..baz)` (alias tags work on % forms)
+`#:foobar{:foo 2, :_/bar a, :baz/baz 6}` | No support. Spell out or make an alias.
 `{[1 2] 3, #{1 2} 3}` | `(% (\|\| 1 2 \|\|) 3  (en#frozenset 1 2) 3)`
-`{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  .##frozendict'((4 5)) 8)`***
+`{{:foo 2} 3, {4 5} 8}` | `(% (frozendict : foo 2) 3  .##frozendict'((4 5)) 8)`**
 `{{a b, c d} e}` | `(% (frozendict (% a b  c d) _#/) e)`***
 
 *Recall Python root `__name__` is `__main__`, regardless of filename.
 
-<details><summary>**example namespaced dict macro...</summary>
-
-```lisp
-(defmacro ns% (ns : :* kvs)
-  my#(progn p=XY#(ands (H#is_symbol Y) (H#reader.is_qualifiable Y))
-            p=X#(eq X `',(mk#Mock : __eq__ my.p))
-            ks=(map X#(if-else (my.p X) `',|f"{ns}..{X[1]}"| X) |kvs[::2]|)
-            `(% ,@chain#(zip my.ks |kvs[1::2]| : strict True))))
-```
-usage examples:
-```lisp
-#> (define a 4)
-#> (ns% foo (|| 'no-ns) a  "no-ns" 'a  'got-ns 2  'spam 'eggs  'ns..other "d"  3 4)
-{'noQzH_ns': 4, 'no-ns': 'a', 'foo..gotQzH_ns': 2, 'foo..spam': 'eggs', 'ns..other': 'd', 3: 4}
-#> (ns% foo 'bar 4  'nested (ns% spam 'eggs 1  'bacon 2)  'normal (% 'foo 2))
-{'foo..bar': 4, 'foo..nested': {'spam..eggs': 1, 'spam..bacon': 2}, 'foo..normal': {'foo': 2}}
-#> (ns% foo 'bar 4  :** (ns% spam 'eggs 1  'bacon 2)  :** (% 'foo 2))
-{'foo..bar': 4, 'spam..eggs': 1, 'spam..bacon': 2, 'foo': 2}
-```
-</details>
-<details><summary>***<code>frozendict</code> requires...</summary>
+<details><summary>**<code>frozendict</code> requires...</summary>
 
 [Python 3.15 or later.](https://docs.python.org/3.15/library/stdtypes.html#frozendict) But you can implement one in a few lines:
 
